@@ -286,6 +286,10 @@
     .luwa-media-stage img, .luwa-media-stage video { width: 100%; height: 100%; max-height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
     .luwa-media-stage video { background: #101b2c; }
     .luwa-intro-figure figcaption { min-height: 3.2em; }
+    .luwa-ctm-info { margin-top: 6px; }
+    .luwa-ctm-info summary { width: fit-content; color: var(--azul-luwa); font-weight: 700; cursor: pointer; }
+    .luwa-ctm-info summary:focus-visible { outline: 2px solid var(--azul-luwa); outline-offset: 3px; }
+    .luwa-ctm-info p { margin: 4px 0 0; }
     @media (max-width: 700px) {
       .luwa-intro { padding-top: 21px; }
       header > nav.luwa-main-nav { flex-direction: row !important; flex-wrap: wrap !important; gap: 5px 8px !important; }
@@ -321,13 +325,13 @@
 <body>
 <header>
   <!-- Logo envuelto en enlace hacia el Home -->
-  <a href="index.html">
+  <a href="/">
     <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
   </a>
   
   <div class="site-name">LUWA · Unified Atmospheric Laboratory</div>
   <nav class="luwa-main-nav">
-    <a href="index.html" class="active">Home</a>
+    <a href="/" class="active">Home</a>
     <a href="about.html">About</a>
     <a href="consultancy-services.html">Consultancy Services</a>
     <a href="data-methods.html">Data & Methods</a>
@@ -351,7 +355,7 @@
     <div class="luwa-media-controls" role="group" aria-label="Examples from LUWA">
       <button type="button" aria-controls="luwa-example-map" aria-pressed="true" data-luwa-example="map">Emission inversion</button>
       <button type="button" aria-controls="luwa-example-gif" aria-pressed="false" data-luwa-example="gif">Satellite GIF</button>
-      <button type="button" aria-controls="luwa-example-video" aria-pressed="false" data-luwa-example="video">3D SO₂ video</button>
+      <button type="button" aria-controls="luwa-example-video" aria-pressed="false" data-luwa-example="video">CTM simulation</button>
     </div>
     <figure id="luwa-example-map" class="luwa-media-panel">
       <div class="luwa-swipe" id="luwa-colombia-comparison">
@@ -388,7 +392,13 @@
           Your browser does not support the video tag.
         </video>
       </div>
-      <figcaption><strong>3D simulation of sulfur dioxide (SO₂)</strong><br>The existing atmospheric simulation video, with playback controls.</figcaption>
+      <figcaption>
+        <strong>Chemical transport simulation of sulfur dioxide (SO₂)</strong>
+        <details class="luwa-ctm-info">
+          <summary>CTM</summary>
+          <p><strong>Chemical Transport Model</strong><span> · Simulates how pollutants move and react in the atmosphere.</span></p>
+        </details>
+      </figcaption>
     </figure>
   </div>
 </div>
@@ -434,14 +444,14 @@
     "Data, methods and examples": "Datos, métodos y ejemplos",
     "Methane map": "Mapa de metano",
     "Satellite GIF": "GIF satelital",
-    "3D SO₂ video": "Vídeo 3D de SO₂",
+    "CTM simulation": "Simulación CTM",
     "Examples from LUWA": "Ejemplos de LUWA",
     "Methane over Colombia": "Metano sobre Colombia",
     "TROPOMI satellite observations visualized by LUWA.": "Observaciones satelitales de TROPOMI, visualizadas por LUWA.",
     "Satellite animation over the Canary Islands": "Animación satelital sobre Canarias",
     "A sequence of satellite observations shown on LUWA’s current homepage.": "Una secuencia de observaciones satelitales de la portada actual de LUWA.",
-    "3D simulation of sulfur dioxide (SO₂)": "Simulación 3D de dióxido de azufre (SO₂)",
-    "The existing atmospheric simulation video, with playback controls.": "El vídeo de simulación atmosférica que ya tenemos, con controles de reproducción.",
+    "Chemical transport simulation of sulfur dioxide (SO₂)": "Simulación del transporte químico del dióxido de azufre (SO₂)",
+    "· Simulates how pollutants move and react in the atmosphere.": "· Simula cómo se desplazan y reaccionan los contaminantes en la atmósfera.",
     "LUWA | Air Quality Consulting": "LUWA | Consultoría en calidad del aire",
     "Your browser does not support the video tag.": "Tu navegador no puede reproducir este vídeo.",
     "What LUWA does": "Qué hace LUWA",
@@ -726,14 +736,14 @@
     "Data, methods and examples": "Gegevens, methoden en voorbeelden",
     "Methane map": "Methaan op de kaart",
     "Satellite GIF": "Satellietanimatie",
-    "3D SO₂ video": "3D-video van SO₂",
+    "CTM simulation": "CTM-simulatie",
     "Examples from LUWA": "Voorbeelden van LUWA",
     "Methane over Colombia": "Methaan boven Colombia",
     "TROPOMI satellite observations visualized by LUWA.": "Satellietwaarnemingen van TROPOMI, in beeld gebracht door LUWA.",
     "Satellite animation over the Canary Islands": "Satellietanimatie boven de Canarische Eilanden",
     "A sequence of satellite observations shown on LUWA’s current homepage.": "Een reeks satellietwaarnemingen van de huidige LUWA-homepage.",
-    "3D simulation of sulfur dioxide (SO₂)": "3D-simulatie van zwaveldioxide (SO₂)",
-    "The existing atmospheric simulation video, with playback controls.": "De bestaande video van de atmosferische simulatie, met afspeelknoppen.",
+    "Chemical transport simulation of sulfur dioxide (SO₂)": "Chemische transportsimulatie van zwaveldioxide (SO₂)",
+    "· Simulates how pollutants move and react in the atmosphere.": "· Simuleert hoe verontreinigende stoffen zich door de atmosfeer verplaatsen en reageren.",
     "LUWA | Air Quality Consulting": "LUWA | Advies over luchtkwaliteit",
     "Your browser does not support the video tag.": "Je browser kan deze video niet afspelen.",
     "What LUWA does": "Wat LUWA doet",
@@ -1118,13 +1128,13 @@
     const style = document.createElement('style');
     style.id = 'luwa-language-styles';
     style.textContent = `
-      /* Stable LUWA navigation: identical positions on every main page */
+      /* LUWA navigation tabs */
       nav.luwa-main-nav {
         display: flex !important;
         justify-content: center !important;
         align-items: center !important;
         flex-wrap: wrap !important;
-        gap: 0 !important;
+        gap: 6px 8px !important;
       }
       nav.luwa-main-nav > a {
         display: inline-flex !important;
@@ -1132,22 +1142,22 @@
         justify-content: center !important;
         box-sizing: border-box !important;
         margin: 0 !important;
-        padding: 4px 6px !important;
+        padding: 5px 9px !important;
+        border: 1px solid rgba(0, 86, 179, .24);
+        border-radius: 5px;
         font-weight: 600 !important;
         white-space: nowrap !important;
       }
       nav.luwa-main-nav > a:hover,
       nav.luwa-main-nav > a.active {
+        background: rgba(0, 86, 179, .07);
+        border-color: rgba(0, 86, 179, .55);
         font-weight: 600 !important;
       }
-      nav.luwa-main-nav > a:nth-of-type(1) { width: 68px; }
-      nav.luwa-main-nav > a:nth-of-type(2) { width: 78px; }
-      nav.luwa-main-nav > a:nth-of-type(3) { width: 166px; }
-      nav.luwa-main-nav > a:nth-of-type(4) { width: 130px; }
-      nav.luwa-main-nav > a:nth-of-type(5) { width: 140px; }
-      nav.luwa-main-nav > a:nth-of-type(6) { width: 86px; }
-      nav.luwa-main-nav > a:nth-of-type(7) { width: 86px; }
-      nav.luwa-main-nav > a:nth-of-type(8) { width: 88px; }
+      nav.luwa-main-nav > a:focus-visible {
+        outline: 2px solid #0056b3;
+        outline-offset: 2px;
+      }
       nav.luwa-main-nav > .cloud-btn {
         position: static !important;
         inset: auto !important;
