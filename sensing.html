@@ -403,12 +403,14 @@
   // ==========================================
   const sateliteFondo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { 
       maxZoom: 19,
+      bounds: [[-85.05112878, -180], [85.05112878, 180]],
       noWrap: true,
       attribution: '&copy; Esri' 
   });
   
   const sateliteEtiquetas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { 
       maxZoom: 19,
+      bounds: [[-85.05112878, -180], [85.05112878, 180]],
       noWrap: true
   });
   
