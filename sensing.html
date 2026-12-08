@@ -124,6 +124,13 @@
       width: 100%;
       z-index: 1;
       background: #0a1a2a;
+      border: 3px solid var(--azul-luwa);
+      border-radius: 9px;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 650px) {
+      #mapa-sensores { height: min(65svh, calc(100vw - 42px)); }
     }
 
     .leaflet-marker-icon.luwa-sensor-marker {
@@ -421,8 +428,12 @@
       preferCanvas: true,
       layers: [mapaSatelite]
   });
-  // Un encuadre global de inicio, sin volver a centrar el mapa al recibir datos.
-  map.fitBounds([[-65, -180], [82, 180]], { padding: [12, 12], maxZoom: 2 });
+  // Acercar lo necesario para que el mundo cubra el recuadro inicial.
+  const tamanoMapa = map.getSize();
+  const pasoZoom = L.Browser.any3d ? map.options.zoomSnap : 1;
+  const zoomMinimoDeEncuadre = Math.log2((Math.max(tamanoMapa.x, tamanoMapa.y) + 2) / 256);
+  const zoomInicial = Math.max(0, Math.ceil(zoomMinimoDeEncuadre / pasoZoom) * pasoZoom);
+  map.setView([0, 0], zoomInicial);
 
   const iconoSensorLUWA = L.icon({
       iconUrl: 'assets/imagenes/imagenes_generales/LOGO.png',
