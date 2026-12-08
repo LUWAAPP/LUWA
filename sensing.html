@@ -118,6 +118,20 @@
       }
     }
 
+    #mapa-sensores {
+      height: 650px;
+      height: clamp(330px, 65svh, 650px);
+      width: 100%;
+      z-index: 1;
+      background: #0a1a2a;
+    }
+
+    .leaflet-marker-icon.luwa-sensor-marker {
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+    }
+
     /* LEAFLET POPUP BUTTON */
     .btn-analytics { background-color: var(--azul-luwa); color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; font-weight: bold; transition: 0.3s; }
     .btn-analytics:hover { background-color: var(--cian-acento); }
@@ -218,7 +232,7 @@
   </p>
   
   <div class="card">
-      <div id="mapa-sensores" style="height: 650px; width: 100%; z-index: 1;"></div>
+      <div id="mapa-sensores"></div>
   </div>
 
   <!-- PANEL LATERAL LUWA -->
@@ -385,24 +399,35 @@
   }
 
   // ==========================================
-  // MAPA PROFESIONAL EN CANVAS (ALTO RENDIMIENTO)
+  // VISTA MUNDIAL Y MARCADORES DE SENSORES
   // ==========================================
   const sateliteFondo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { 
-      maxZoom: 19, 
+      maxZoom: 19,
+      noWrap: true,
       attribution: '&copy; Esri' 
   });
   
   const sateliteEtiquetas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { 
-      maxZoom: 19 
+      maxZoom: 19,
+      noWrap: true
   });
   
   const mapaSatelite = L.layerGroup([sateliteFondo, sateliteEtiquetas]);
 
   const map = L.map('mapa-sensores', {
-      center: [6.2518, -75.5636], // Centrado en Medellín
-      zoom: 12,
+      zoomSnap: 0.25,
       preferCanvas: true,
-      layers: [mapaSatelite] 
+      layers: [mapaSatelite]
+  });
+  // Un encuadre global de inicio, sin volver a centrar el mapa al recibir datos.
+  map.fitBounds([[-65, -180], [82, 180]], { padding: [12, 12], maxZoom: 2 });
+
+  const iconoSensorLUWA = L.icon({
+      iconUrl: 'assets/imagenes/imagenes_generales/LOGO.png',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      popupAnchor: [0, -11],
+      className: 'luwa-sensor-marker'
   });
 
   // ==========================================
@@ -495,12 +520,10 @@
           } else {
               const coordenadas = decodificarGeohash(geohash);
               sensorMem.geohash = geohash;
-              const nuevoMarcador = L.circleMarker([coordenadas.lat, coordenadas.lng], {
-                  radius: 7,
-                  fillColor: '#0ea5e9',
-                  color: '#ffffff',
-                  weight: 2,
-                  fillOpacity: 1
+              const nuevoMarcador = L.marker([coordenadas.lat, coordenadas.lng], {
+                  icon: iconoSensorLUWA,
+                  alt: 'LUWA sensor: ' + idSensor,
+                  title: idSensor
               }).addTo(map);
               nuevoMarcador.bindPopup(contenidoVariables);
               marcadoresActivos[idSensor] = nuevoMarcador;
