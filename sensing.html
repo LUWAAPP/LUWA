@@ -118,6 +118,27 @@
       }
     }
 
+    #mapa-sensores {
+      height: 650px;
+      height: clamp(330px, 65svh, 650px);
+      width: 100%;
+      z-index: 1;
+      background: #0a1a2a;
+      border: 3px solid var(--azul-luwa);
+      border-radius: 9px;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 650px) {
+      #mapa-sensores { height: min(65svh, calc(100vw - 42px)); }
+    }
+
+    .leaflet-marker-icon.luwa-sensor-marker {
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+    }
+
     /* LEAFLET POPUP BUTTON */
     .btn-analytics { background-color: var(--azul-luwa); color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; font-weight: bold; transition: 0.3s; }
     .btn-analytics:hover { background-color: var(--cian-acento); }
@@ -182,6 +203,15 @@
 
     .lp-chart-container { position: relative; height: 330px; width: 100%; }
 
+    .lp-histogram {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid #e2e8f0;
+    }
+    .lp-histogram h4 { margin: 0 0 6px; color: var(--azul-luwa); font-size: 15px; }
+    .lp-histogram-caption { margin: 0 0 10px; color: var(--texto-carbon); font-size: 12px; }
+    .lp-histogram-chart { position: relative; height: 200px; width: 100%; }
+
     footer { background-color: var(--gris-niebla); color: var(--texto-carbon); text-align: center; padding: 15px; font-size: 13px; border-top: 2px solid var(--azul-luwa); margin-top: 50px; }
     
     @media (max-width: 850px) {
@@ -218,7 +248,7 @@
   </p>
   
   <div class="card">
-      <div id="mapa-sensores" style="height: 650px; width: 100%; z-index: 1;"></div>
+      <div id="mapa-sensores"></div>
   </div>
 
   <!-- PANEL LATERAL LUWA -->
@@ -253,6 +283,13 @@
           <div class="lp-chart-container">
               <canvas id="sensorChart"></canvas>
           </div>
+          <section class="lp-histogram" aria-labelledby="sensorHistogramHeading">
+              <h4 id="sensorHistogramHeading">Distribution of values</h4>
+              <p id="sensorHistogramCaption" class="lp-histogram-caption">No values to show.</p>
+              <div id="sensorHistogramPlot" class="lp-histogram-chart" hidden>
+                  <canvas id="sensorHistogram" role="img" aria-labelledby="sensorHistogramHeading" aria-describedby="sensorHistogramCaption"></canvas>
+              </div>
+          </section>
       </div>
   </div>
 
@@ -370,6 +407,7 @@
 
   const historialSensores = {}; 
   let chartInstance = null;
+  let histogramInstance = null;
   let sensorViendo = null;
   let rangoActual = 'live'; // 'live', 1, 7, o 30
   let controladorPeticion = null; // Evita cruces de peticiones lentas
@@ -385,24 +423,41 @@
   }
 
   // ==========================================
-  // MAPA PROFESIONAL EN CANVAS (ALTO RENDIMIENTO)
+  // VISTA MUNDIAL Y MARCADORES DE SENSORES
   // ==========================================
   const sateliteFondo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { 
-      maxZoom: 19, 
+      maxZoom: 19,
+      bounds: [[-85.05112878, -180], [85.05112878, 180]],
+      noWrap: true,
       attribution: '&copy; Esri' 
   });
   
   const sateliteEtiquetas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { 
-      maxZoom: 19 
+      maxZoom: 19,
+      bounds: [[-85.05112878, -180], [85.05112878, 180]],
+      noWrap: true
   });
   
   const mapaSatelite = L.layerGroup([sateliteFondo, sateliteEtiquetas]);
 
   const map = L.map('mapa-sensores', {
-      center: [6.2518, -75.5636], // Centrado en Medellín
-      zoom: 12,
+      zoomSnap: 0.25,
       preferCanvas: true,
-      layers: [mapaSatelite] 
+      layers: [mapaSatelite]
+  });
+  // Acercar lo necesario para que el mundo cubra el recuadro inicial.
+  const tamanoMapa = map.getSize();
+  const pasoZoom = L.Browser.any3d ? map.options.zoomSnap : 1;
+  const zoomMinimoDeEncuadre = Math.log2((Math.max(tamanoMapa.x, tamanoMapa.y) + 2) / 256);
+  const zoomInicial = Math.max(0, Math.ceil(zoomMinimoDeEncuadre / pasoZoom) * pasoZoom);
+  map.setView([0, 0], zoomInicial);
+
+  const iconoSensorLUWA = L.icon({
+      iconUrl: 'assets/imagenes/imagenes_generales/LOGO.png',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      popupAnchor: [0, -11],
+      className: 'luwa-sensor-marker'
   });
 
   // ==========================================
@@ -495,12 +550,10 @@
           } else {
               const coordenadas = decodificarGeohash(geohash);
               sensorMem.geohash = geohash;
-              const nuevoMarcador = L.circleMarker([coordenadas.lat, coordenadas.lng], {
-                  radius: 7,
-                  fillColor: '#0ea5e9',
-                  color: '#ffffff',
-                  weight: 2,
-                  fillOpacity: 1
+              const nuevoMarcador = L.marker([coordenadas.lat, coordenadas.lng], {
+                  icon: iconoSensorLUWA,
+                  alt: 'LUWA sensor: ' + idSensor,
+                  title: idSensor
               }).addTo(map);
               nuevoMarcador.bindPopup(contenidoVariables);
               marcadoresActivos[idSensor] = nuevoMarcador;
@@ -522,6 +575,12 @@
   // LÓGICA DE CHART.JS E INFLUXDB (HISTÓRICO)
   // ==========================================
   function abrirGrafico(idSensor) {
+      if (controladorPeticion) controladorPeticion.abort();
+      if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+      }
+      renderizarHistograma([], '', 'No values to show.');
       sensorViendo = idSensor;
       document.getElementById('modalSensorId').innerText = idSensor.toUpperCase();
       document.getElementById('luwaPanel').classList.add('active');
@@ -543,7 +602,6 @@
       });
 
       const ctx = document.getElementById('sensorChart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
 
       Chart.defaults.color = '#64748b';
       Chart.defaults.font.family = 'Inter';
@@ -666,6 +724,7 @@
 
       // 2. Modo histórico (InfluxDB)
       statusEl.innerText = `Loading ${rango}-day history from cloud...`;
+      renderizarDatosEnGrafica([], [], 'Loading historical values…');
 
       let rangoTiempo = `-${rango}d`;
       let ventanaAgregacion = "1h";
@@ -688,7 +747,8 @@
             |> yield(name: "mean")
       `;
 
-      controladorPeticion = new AbortController();
+      const peticion = new AbortController();
+      controladorPeticion = peticion;
 
       try {
           const respuesta = await fetch(`${INFLUX_URL}/api/v2/query?org=${INFLUX_ORG}`, {
@@ -699,12 +759,13 @@
                   'Accept': 'application/csv'
               },
               body: fluxQuery,
-              signal: controladorPeticion.signal
+              signal: peticion.signal
           });
 
           if (!respuesta.ok) throw new Error(`Error de servidor: ${respuesta.status}`);
 
           const datosCSV = await respuesta.text();
+          if (peticion.signal.aborted || controladorPeticion !== peticion) return;
           const lineas = datosCSV.split(/\r?\n/);
           const etiquetas = [];
           const valores = [];
@@ -747,30 +808,112 @@
               }
           }
 
+          const fuenteHistograma = {
+              1: '24H · 30-minute averages',
+              7: '7D · 3-hour averages',
+              30: '30D · 12-hour averages'
+          }[rango];
           if (etiquetas.length > 0) {
               statusEl.innerText = `Showing last ${rango} day(s) from cloud (${etiquetas.length} records)`;
-              renderizarDatosEnGrafica(etiquetas, valores);
+              renderizarDatosEnGrafica(etiquetas, valores, fuenteHistograma);
           } else {
               statusEl.innerText = `No historical records found in cloud for the last ${rango} day(s)`;
-              renderizarDatosEnGrafica([], []);
+              renderizarDatosEnGrafica([], [], fuenteHistograma + ' · No records');
           }
 
       } catch (error) {
-          if (error.name === 'AbortError') return;
+          if (error.name === 'AbortError' || peticion.signal.aborted || controladorPeticion !== peticion) return;
           console.error("Error al consultar InfluxDB:", error);
           statusEl.innerText = `Historical server offline — showing current session data`;
           renderizarDatosEnGrafica(
               historialSensores[sensorViendo].timestamps,
-              historialSensores[sensorViendo].data[variable] || []
+              historialSensores[sensorViendo].data[variable] || [],
+              'Live readings · historical data unavailable'
           );
       }
   }
 
-  function renderizarDatosEnGrafica(etiquetas, valores) {
+  function calcularHistograma(valores) {
+      const datos = valores.filter(Number.isFinite);
+      if (datos.length === 0) return { labels: [], counts: [], n: 0 };
+      const minimo = Math.min(...datos);
+      const maximo = Math.max(...datos);
+      const fmt = new Intl.NumberFormat('en', { maximumSignificantDigits: 9 });
+      if (minimo === maximo) {
+          return { labels: [fmt.format(minimo)], counts: [datos.length], n: datos.length };
+      }
+
+      const cantidad = Math.min(12, Math.ceil(Math.log2(datos.length)) + 1);
+      const ancho = (maximo - minimo) / cantidad;
+      const counts = Array(cantidad).fill(0);
+      for (const valor of datos) {
+          const indice = Math.min(cantidad - 1, Math.max(0, Math.floor((valor - minimo) / ancho)));
+          counts[indice]++;
+      }
+      const labels = counts.map((_, i) => {
+          const inicio = fmt.format(minimo + i * ancho);
+          const ultimo = i === cantidad - 1;
+          const fin = fmt.format(ultimo ? maximo : minimo + (i + 1) * ancho);
+          return `[${inicio}, ${fin}${ultimo ? ']' : ')'}`;
+      });
+      return { labels, counts, n: datos.length };
+  }
+
+  function renderizarHistograma(valores, etiqueta, fuente) {
+      const histograma = calcularHistograma(valores);
+      const contenedor = document.getElementById('sensorHistogramPlot');
+      const descripcion = document.getElementById('sensorHistogramCaption');
+      if (!histograma.n) {
+          descripcion.textContent = fuente;
+          contenedor.hidden = true;
+          if (histogramInstance) {
+              histogramInstance.destroy();
+              histogramInstance = null;
+          }
+          return;
+      }
+
+      contenedor.hidden = false;
+      descripcion.textContent = `${fuente} · n = ${histograma.n}`;
+      if (!histogramInstance) {
+          histogramInstance = new Chart(document.getElementById('sensorHistogram'), {
+              type: 'bar',
+              data: {
+                  labels: histograma.labels,
+                  datasets: [{
+                      label: 'Count',
+                      data: histograma.counts,
+                      backgroundColor: '#0056b3',
+                      categoryPercentage: 1,
+                      barPercentage: 0.96
+                  }]
+              },
+              options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  animation: false,
+                  plugins: { legend: { display: false } },
+                  scales: {
+                      x: { title: { display: true, text: etiqueta }, ticks: { maxTicksLimit: 5, maxRotation: 0 } },
+                      y: { beginAtZero: true, title: { display: true, text: 'Count' }, ticks: { precision: 0 } }
+                  }
+              }
+          });
+          return;
+      }
+
+      histogramInstance.data.labels = histograma.labels;
+      histogramInstance.data.datasets[0].data = histograma.counts;
+      histogramInstance.options.scales.x.title.text = etiqueta;
+      histogramInstance.update();
+  }
+
+  function renderizarDatosEnGrafica(etiquetas, valores, fuente = 'Live readings · this session') {
       if (!chartInstance) return;
       chartInstance.data.labels = etiquetas;
       chartInstance.data.datasets[0].data = valores;
       chartInstance.update();
+      renderizarHistograma(valores, chartInstance.data.datasets[0].label, fuente);
   }
 
   function cerrarGrafico() {
