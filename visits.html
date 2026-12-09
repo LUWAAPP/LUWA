@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visits - LUWA Consulting</title>
+  <title data-section-es="Visitas" data-section-nl="Bezoeken">LUWA · Unified Atmospheric Laboratory | Visits</title>
+  <script src="assets/page-title.js?v=20261209"></script>
   <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
   <style>
     :root{--blue:#0056b3;--cyan:#0ea5e9;--green:#22c55e;--ink:#334155;--muted:#64748b;--line:#e2e8f0;--mist:#f8fafc}
@@ -215,7 +216,6 @@
       const value = VISITS_TEXT[language]?.[key] || VISITS_TEXT.en[key];
       if (value) el.textContent = value;
     });
-    document.title = language === 'es' ? 'Visitas - LUWA Consulting' : 'Visits - LUWA Consulting';
   }
 
   const status = document.getElementById('status');
