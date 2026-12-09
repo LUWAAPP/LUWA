@@ -44,6 +44,40 @@
       transform: translateY(-5px);
     }
 
+    .method-card--linked {
+      position: relative;
+    }
+
+    .method-card--linked:focus-within {
+      outline: 2px solid #0056b3;
+      outline-offset: 3px;
+    }
+
+    .method-card .method-link {
+      display: inline-block;
+      margin-top: .35rem;
+      color: #0056b3;
+      font-weight: 600;
+      text-underline-offset: .2em;
+    }
+
+    .method-reference {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+
+    .method-reference:focus-visible {
+      outline: 2px solid #0056b3;
+      outline-offset: 3px;
+    }
+
+    .method-card .method-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+    }
+
     .method-card img {
       width: 100%;
       border-radius: 8px;
@@ -561,7 +595,7 @@
       <div class="method-card">
         <!-- Ruta de imagen actualizada -->
         <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
-        <h2>Data Assimilation</h2>
+        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
         <p>
           Integration of observations and model outputs to improve the representation of
           atmospheric composition, transport and source influence.
@@ -597,19 +631,19 @@
       </div>
 
       <div class="method-card">
-        <h2>Plume Diagnostics</h2>
+        <h2>Lightweight methods for emission estimation</h2>
         <p>
-          Analysis of plume direction, dispersion, source attribution and meteorological drivers
-          using satellite data and wind fields.
+          We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.
         </p>
       </div>
 
-      <div class="method-card">
+      <div class="method-card method-card--linked" id="computational-planning">
         <h2>Computational Planning</h2>
         <p>
           Configuration of simulation domain size, grid resolution, simulation period and output cadence
           for cloud-based atmospheric modelling experiments.
         </p>
+        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
       </div>
     </section>
 
@@ -1160,6 +1194,6 @@
       }
     }
   </script>
-  <script src="assets/language.js?v=20261208-nav"></script>
+  <script src="assets/language.js?v=20261209-carbon"></script>
 </body>
 </html>

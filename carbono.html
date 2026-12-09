@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carbon Calculator - LUWA Consulting</title>
+  <title>Carbon emissions calculator | LUWA</title>
 
   <style>
     /* LUWA corporate color palette */
@@ -32,11 +32,17 @@
       border-bottom: 2px solid var(--azul-luwa);
     }
 
-    header img.logo {
-      height: 90px;
+    .calculator-back {
+      display: block;
       position: absolute;
       left: 20px;
       top: 12px;
+      width: max-content;
+    }
+
+    header img.logo {
+      display: block;
+      height: 90px;
     }
 
     header h1 {
@@ -134,9 +140,24 @@
       font-size: 16px;
     }
 
+    .calculator-back:focus-visible img {
+      outline: 2px solid var(--azul-luwa);
+      outline-offset: 3px;
+    }
+
+    .calc-note {
+      background: #eaf3fc;
+      color: #334155;
+      border-left: 3px solid var(--azul-luwa);
+      padding: 12px 16px;
+      margin: 0 0 24px;
+      line-height: 1.5;
+      font-size: .9rem;
+    }
+
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 25px;
       margin-bottom: 30px;
     }
@@ -279,11 +300,19 @@
       border-top: 2px solid var(--azul-luwa);
     }
 
+    @media (max-width: 520px) {
+      main { padding: 14px; }
+      .calculator-container { margin: 16px auto; padding: 16px; }
+      .scope-card { padding: 16px; }
+    }
+
     @media (max-width: 850px) {
-      header img.logo {
+      .calculator-back {
         position: static;
-        display: block;
-        margin: 0 auto 10px auto;
+        margin: 0 auto 10px;
+      }
+
+      header img.logo {
         height: 80px;
       }
 
@@ -310,11 +339,11 @@
 <body>
 
   <header>
-    <a href="/">
-      <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
+    <a class="calculator-back" href="data-methods.html#computational-planning" aria-label="Back to Data & Methods">
+      <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="LUWA" class="logo">
     </a>
 
-    <h1>Environmental Consultancy Services of LUWA Consultancy Group</h1>
+    <h1>Carbon emissions calculator</h1>
     <nav class="luwa-main-nav">
       <a href="/">Home</a>
       <a href="about.html">About</a>
@@ -328,21 +357,22 @@
 
   <main>
     <div class="calculator-container">
-      <h2 class="calc-title">GHG Inventory Platform (ISO 14064)</h2>
-      <p class="calc-subtitle">Corporate tool for the parametric quantification of greenhouse gas emissions by
-        operational scope.</p>
+      <h2 class="calc-title">Greenhouse gas inventory</h2>
+      <p class="calc-subtitle">Enter activity data for a first estimate of your carbon footprint by scope.</p>
 
+      <p class="calc-note">This prototype uses fixed, illustrative emission factors. The results are indicative and do not constitute a verified inventory.</p>
+      <form id="carbon-calculator">
       <div class="calc-grid">
         <!-- Scope 1 -->
         <div class="scope-card" style="border-top-color: #ef4444;">
           <h3 style="color: #ef4444;">Scope 1: Direct Emissions</h3>
           <div class="calc-group">
-            <label>Fleet Fuel (Gasoline - Liters):</label>
-            <input type="number" id="c_gasolina" placeholder="e.g. 2500">
+            <label for="c_gasolina">Fleet Fuel (Gasoline - Liters):</label>
+            <input type="number" min="0" step="any" id="c_gasolina" placeholder="e.g. 2500">
           </div>
           <div class="calc-group">
-            <label>Stationary Combustion (Natural Gas - m³):</label>
-            <input type="number" id="c_gasnat" placeholder="e.g. 850">
+            <label for="c_gasnat">Stationary Combustion (Natural Gas - m³):</label>
+            <input type="number" min="0" step="any" id="c_gasnat" placeholder="e.g. 850">
           </div>
         </div>
 
@@ -350,8 +380,8 @@
         <div class="scope-card" style="border-top-color: #eab308;">
           <h3 style="color: #ca8a04;">Scope 2: Indirect Energy Emissions</h3>
           <div class="calc-group">
-            <label>Grid Electricity Consumption (kWh):</label>
-            <input type="number" id="c_electricidad" placeholder="e.g. 18500">
+            <label for="c_electricidad">Grid Electricity Consumption (kWh):</label>
+            <input type="number" min="0" step="any" id="c_electricidad" placeholder="e.g. 18500">
           </div>
           <p style="font-size:12px; color:#94a3b8; margin-top:5px; line-height: 1.5;">Includes emissions generated at
             power plants during the production of purchased electricity.</p>
@@ -361,24 +391,25 @@
         <div class="scope-card" style="border-top-color: #22c55e;">
           <h3 style="color: #16a34a;">Scope 3: Value Chain Emissions</h3>
           <div class="calc-group">
-            <label>Solid Waste (Metric Tons):</label>
-            <input type="number" id="c_residuos" placeholder="e.g. 4.2">
+            <label for="c_residuos">Solid Waste (Metric Tons):</label>
+            <input type="number" min="0" step="any" id="c_residuos" placeholder="e.g. 4.2">
           </div>
           <div class="calc-group">
-            <label>Business Travel (Flight Hours):</label>
-            <input type="number" id="c_vuelos" placeholder="e.g. 15">
+            <label for="c_vuelos">Business Travel (Flight Hours):</label>
+            <input type="number" min="0" step="any" id="c_vuelos" placeholder="e.g. 15">
           </div>
         </div>
       </div>
 
-      <button class="btn-calc-large" onclick="generateGHGReport()">Calculate Emissions Inventory</button>
+      <button class="btn-calc-large" type="submit">Calculate Emissions Inventory</button>
+      </form>
 
       <!-- Results Visualization -->
       <div id="panel-resultados" class="result-dashboard">
         <div class="result-header">
           <h3 style="margin:0; color:#475569; text-transform:uppercase; letter-spacing:1px; font-size:15px;">Total
             CO₂-Equivalent Emissions</h3>
-          <div class="total-emissions" id="res-total">0.00 Ton CO₂e</div>
+          <div class="total-emissions" id="res-total" role="status">0.00 Ton CO₂e</div>
           <p style="margin:0; color:#64748b; font-size:15px;" id="res-kg">0 kg CO₂e calculated</p>
         </div>
 
@@ -437,40 +468,35 @@
       const panel = document.getElementById('panel-resultados');
       panel.style.display = 'block';
 
-      if (total_kg === 0) {
-        document.getElementById('res-total').innerText = "0.00 Ton CO₂e";
-        document.getElementById('res-kg').innerText = "0.00 kg CO₂e calculated";
-        return;
-      }
+      const lang = window.LUWA_i18n?.getLanguage() || 'en';
+      const locale = {en: 'en-GB', es: 'es-ES', nl: 'nl-NL'}[lang];
+      const format = (n, decimals) => n.toLocaleString(locale, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      const kgCalculated = {en: 'kg CO₂e calculated', es: 'kg CO₂e calculados', nl: 'kg CO₂e berekend'};
+      document.getElementById('res-total').textContent = format(total_ton, 3) + ' t CO₂e';
+      document.getElementById('res-kg').textContent = format(total_kg, 1) + ' ' + kgCalculated[lang];
 
-      // Display totals
-      document.getElementById('res-total').innerText = total_ton.toFixed(3) + " Ton CO₂e";
-      document.getElementById('res-kg').innerText = total_kg.toLocaleString((window.LUWA_i18n?.getLanguage() === 'es' ? 'es-MX' : 'en-US'), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg CO₂e calculated";
-
-      // Calculate percentages
-      const pct1 = (scope1 / total_kg) * 100;
-      const pct2 = (scope2 / total_kg) * 100;
-      const pct3 = (scope3 / total_kg) * 100;
-
-      // Animate bars
-      setTimeout(() => {
-        document.getElementById('bar-scope1').style.width = pct1 + "%";
-        document.getElementById('lbl-scope1').innerText = scope1.toFixed(1) + " kg (" + pct1.toFixed(1) + "%)";
-
-        document.getElementById('bar-scope2').style.width = pct2 + "%";
-        document.getElementById('lbl-scope2').innerText = scope2.toFixed(1) + " kg (" + pct2.toFixed(1) + "%)";
-
-        document.getElementById('bar-scope3').style.width = pct3 + "%";
-        document.getElementById('lbl-scope3').innerText = scope3.toFixed(1) + " kg (" + pct3.toFixed(1) + "%)";
-      }, 100);
+      [scope1, scope2, scope3].forEach((amount, index) => {
+        const pct = total_kg ? 100 * amount / total_kg : 0;
+        document.getElementById('bar-scope' + (index + 1)).style.width = pct + '%';
+        document.getElementById('lbl-scope' + (index + 1)).textContent =
+          format(amount, 1) + ' kg (' + format(pct, 1) + '%)';
+      });
     }
+
+    document.getElementById('carbon-calculator').addEventListener('submit', event => {
+      event.preventDefault();
+      generateGHGReport();
+    });
 
     window.addEventListener('luwa:languagechange', () => {
       const panel = document.getElementById('panel-resultados');
-      if (panel && panel.style.display === 'block') generateGHGReport();
+      if (panel?.style.display === 'block' && document.getElementById('carbon-calculator').checkValidity()) generateGHGReport();
     });
   </script>
-  <script src="assets/language.js?v=20261208-nav"></script>
+  <script src="assets/language.js?v=20261209-carbon"></script>
 </body>
 
 </html>
