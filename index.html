@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUWA | Air Quality Consulting</title>
+  <title data-section-es="Inicio" data-section-nl="Home">LUWA · Unified Atmospheric Laboratory | Home</title>
+  <script src="assets/page-title.js?v=20261209"></script>
   
   <style>
     /* 1. Inyectamos la nueva paleta de colores LUWA */
@@ -1111,7 +1112,6 @@
     if (lang !== 'en' && lang !== 'es' && lang !== 'nl') return;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
     walkAndTranslate(document.body, lang);
-    document.title = translateTextValue(document.title, lang).trim();
     window.dispatchEvent(new CustomEvent('luwa:languagechange', { detail: { language: lang } }));
   }
 
@@ -1286,7 +1286,6 @@
     addSwitcher();
     const lang = getSavedLanguage();
     walkAndTranslate(document.body, lang);
-    document.title = translateTextValue(document.title, lang).trim();
     observeDynamicContent();
 
     window.LUWA_i18n = {
