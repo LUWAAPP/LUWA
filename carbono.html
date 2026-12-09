@@ -368,11 +368,11 @@
           <h3 style="color: #ef4444;">Scope 1: Direct Emissions</h3>
           <div class="calc-group">
             <label for="c_gasolina">Fleet Fuel (Gasoline - Liters):</label>
-            <input type="number" min="0" step="any" id="c_gasolina" placeholder="e.g. 2500">
+            <input type="number" min="0" step="any" id="c_gasolina" placeholder="2500">
           </div>
           <div class="calc-group">
             <label for="c_gasnat">Stationary Combustion (Natural Gas - m³):</label>
-            <input type="number" min="0" step="any" id="c_gasnat" placeholder="e.g. 850">
+            <input type="number" min="0" step="any" id="c_gasnat" placeholder="850">
           </div>
         </div>
 
@@ -381,7 +381,7 @@
           <h3 style="color: #ca8a04;">Scope 2: Indirect Energy Emissions</h3>
           <div class="calc-group">
             <label for="c_electricidad">Grid Electricity Consumption (kWh):</label>
-            <input type="number" min="0" step="any" id="c_electricidad" placeholder="e.g. 18500">
+            <input type="number" min="0" step="any" id="c_electricidad" placeholder="18500">
           </div>
           <p style="font-size:12px; color:#94a3b8; margin-top:5px; line-height: 1.5;">Includes emissions generated at
             power plants during the production of purchased electricity.</p>
@@ -392,11 +392,11 @@
           <h3 style="color: #16a34a;">Scope 3: Value Chain Emissions</h3>
           <div class="calc-group">
             <label for="c_residuos">Solid Waste (Metric Tons):</label>
-            <input type="number" min="0" step="any" id="c_residuos" placeholder="e.g. 4.2">
+            <input type="number" min="0" step="any" id="c_residuos" placeholder="4">
           </div>
           <div class="calc-group">
             <label for="c_vuelos">Business Travel (Flight Hours):</label>
-            <input type="number" min="0" step="any" id="c_vuelos" placeholder="e.g. 15">
+            <input type="number" min="0" step="any" id="c_vuelos" placeholder="15">
           </div>
         </div>
       </div>
@@ -496,7 +496,7 @@
       if (panel?.style.display === 'block' && document.getElementById('carbon-calculator').checkValidity()) generateGHGReport();
     });
   </script>
-  <script src="assets/language.js?v=20261209-carbon"></script>
+  <script src="assets/language.js?v=20261209-data-methods"></script>
 </body>
 
 </html>
