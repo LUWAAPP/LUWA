@@ -139,6 +139,15 @@
     'PCB prototyping and hardware development process.': 'Prototipado de circuitos impresos y proceso de desarrollo de hardware.',
 
     // Carbon calculator
+    "Lightweight methods for emission estimation": "Métodos ligeros para estimación de emisiones",
+    "We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.": "Usamos observaciones satelitales y campos de viento para captar la estructura de las plumas de grandes emisores. A partir de esa estructura, aplicamos inversiones atmosféricas ligeras para estimar sus tasas de emisión.",
+    "Open the carbon emissions calculator": "Abrir la calculadora de emisiones de carbono",
+    "Carbon emissions calculator | LUWA": "Calculadora de emisiones de carbono | LUWA",
+    "Carbon emissions calculator": "Calculadora de emisiones de carbono",
+    "Back to Data & Methods": "Volver a Datos y Métodos",
+    "Greenhouse gas inventory": "Inventario de gases de efecto invernadero",
+    "Enter activity data for a first estimate of your carbon footprint by scope.": "Introduce datos de actividad para obtener una primera estimación de tu huella de carbono por alcance.",
+    "This prototype uses fixed, illustrative emission factors. The results are indicative and do not constitute a verified inventory.": "Este prototipo usa factores de emisión fijos e ilustrativos. Los resultados son orientativos y no constituyen un inventario verificado.",
     'GHG Inventory Platform (ISO 14064)': 'Plataforma de Inventario de GEI (ISO 14064)',
     'Corporate tool for the parametric quantification of greenhouse gas emissions by operational scope.': 'Herramienta corporativa para la cuantificación paramétrica de emisiones de gases de efecto invernadero por alcance operativo.',
     'Scope 1: Direct Emissions': 'Alcance 1: Emisiones Directas',
@@ -403,6 +412,15 @@
     'PCB prototyping and hardware development process.': 'Prototyping van printplaten en het hardwareontwikkelingsproces.',
 
     // Carbon calculator
+    "Lightweight methods for emission estimation": "Lichtgewicht methoden voor emissieschatting",
+    "We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.": "Met satellietwaarnemingen en windvelden brengen we de structuur van pluimen van grote uitstoters in kaart. Met lichtgewicht atmosferische inversies gebruiken we die structuur om hun emissiesnelheden te schatten.",
+    "Open the carbon emissions calculator": "Open de calculator voor CO₂-equivalente emissies",
+    "Carbon emissions calculator | LUWA": "Calculator voor CO₂-equivalente emissies | LUWA",
+    "Carbon emissions calculator": "Calculator voor CO₂-equivalente emissies",
+    "Back to Data & Methods": "Terug naar Data & Methoden",
+    "Greenhouse gas inventory": "Broeikasgasinventaris",
+    "Enter activity data for a first estimate of your carbon footprint by scope.": "Voer activiteitsgegevens in voor een eerste schatting van je CO₂-voetafdruk per scope.",
+    "This prototype uses fixed, illustrative emission factors. The results are indicative and do not constitute a verified inventory.": "Dit prototype gebruikt vaste, illustratieve emissiefactoren. De resultaten zijn indicatief en vormen geen geverifieerde inventaris.",
     'GHG Inventory Platform (ISO 14064)': 'BKG-inventarisatieplatform (ISO 14064)',
     'Corporate tool for the parametric quantification of greenhouse gas emissions by operational scope.': 'Zakelijke tool voor de parametrische kwantificering van broeikasgasemissies per operationele scope.',
     'Scope 1: Direct Emissions': 'Scope 1: Directe Emissies',
