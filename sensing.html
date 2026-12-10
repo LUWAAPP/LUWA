@@ -461,6 +461,40 @@
       className: 'luwa-sensor-marker'
   });
 
+  // Sitios previstos: no forman parte del historial ni de los marcadores MQTT.
+  // Al instalar el sensor, retirar esta entrada y dejar que lo publique MQTT.
+  const sitioPrevistoCdmx = L.marker([19.3597823, -99.0734021], {
+      icon: iconoSensorLUWA
+  }).addTo(map);
+
+  const textosSitioPrevisto = {
+      en: ['Mexico City', 'Planned installation', 'No measurements yet.'],
+      es: ['Ciudad de México', 'Próxima instalación', 'Todavía no hay mediciones.'],
+      nl: ['Mexico-Stad', 'Geplande installatie', 'Nog geen metingen.']
+  };
+
+  function actualizarSitioPrevisto(idioma) {
+      const [ciudad, estado, detalle] = textosSitioPrevisto[idioma] || textosSitioPrevisto.en;
+      const nombre = ciudad + ' · ' + estado;
+      const popup = '<strong>' + ciudad + '</strong><br>' + estado + '<br>' + detalle;
+      if (sitioPrevistoCdmx.getPopup()) {
+          sitioPrevistoCdmx.setPopupContent(popup);
+          sitioPrevistoCdmx.setTooltipContent(nombre);
+      } else {
+          sitioPrevistoCdmx.bindPopup(popup).bindTooltip(nombre, { direction: 'top', offset: [0, -10] });
+      }
+      const elemento = sitioPrevistoCdmx.getElement();
+      if (elemento) {
+          elemento.setAttribute('aria-label', nombre);
+          elemento.setAttribute('alt', nombre);
+      }
+  }
+
+  actualizarSitioPrevisto(document.documentElement.lang);
+  window.addEventListener('luwa:languagechange', (evento) => {
+      actualizarSitioPrevisto(evento.detail.language);
+  });
+
   // ==========================================
   // MQTT Y DECODIFICADOR GEOHASH (LIVE)
   // ==========================================
