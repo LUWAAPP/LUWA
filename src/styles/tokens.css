@@ -1,0 +1,66 @@
+/* ==========================================================================
+   LUWA · Design tokens
+   Una sola fuente de verdad para color, tipografía, espacios y movimiento.
+   La paleta nace del azul del logo (assets/imagenes/imagenes_generales/LOGO.png).
+   ========================================================================== */
+:root {
+  /* Marca — azul exacto del logo */
+  --brand: #1559a0;
+  --brand-700: #0f4785;
+  --brand-500: #2471c0;
+  --brand-400: #3b8ad8;
+  --brand-200: #a9cdf2;
+
+  /* Luz: el "brillo" del aire, para acentos y llamadas a la acción */
+  --aqua: #3fd4ff;
+  --aqua-soft: #8fe4ff;
+
+  /* Fondos oscuros (cielo nocturno → azul del logo) */
+  --navy-950: #030f22;
+  --navy-900: #061a33;
+  --navy-800: #0a2a52;
+  --navy-700: #0e3666;
+
+  /* Fondos claros (cielo de día) */
+  --ice: #eef5fc;
+  --ice-2: #dfecf9;
+  --white: #ffffff;
+
+  /* Texto */
+  --text: #0b1b33;
+  --text-muted: #4d6280;
+  --on-dark: #eaf2fc;
+  --on-dark-muted: #a3bad6;
+
+  /* Degradados de marca */
+  --grad-brand: linear-gradient(120deg, var(--aqua) 0%, var(--brand-400) 45%, var(--brand) 100%);
+  --grad-text: linear-gradient(100deg, #ffffff 0%, var(--aqua-soft) 40%, var(--aqua) 100%);
+
+  /* Escala de concentración (solo para datos y mapas) */
+  --c0: #173864;
+  --c1: #2c6fb5;
+  --c2: #6fb0d8;
+  --c3: #f2e27a;
+  --c4: #f5a142;
+  --c5: #e2582c;
+  --c6: #b0213b;
+
+  /* Tipografía */
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --max: 1320px;
+  --gutter: clamp(18px, 3vw, 40px);
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 30px;
+
+  /* Sombras */
+  --shadow-card: 0 30px 70px -35px rgba(10, 42, 82, .45), 0 2px 6px rgba(10, 42, 82, .06);
+  --shadow-glow: 0 14px 40px -12px rgba(63, 212, 255, .55);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}

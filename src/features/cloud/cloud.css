@@ -1,0 +1,19 @@
+/* ==========================================================================
+   LUWA · Panel de LUWA Cloud
+   ========================================================================== */
+.cloud-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: -90px; position: relative; z-index: 2; }
+.cloud-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cloud-action { position: relative; display: block; text-decoration: none; padding-right: 56px; }
+.cloud-action__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 18px; color: var(--white); background: var(--grad-brand); box-shadow: var(--shadow-glow); }
+.cloud-action__icon svg { width: 28px; height: 28px; }
+.cloud-action__go { position: absolute; right: 26px; bottom: 26px; font-size: 20px; color: var(--brand); transition: transform .3s var(--ease-out); }
+.cloud-action:hover .cloud-action__go { transform: translateX(4px); }
+.cloud-session { display: grid; gap: 12px; }
+.cloud-session .eyebrow { margin-bottom: 0; }
+.cloud-session__label { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
+.cloud-session__token { display: block; padding: 12px 14px; border-radius: 12px; font-size: 13px; word-break: break-all; color: var(--brand); background: var(--ice); }
+.cloud-session__tools { display: flex; gap: 10px; }
+.cloud-session__tools .btn { flex: 1; min-height: 44px; font-size: 14.5px; }
+.cloud-session__logout { min-height: 46px; background: linear-gradient(120deg, #47607f, #2a3e58); box-shadow: none; }
+@media (max-width: 1000px) { .cloud-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .cloud-actions { grid-template-columns: 1fr; } .cloud-layout { margin-top: -60px; } }

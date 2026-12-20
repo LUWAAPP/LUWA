@@ -1,0 +1,81 @@
+{
+  "_note": "Fuentes ILUSTRATIVAS para la animación de portada. No son mediciones. wind = rumbo hacia donde viaja la pluma (grados, 0 = norte).",
+  "gases": [
+    {
+      "id": "no2",
+      "label": "NO₂",
+      "hotspots": [
+        { "place": "Bogotá", "lat": 4.7, "lon": -74.1, "strength": 0.95, "wind": 250, "len": 5 },
+        { "place": "Ciudad de México", "lat": 19.4, "lon": -99.1, "strength": 1.0, "wind": 210, "len": 6 },
+        { "place": "Houston", "lat": 29.8, "lon": -95.4, "strength": 0.8, "wind": 300, "len": 5 },
+        { "place": "São Paulo", "lat": -23.5, "lon": -46.6, "strength": 0.85, "wind": 240, "len": 5 },
+        { "place": "Madrid", "lat": 40.4, "lon": -3.7, "strength": 0.7, "wind": 60, "len": 4 },
+        { "place": "Randstad", "lat": 52.1, "lon": 4.5, "strength": 0.9, "wind": 70, "len": 6 },
+        { "place": "Ruhr", "lat": 51.5, "lon": 7.2, "strength": 0.85, "wind": 80, "len": 5 },
+        { "place": "Lagos", "lat": 6.5, "lon": 3.4, "strength": 0.7, "wind": 20, "len": 4 },
+        { "place": "Delhi", "lat": 28.6, "lon": 77.2, "strength": 0.95, "wind": 120, "len": 6 },
+        { "place": "Beijing", "lat": 39.9, "lon": 116.4, "strength": 1.0, "wind": 130, "len": 7 }
+      ],
+      "i18n": {
+        "es": { "name": "Dióxido de nitrógeno", "sources": "tráfico, industria y combustión" },
+        "en": { "name": "Nitrogen dioxide", "sources": "traffic, industry and combustion" },
+        "nl": { "name": "Stikstofdioxide", "sources": "verkeer, industrie en verbranding" }
+      }
+    },
+    {
+      "id": "so2",
+      "label": "SO₂",
+      "hotspots": [
+        { "place": "Popocatépetl", "lat": 19.0, "lon": -98.6, "strength": 1.0, "wind": 80, "len": 8 },
+        { "place": "Golfo de México", "lat": 19.4, "lon": -92.0, "strength": 0.85, "wind": 290, "len": 7 },
+        { "place": "Nevado del Ruiz", "lat": 4.9, "lon": -75.3, "strength": 0.9, "wind": 270, "len": 7 },
+        { "place": "Chuquicamata", "lat": -22.3, "lon": -68.9, "strength": 0.7, "wind": 100, "len": 5 },
+        { "place": "Etna", "lat": 37.7, "lon": 15.0, "strength": 0.85, "wind": 120, "len": 6 },
+        { "place": "Highveld", "lat": -26.3, "lon": 29.0, "strength": 0.9, "wind": 60, "len": 6 },
+        { "place": "Norilsk", "lat": 69.3, "lon": 88.2, "strength": 0.95, "wind": 70, "len": 7 },
+        { "place": "Kīlauea", "lat": 19.4, "lon": -155.3, "strength": 0.9, "wind": 250, "len": 9 }
+      ],
+      "i18n": {
+        "es": { "name": "Dióxido de azufre", "sources": "refinerías, centrales térmicas y volcanes" },
+        "en": { "name": "Sulphur dioxide", "sources": "refineries, power plants and volcanoes" },
+        "nl": { "name": "Zwaveldioxide", "sources": "raffinaderijen, centrales en vulkanen" }
+      }
+    },
+    {
+      "id": "nh3",
+      "label": "NH₃",
+      "hotspots": [
+        { "place": "Países Bajos", "lat": 52.3, "lon": 5.8, "strength": 0.95, "wind": 60, "len": 5 },
+        { "place": "Valle del Po", "lat": 45.0, "lon": 10.0, "strength": 0.85, "wind": 90, "len": 5 },
+        { "place": "Punjab", "lat": 30.9, "lon": 75.8, "strength": 1.0, "wind": 120, "len": 7 },
+        { "place": "Valle del Cauca", "lat": 3.8, "lon": -76.3, "strength": 0.75, "wind": 20, "len": 4 },
+        { "place": "Iowa", "lat": 42.0, "lon": -93.5, "strength": 0.8, "wind": 70, "len": 6 },
+        { "place": "Delta del Nilo", "lat": 30.8, "lon": 31.0, "strength": 0.8, "wind": 160, "len": 5 },
+        { "place": "Llanura del Norte de China", "lat": 36.5, "lon": 115.5, "strength": 0.95, "wind": 110, "len": 6 }
+      ],
+      "i18n": {
+        "es": { "name": "Amoníaco", "sources": "granjas porcinas y avícolas, y fertilizantes" },
+        "en": { "name": "Ammonia", "sources": "pig and poultry farms, and fertilisers" },
+        "nl": { "name": "Ammoniak", "sources": "varkens- en pluimveebedrijven en kunstmest" }
+      }
+    },
+    {
+      "id": "ch4",
+      "label": "CH₄",
+      "hotspots": [
+        { "place": "Casanare", "lat": 5.3, "lon": -72.0, "strength": 0.9, "wind": 260, "len": 6 },
+        { "place": "Magdalena Medio", "lat": 7.1, "lon": -73.9, "strength": 0.8, "wind": 240, "len": 5 },
+        { "place": "Maracaibo", "lat": 10.6, "lon": -71.6, "strength": 0.9, "wind": 270, "len": 6 },
+        { "place": "Cuenca Pérmica", "lat": 31.8, "lon": -102.4, "strength": 1.0, "wind": 60, "len": 7 },
+        { "place": "Hassi R'Mel", "lat": 32.9, "lon": 3.3, "strength": 0.8, "wind": 100, "len": 5 },
+        { "place": "Turkmenistán", "lat": 38.5, "lon": 54.0, "strength": 0.95, "wind": 90, "len": 6 },
+        { "place": "Bangladés", "lat": 23.7, "lon": 90.4, "strength": 0.85, "wind": 40, "len": 5 }
+      ],
+      "i18n": {
+        "es": { "name": "Metano", "sources": "petróleo y gas, rellenos sanitarios y ganadería" },
+        "en": { "name": "Methane", "sources": "oil and gas, landfills and livestock" },
+        "nl": { "name": "Methaan", "sources": "olie en gas, stortplaatsen en veeteelt" }
+      }
+    }
+  ]
+}

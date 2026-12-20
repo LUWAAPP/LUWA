@@ -1,0 +1,477 @@
+{
+  "_contract": "Misma forma que devolverá GET /api/services?lang=xx. Ver docs/ARQUITECTURA.md",
+  "services": [
+    {
+      "id": "monitoreo",
+      "image": "assets/imagenes/portada/servicio-monitoreo.jpg",
+      "imagePosition": "30% 55%",
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "consultancy-services.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Vigilar una planta, refinería o granja",
+          "title": "Monitoreo de fuentes",
+          "kicker": "Industria · Agro",
+          "body": "Seguimos de forma periódica refinerías, granjas porcinas y avícolas y otras fuentes puntuales, cruzando satélite, sensores en tierra y modelos.",
+          "who": "Industrias, autoridades ambientales y gremios productivos.",
+          "get": "Mapas de concentración y reportes periódicos de cada fuente.",
+          "steps": [
+            "Nos cuentas qué fuente quieres vigilar y dónde está.",
+            "Diseñamos la mezcla de satélite, sensores y modelo para tu caso.",
+            "Recibes mapas y reportes con la frecuencia acordada."
+          ],
+          "primaryLabel": "Solicitar monitoreo",
+          "secondaryLabel": "Ver servicios de consultoría"
+        },
+        "en": {
+          "need": "Keep watch on a plant, refinery or farm",
+          "title": "Source monitoring",
+          "kicker": "Industry · Agriculture",
+          "body": "We regularly track refineries, pig and poultry farms and other point sources by combining satellite data, ground sensors and models.",
+          "who": "Industry, environmental authorities and producer associations.",
+          "get": "Concentration maps and periodic reports for each source.",
+          "steps": [
+            "Tell us which source you want to watch and where it is.",
+            "We design the right mix of satellite, sensors and modelling.",
+            "You receive maps and reports at the agreed frequency."
+          ],
+          "primaryLabel": "Request monitoring",
+          "secondaryLabel": "See consultancy services"
+        },
+        "nl": {
+          "need": "Een fabriek, raffinaderij of boerderij in de gaten houden",
+          "title": "Bronmonitoring",
+          "kicker": "Industrie · Landbouw",
+          "body": "We volgen raffinaderijen, varkens- en pluimveebedrijven en andere puntbronnen periodiek door satellietdata, grondsensoren en modellen te combineren.",
+          "who": "Industrie, milieu-autoriteiten en brancheorganisaties.",
+          "get": "Concentratiekaarten en periodieke rapporten per bron.",
+          "steps": [
+            "Vertel ons welke bron u wilt volgen en waar die ligt.",
+            "We stellen de juiste mix van satelliet, sensoren en model samen.",
+            "U ontvangt kaarten en rapporten met de afgesproken frequentie."
+          ],
+          "primaryLabel": "Monitoring aanvragen",
+          "secondaryLabel": "Bekijk adviesdiensten"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "emisiones",
+      "image": "assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png",
+      "imagePosition": "center 40%",
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "carbono.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Saber cuánto emite una fuente o región",
+          "title": "Estimación de emisiones",
+          "kicker": "Inversión satelital",
+          "body": "Calculamos cuánto emite una fuente o una región a partir de observaciones satelitales, asimilación de datos y modelos de química y transporte.",
+          "who": "Inventarios de emisiones, reportes climáticos y verificación.",
+          "get": "Emisión estimada y su comparación con los inventarios existentes.",
+          "steps": [
+            "Defines la fuente o región y el gas: CH₄, NO₂, SO₂…",
+            "Corremos la inversión con datos satelitales y modelos.",
+            "Recibes la emisión estimada, su incertidumbre y un informe."
+          ],
+          "primaryLabel": "Solicitar estimación",
+          "secondaryLabel": "Probar la calculadora de carbono"
+        },
+        "en": {
+          "need": "Know how much a source or region emits",
+          "title": "Emission estimation",
+          "kicker": "Satellite inversion",
+          "body": "We calculate how much a source or region emits using satellite observations, data assimilation and chemistry-transport models.",
+          "who": "Emission inventories, climate reporting and verification.",
+          "get": "Estimated emissions compared with existing inventories.",
+          "steps": [
+            "You define the source or region and the gas: CH₄, NO₂, SO₂…",
+            "We run the inversion with satellite data and models.",
+            "You receive the estimate, its uncertainty and a report."
+          ],
+          "primaryLabel": "Request an estimate",
+          "secondaryLabel": "Try the carbon calculator"
+        },
+        "nl": {
+          "need": "Weten hoeveel een bron of regio uitstoot",
+          "title": "Emissieschatting",
+          "kicker": "Satellietinversie",
+          "body": "We berekenen hoeveel een bron of regio uitstoot met satellietwaarnemingen, data-assimilatie en chemie-transportmodellen.",
+          "who": "Emissie-inventarissen, klimaatrapportage en verificatie.",
+          "get": "Geschatte emissies, vergeleken met bestaande inventarissen.",
+          "steps": [
+            "U kiest de bron of regio en het gas: CH₄, NO₂, SO₂…",
+            "Wij voeren de inversie uit met satellietdata en modellen.",
+            "U ontvangt de schatting, de onzekerheid en een rapport."
+          ],
+          "primaryLabel": "Schatting aanvragen",
+          "secondaryLabel": "Probeer de CO₂-calculator"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "plumas",
+      "image": "assets/imagenes/portada/servicio-plumas.jpg",
+      "imagePosition": "center",
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "data-methods.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Entender hacia dónde viaja una pluma",
+          "title": "Plumas y deposición",
+          "kicker": "Transporte atmosférico",
+          "body": "Simulamos el recorrido de una pluma contaminante desde su origen y mostramos dónde termina depositándose: suelo, agua o ecosistemas.",
+          "who": "Estudios de impacto ambiental y comunidades vecinas a una fuente.",
+          "get": "Trayectorias, mapas de deposición y visualizaciones en 3D.",
+          "steps": [
+            "Nos indicas la fuente, el contaminante y el periodo de interés.",
+            "Modelamos el transporte con meteorología real.",
+            "Recibes trayectorias, mapas de deposición y animaciones."
+          ],
+          "primaryLabel": "Solicitar análisis de plumas",
+          "secondaryLabel": "Ver datos y métodos"
+        },
+        "en": {
+          "need": "Understand where a plume travels",
+          "title": "Plumes and deposition",
+          "kicker": "Atmospheric transport",
+          "body": "We simulate the path of a pollution plume from its origin and show where it ends up being deposited: soil, water or ecosystems.",
+          "who": "Environmental impact studies and communities living near a source.",
+          "get": "Trajectories, deposition maps and 3D visualisations.",
+          "steps": [
+            "You tell us the source, the pollutant and the period of interest.",
+            "We model the transport with real meteorology.",
+            "You receive trajectories, deposition maps and animations."
+          ],
+          "primaryLabel": "Request a plume analysis",
+          "secondaryLabel": "See data and methods"
+        },
+        "nl": {
+          "need": "Begrijpen waar een pluim naartoe gaat",
+          "title": "Pluimen en depositie",
+          "kicker": "Atmosferisch transport",
+          "body": "We simuleren de route van een vervuilingspluim vanaf de bron en laten zien waar die neerslaat: op bodem, water of ecosystemen.",
+          "who": "Milieueffectstudies en omwonenden van een bron.",
+          "get": "Trajecten, depositiekaarten en 3D-visualisaties.",
+          "steps": [
+            "U geeft de bron, de stof en de periode door.",
+            "Wij modelleren het transport met echte meteorologie.",
+            "U ontvangt trajecten, depositiekaarten en animaties."
+          ],
+          "primaryLabel": "Pluimanalyse aanvragen",
+          "secondaryLabel": "Bekijk data en methoden"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "calidad-aire",
+      "image": "assets/imagenes/portada/servicio-calidad-aire.jpg",
+      "imagePosition": "center",
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "data-methods.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Evaluar la calidad del aire de una zona",
+          "title": "Calidad del aire y nitrógeno",
+          "kicker": "NOx · NH₃",
+          "body": "Analizamos óxidos de nitrógeno y amoníaco para explicar la calidad del aire de una zona y el impacto del nitrógeno en su entorno.",
+          "who": "Ciudades, entidades de salud pública y ordenamiento territorial.",
+          "get": "Diagnóstico de calidad del aire y mapa de las zonas más afectadas.",
+          "steps": [
+            "Delimitamos contigo la zona y las preguntas a responder.",
+            "Unimos satélite, sensores y modelos para esa zona.",
+            "Recibes el diagnóstico y recomendaciones claras."
+          ],
+          "primaryLabel": "Solicitar diagnóstico",
+          "secondaryLabel": "Ver datos y métodos"
+        },
+        "en": {
+          "need": "Assess air quality in an area",
+          "title": "Air quality and nitrogen",
+          "kicker": "NOx · NH₃",
+          "body": "We analyse nitrogen oxides and ammonia to explain an area's air quality and the impact of nitrogen on its surroundings.",
+          "who": "Cities, public-health agencies and land-use planning.",
+          "get": "An air-quality diagnosis and a map of the most affected zones.",
+          "steps": [
+            "Together we define the area and the questions to answer.",
+            "We combine satellite, sensors and models for that area.",
+            "You receive the diagnosis and clear recommendations."
+          ],
+          "primaryLabel": "Request a diagnosis",
+          "secondaryLabel": "See data and methods"
+        },
+        "nl": {
+          "need": "De luchtkwaliteit van een gebied beoordelen",
+          "title": "Luchtkwaliteit en stikstof",
+          "kicker": "NOx · NH₃",
+          "body": "We analyseren stikstofoxiden en ammoniak om de luchtkwaliteit van een gebied en de impact van stikstof op de omgeving te verklaren.",
+          "who": "Gemeenten, GGD's en ruimtelijke ordening.",
+          "get": "Een diagnose van de luchtkwaliteit en een kaart van de meest getroffen zones.",
+          "steps": [
+            "Samen bepalen we het gebied en de vragen.",
+            "We combineren satelliet, sensoren en modellen voor dat gebied.",
+            "U ontvangt de diagnose en heldere aanbevelingen."
+          ],
+          "primaryLabel": "Diagnose aanvragen",
+          "secondaryLabel": "Bekijk data en methoden"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "sensores",
+      "image": "assets/imagenes/imagenes_generales/sensor_3.jpeg",
+      "imagePosition": "center",
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "sensing.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Medir donde no hay estaciones",
+          "title": "Redes de sensores de bajo costo",
+          "kicker": "Monitoreo en tierra",
+          "body": "Diseñamos, instalamos e integramos redes de sensores de bajo costo conectadas a nuestro sistema de asimilación de datos.",
+          "who": "Zonas sin infraestructura de monitoreo o con presupuesto limitado.",
+          "get": "Red instalada y datos integrados a la plataforma LUWA.",
+          "steps": [
+            "Revisamos contigo el territorio y lo que hay que medir.",
+            "Diseñamos la red e instalamos los sensores.",
+            "Ves los datos integrados y calibrados en la plataforma."
+          ],
+          "primaryLabel": "Solicitar una red",
+          "secondaryLabel": "Conocer la red de sensores"
+        },
+        "en": {
+          "need": "Measure where there are no stations",
+          "title": "Low-cost sensor networks",
+          "kicker": "Ground monitoring",
+          "body": "We design, install and integrate low-cost sensor networks connected to our data-assimilation system.",
+          "who": "Areas with little monitoring infrastructure or a limited budget.",
+          "get": "An installed network with data integrated into the LUWA platform.",
+          "steps": [
+            "We review the area and what needs measuring with you.",
+            "We design the network and install the sensors.",
+            "You see calibrated, integrated data on the platform."
+          ],
+          "primaryLabel": "Request a network",
+          "secondaryLabel": "Explore the sensor network"
+        },
+        "nl": {
+          "need": "Meten waar geen meetstations zijn",
+          "title": "Goedkope sensornetwerken",
+          "kicker": "Grondmetingen",
+          "body": "We ontwerpen, installeren en integreren goedkope sensornetwerken die gekoppeld zijn aan ons data-assimilatiesysteem.",
+          "who": "Gebieden met weinig meetinfrastructuur of een beperkt budget.",
+          "get": "Een geïnstalleerd netwerk met data in het LUWA-platform.",
+          "steps": [
+            "We bekijken samen het gebied en wat er gemeten moet worden.",
+            "We ontwerpen het netwerk en installeren de sensoren.",
+            "U ziet gekalibreerde, geïntegreerde data in het platform."
+          ],
+          "primaryLabel": "Netwerk aanvragen",
+          "secondaryLabel": "Bekijk het sensornetwerk"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "nube",
+      "image": "assets/imagenes/imagenes_generales/sensor_1.jpeg",
+      "imagePosition": "center 35%",
+      "primary": {
+        "href": "leaflet_hpc_estimate.html"
+      },
+      "secondary": {
+        "href": "auth.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Simular sin montar infraestructura",
+          "title": "Simulación en la nube",
+          "kicker": "LOTOS-EUROS bajo demanda",
+          "body": "Corre simulaciones de química y transporte atmosférico en nuestra nube cuando las necesites, sin comprar ni mantener servidores.",
+          "who": "Investigadores, universidades y equipos técnicos.",
+          "get": "Simulaciones a la medida de tu dominio y periodo.",
+          "steps": [
+            "Dibuja tu dominio en el mapa y estima el tiempo de CPU.",
+            "Conéctate a LUWA Cloud con tu cuenta.",
+            "Lanza la simulación y descarga los resultados."
+          ],
+          "primaryLabel": "Estimar mi simulación",
+          "secondaryLabel": "Conectar a la Nube"
+        },
+        "en": {
+          "need": "Run simulations without your own servers",
+          "title": "Cloud simulation",
+          "kicker": "LOTOS-EUROS on demand",
+          "body": "Run atmospheric chemistry and transport simulations on our cloud whenever you need them, without buying or maintaining servers.",
+          "who": "Researchers, universities and technical teams.",
+          "get": "Simulations sized to your domain and period.",
+          "steps": [
+            "Draw your domain on the map and estimate CPU time.",
+            "Connect to LUWA Cloud with your account.",
+            "Launch the simulation and download the results."
+          ],
+          "primaryLabel": "Estimate my simulation",
+          "secondaryLabel": "Connect to Cloud"
+        },
+        "nl": {
+          "need": "Simuleren zonder eigen servers",
+          "title": "Simulatie in de cloud",
+          "kicker": "LOTOS-EUROS op aanvraag",
+          "body": "Draai simulaties van atmosferische chemie en transport in onze cloud wanneer u wilt, zonder servers te kopen of te beheren.",
+          "who": "Onderzoekers, universiteiten en technische teams.",
+          "get": "Simulaties op maat van uw domein en periode.",
+          "steps": [
+            "Teken uw domein op de kaart en schat de rekentijd.",
+            "Log in op LUWA Cloud met uw account.",
+            "Start de simulatie en download de resultaten."
+          ],
+          "primaryLabel": "Mijn simulatie schatten",
+          "secondaryLabel": "Verbinden met de cloud"
+        }
+      },
+      "featured": true
+    },
+    {
+      "id": "agro",
+      "image": null,
+      "imagePosition": "center",
+      "featured": false,
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "agricultural-atlas.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Medir el impacto de una granja o zona agrícola",
+          "title": "Emisiones agrícolas",
+          "kicker": "NH₃ · NOx · Deposición",
+          "body": "Evaluación de emisiones relacionadas con granjas porcinas, granjas avícolas y actividades intensivas en nitrógeno, con atención a NH₃, NOx y los impactos de la deposición.",
+          "who": "Productores, gremios agropecuarios y autoridades ambientales.",
+          "get": "Mapas de emisión y deposición, y comparación entre zonas productivas.",
+          "steps": [
+            "Nos indicas las granjas o la zona agrícola de interés.",
+            "Combinamos satélite, inventarios y modelos de deposición.",
+            "Recibes mapas y un informe con los impactos del nitrógeno."
+          ],
+          "primaryLabel": "Solicitar evaluación",
+          "secondaryLabel": "Explorar el atlas agrícola"
+        },
+        "en": {
+          "need": "Measure the impact of a farm or agricultural area",
+          "title": "Agricultural emissions",
+          "kicker": "NH₃ · NOx · Deposition",
+          "body": "Assessment of emissions related to pig farms, chicken farms and nitrogen-intensive activities, with attention to NH₃, NOx and deposition impacts.",
+          "who": "Producers, farming associations and environmental authorities.",
+          "get": "Emission and deposition maps, and comparisons between production areas.",
+          "steps": [
+            "You tell us the farms or agricultural area of interest.",
+            "We combine satellite data, inventories and deposition models.",
+            "You receive maps and a report on nitrogen impacts."
+          ],
+          "primaryLabel": "Request an assessment",
+          "secondaryLabel": "Explore the agricultural atlas"
+        },
+        "nl": {
+          "need": "De impact van een boerderij of landbouwgebied meten",
+          "title": "Landbouwemissies",
+          "kicker": "NH₃ · NOx · Depositie",
+          "body": "Beoordeling van emissies gerelateerd aan varkenshouderijen, pluimveehouderijen en stikstofintensieve activiteiten, met aandacht voor NH₃, NOx en depositie-effecten.",
+          "who": "Producenten, landbouworganisaties en milieu-autoriteiten.",
+          "get": "Emissie- en depositiekaarten en vergelijkingen tussen productiegebieden.",
+          "steps": [
+            "U geeft de boerderijen of het landbouwgebied door.",
+            "We combineren satellietdata, inventarissen en depositiemodellen.",
+            "U ontvangt kaarten en een rapport over de stikstofimpact."
+          ],
+          "primaryLabel": "Beoordeling aanvragen",
+          "secondaryLabel": "Bekijk de landbouwatlas"
+        }
+      }
+    },
+    {
+      "id": "reportes",
+      "image": null,
+      "imagePosition": "center",
+      "featured": false,
+      "primary": {
+        "href": "contact.html"
+      },
+      "secondary": {
+        "href": "data-methods.html"
+      },
+      "i18n": {
+        "es": {
+          "need": "Sustentar una decisión, un permiso o una política",
+          "title": "Informes técnicos",
+          "kicker": "Apoyo a decisiones",
+          "body": "Preparación de informes técnicos, diagnósticos visuales y material de apoyo a la toma de decisiones para gestión ambiental, permisos y discusión de políticas.",
+          "who": "Gestión ambiental, trámites de permisos y discusiones de política pública.",
+          "get": "Un informe técnico con diagnósticos visuales listo para presentar.",
+          "steps": [
+            "Nos cuentas la decisión o el trámite que necesitas sustentar.",
+            "Reunimos y analizamos los datos y modelos pertinentes.",
+            "Recibes el informe y lo revisamos contigo."
+          ],
+          "primaryLabel": "Solicitar un informe",
+          "secondaryLabel": "Ver datos y métodos"
+        },
+        "en": {
+          "need": "Support a decision, a permit or a policy",
+          "title": "Technical reports",
+          "kicker": "Decision support",
+          "body": "Preparation of technical reports, visual diagnostics and decision-support material for environmental management, permitting and policy discussions.",
+          "who": "Environmental management, permitting and public-policy discussions.",
+          "get": "A technical report with visual diagnostics, ready to present.",
+          "steps": [
+            "You tell us the decision or permit you need to support.",
+            "We gather and analyse the relevant data and models.",
+            "You receive the report and we review it with you."
+          ],
+          "primaryLabel": "Request a report",
+          "secondaryLabel": "See data and methods"
+        },
+        "nl": {
+          "need": "Een besluit, vergunning of beleid onderbouwen",
+          "title": "Technische rapporten",
+          "kicker": "Besluitvormingsondersteuning",
+          "body": "Opstellen van technische rapporten, visuele diagnostiek en besluitvormingsondersteunend materiaal voor milieubeheer, vergunningverlening en beleidsdiscussies.",
+          "who": "Milieubeheer, vergunningverlening en beleidsdiscussies.",
+          "get": "Een technisch rapport met visuele diagnostiek, klaar om te presenteren.",
+          "steps": [
+            "U vertelt welk besluit of welke vergunning u moet onderbouwen.",
+            "We verzamelen en analyseren de relevante data en modellen.",
+            "U ontvangt het rapport en we bespreken het samen."
+          ],
+          "primaryLabel": "Rapport aanvragen",
+          "secondaryLabel": "Bekijk data en methoden"
+        }
+      }
+    }
+  ]
+}

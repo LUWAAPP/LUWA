@@ -1,0 +1,45 @@
+{
+  "_note": "Factores ILUSTRATIVOS de la calculadora de carbono (kg CO₂e por unidad). Los mismos valores de la calculadora anterior. Misma forma que devolverá GET /api/emission-factors?lang=xx",
+  "factors": [
+    {
+      "id": "gasolina", "scope": "s1", "factor": 2.31, "placeholder": 2500,
+      "i18n": {
+        "es": { "label": "Combustible de flota (gasolina)", "unit": "litros", "unitOne": "litro" },
+        "en": { "label": "Fleet fuel (gasoline)", "unit": "liters", "unitOne": "liter" },
+        "nl": { "label": "Wagenparkbrandstof (benzine)", "unit": "liter", "unitOne": "liter" }
+      }
+    },
+    {
+      "id": "gasnat", "scope": "s1", "factor": 2.02, "placeholder": 850,
+      "i18n": {
+        "es": { "label": "Combustión estacionaria (gas natural)", "unit": "m³", "unitOne": "m³" },
+        "en": { "label": "Stationary combustion (natural gas)", "unit": "m³", "unitOne": "m³" },
+        "nl": { "label": "Stationaire verbranding (aardgas)", "unit": "m³", "unitOne": "m³" }
+      }
+    },
+    {
+      "id": "electricidad", "scope": "s2", "factor": 0.432, "placeholder": 18500,
+      "i18n": {
+        "es": { "label": "Consumo de electricidad de la red", "unit": "kWh", "unitOne": "kWh" },
+        "en": { "label": "Grid electricity consumption", "unit": "kWh", "unitOne": "kWh" },
+        "nl": { "label": "Elektriciteitsverbruik van het net", "unit": "kWh", "unitOne": "kWh" }
+      }
+    },
+    {
+      "id": "residuos", "scope": "s3", "factor": 580.0, "placeholder": 4,
+      "i18n": {
+        "es": { "label": "Residuos sólidos", "unit": "toneladas", "unitOne": "tonelada" },
+        "en": { "label": "Solid waste", "unit": "metric tons", "unitOne": "metric ton" },
+        "nl": { "label": "Vast afval", "unit": "ton", "unitOne": "ton" }
+      }
+    },
+    {
+      "id": "vuelos", "scope": "s3", "factor": 250.0, "placeholder": 15,
+      "i18n": {
+        "es": { "label": "Viajes de trabajo (horas de vuelo)", "unit": "horas", "unitOne": "hora de vuelo" },
+        "en": { "label": "Business travel (flight hours)", "unit": "hours", "unitOne": "flight hour" },
+        "nl": { "label": "Zakenreizen (vlieguren)", "unit": "uur", "unitOne": "vlieguur" }
+      }
+    }
+  ]
+}

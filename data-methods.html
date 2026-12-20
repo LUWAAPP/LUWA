@@ -1,671 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="is-loading">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Datos y Métodos" data-section-nl="Data &amp; Methoden">LUWA · Unified Atmospheric Laboratory | Data &amp; Methods</title>
-  <script src="assets/page-title.js?v=20261209"></script>
-  <!-- Ruta de CSS actualizada -->
-  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
-
-  <style>
-    main {
-      margin-top: 0;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-
-    .intro {
-      max-width: 850px;
-      margin: 0 auto 2rem auto;
-      color: #555;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .methods-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .method-card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      width: 310px;
-      padding: 1.5rem;
-      text-align: left;
-      transition: transform 0.3s ease;
-    }
-
-    .method-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .method-card--linked {
-      position: relative;
-    }
-
-    .method-card--linked:focus-within {
-      outline: 2px solid #0056b3;
-      outline-offset: 3px;
-    }
-
-    .method-card .method-link {
-      display: inline-block;
-      margin-top: .35rem;
-      color: #0056b3;
-      font-weight: 600;
-      text-underline-offset: .2em;
-    }
-
-    .method-reference {
-      color: inherit;
-      text-underline-offset: .2em;
-    }
-
-    .method-reference:focus-visible {
-      outline: 2px solid #0056b3;
-      outline-offset: 3px;
-    }
-
-    .method-card .method-link::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 12px;
-    }
-
-    .method-card img {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-    }
-
-    .method-card h2 {
-      font-size: 1.2rem;
-      color: #1a73e8;
-      margin-bottom: 0.7rem;
-    }
-
-    .method-card p {
-      font-size: 0.95rem;
-      color: #555;
-      line-height: 1.5;
-    }
-
-    .btn-row {
-      margin-top: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #333;
-      color: white;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .btn:hover {
-      background: #555;
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #007bff, #0056b3);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #0069d9, #004a99);
-      box-shadow: 0 4px 12px rgba(0,123,255,0.25);
-    }
-
-    .inputs-panel {
-      display: none;
-      max-width: 1240px;
-      margin: 2.5rem auto 0 auto;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
-      text-align: left;
-      overflow: hidden;
-      border: 1px solid #e8edf5;
-    }
-
-    .inputs-panel.is-visible {
-      display: block;
-      animation: fadeIn 0.25s ease-in;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .inputs-header {
-      padding: 1.8rem 2rem;
-      background: linear-gradient(135deg, #f4f8ff, #ffffff);
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .inputs-header h2 {
-      margin: 0 0 0.55rem 0;
-      color: #003c8f;
-      font-size: 1.42rem;
-    }
-
-    .inputs-header p {
-      margin: 0;
-      color: #555;
-      line-height: 1.6;
-      font-size: 0.98rem;
-    }
-
-    .humath-box {
-      padding: 1.4rem 2rem;
-      background: #fbfcff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .humath-box h3 {
-      margin: 0 0 0.75rem 0;
-      color: #003c8f;
-      font-size: 1.12rem;
-    }
-
-    .humath-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .humath-card,
-    .plain-card,
-    .domain-card {
-      background: #fff;
-      border: 1px solid #e4eaf2;
-      border-radius: 12px;
-      padding: 1rem;
-    }
-
-    .humath-card h4,
-    .plain-card h3,
-    .domain-card h3 {
-      margin: 0 0 0.45rem 0;
-      color: #1a73e8;
-      font-size: 1rem;
-    }
-
-    .humath-card p,
-    .plain-card p,
-    .domain-card p {
-      margin: 0.25rem 0;
-      color: #555;
-      line-height: 1.45;
-      font-size: 0.92rem;
-    }
-
-    .plain-summary {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      padding: 1.4rem 2rem;
-      background: #fff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .domain-summary {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      padding: 1.4rem 2rem;
-      background: #fbfcff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .domain-card h3 {
-      color: #003c8f;
-    }
-
-    .domain-card ul {
-      margin: 0.45rem 0 0 1.1rem;
-      padding: 0;
-      color: #555;
-      line-height: 1.55;
-      font-size: 0.92rem;
-    }
-
-    .table-note {
-      padding: 1rem 2rem 1.2rem 2rem;
-      color: #555;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      background: #fff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .input-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: #fff;
-    }
-
-    .input-table {
-      width: 100%;
-      min-width: 1920px;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      color: #333;
-    }
-
-    .input-table th {
-      background: #003c8f;
-      color: #fff;
-      padding: 0.85rem;
-      text-align: left;
-      vertical-align: top;
-      line-height: 1.35;
-      font-weight: 700;
-    }
-
-    .input-table td {
-      padding: 0.85rem;
-      border-bottom: 1px solid #e8edf5;
-      vertical-align: top;
-      line-height: 1.45;
-    }
-
-    .input-table tbody tr:nth-child(even) {
-      background: #f8fbff;
-    }
-
-    .input-table tbody tr:hover {
-      background: #eef5ff;
-    }
-
-    .category-cell {
-      font-weight: 700;
-      color: #003c8f;
-      width: 15%;
-    }
-
-    .status-pill {
-      display: inline-block;
-      margin-top: 0.4rem;
-      padding: 0.18rem 0.5rem;
-      border-radius: 999px;
-      background: #eaf2ff;
-      color: #0056b3;
-      font-size: 0.77rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .status-confirmed {
-      background: #e9f7ef;
-      color: #196f3d;
-    }
-
-    .status-ready {
-      background: #edf7ff;
-      color: #075985;
-    }
-
-    details {
-      margin-top: 0.45rem;
-      padding: 0.45rem 0.55rem;
-      border-radius: 8px;
-      background: #f4f8ff;
-      border: 1px solid #e3ecfb;
-    }
-
-    summary {
-      cursor: pointer;
-      color: #0056b3;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
-
-    details p,
-    details ul {
-      margin: 0.45rem 0 0 0;
-      color: #555;
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-
-    details ul {
-      padding-left: 1rem;
-    }
-
-    .inputs-footer {
-      padding: 1rem 2rem 1.4rem 2rem;
-      background: #fbfcff;
-      color: #555;
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .inputs-footer strong,
-    .table-note strong,
-    .input-table strong,
-    .domain-card strong,
-    .humath-card strong {
-      color: #003c8f;
-    }
-
-    .resolution-callout {
-      padding: 1.2rem 2rem;
-      background: #f7fbff;
-      border-bottom: 1px solid #e8edf5;
-      color: #444;
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-
-    .resolution-callout strong {
-      color: #003c8f;
-    }
-
-    .resolution-review {
-      padding: 1.4rem 2rem;
-      background: #fff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .resolution-review h3 {
-      margin: 0 0 0.5rem 0;
-      color: #003c8f;
-      font-size: 1.15rem;
-    }
-
-    .resolution-review p {
-      margin: 0 0 1rem 0;
-      color: #555;
-      line-height: 1.55;
-      font-size: 0.92rem;
-    }
-
-    .resolution-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid #e8edf5;
-      border-radius: 12px;
-    }
-
-    .resolution-table {
-      width: 100%;
-      min-width: 1180px;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      color: #333;
-    }
-
-    .resolution-table th {
-      background: #eef5ff;
-      color: #003c8f;
-      padding: 0.8rem;
-      text-align: left;
-      vertical-align: top;
-      line-height: 1.35;
-      font-weight: 700;
-      border-bottom: 1px solid #dbe8fb;
-    }
-
-    .resolution-table td {
-      padding: 0.8rem;
-      border-bottom: 1px solid #e8edf5;
-      vertical-align: top;
-      line-height: 1.45;
-    }
-
-    .resolution-table tbody tr:nth-child(even) {
-      background: #f8fbff;
-    }
-
-    .resolution-table a,
-    .input-table a,
-    .inputs-footer a,
-    .table-note a {
-      color: #0056b3;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .resolution-table a:hover,
-    .input-table a:hover,
-    .inputs-footer a:hover,
-    .table-note a:hover {
-      text-decoration: underline;
-    }
-
-
-    .source-url {
-      display: inline-block;
-      margin-top: 0.25rem;
-      word-break: break-all;
-      overflow-wrap: anywhere;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 0.78rem;
-      color: #0056b3;
-      font-weight: 700;
-    }
-
-    .source-label {
-      display: block;
-      color: #003c8f;
-      font-weight: 700;
-      margin-top: 0.45rem;
-    }
-
-    .verified-note {
-      margin-top: 0.75rem;
-      color: #555;
-      font-size: 0.88rem;
-    }
-
-
-    .back-btn {
-      display: inline-block;
-      margin-top: 2rem;
-      background: linear-gradient(135deg, #007bff, #0056b3);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .back-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
-    }
-
-
-
-    .io-summary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      padding: 1.4rem 2rem;
-      background: #fff;
-      border-bottom: 1px solid #e8edf5;
-    }
-
-    .io-card {
-      background: #fff;
-      border: 1px solid #e4eaf2;
-      border-radius: 12px;
-      padding: 1rem;
-    }
-
-    .io-card h3 {
-      margin: 0 0 0.45rem 0;
-      color: #1a73e8;
-      font-size: 1rem;
-    }
-
-    .io-card p {
-      margin: 0.25rem 0;
-      color: #555;
-      line-height: 1.45;
-      font-size: 0.92rem;
-    }
-
-    .io-arrow {
-      font-weight: 700;
-      color: #003c8f;
-    }
-
-    @media (max-width: 1000px) {
-      .humath-grid,
-      .plain-summary,
-      .io-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      main { margin-top: 0; }
-
-      .humath-grid,
-      .plain-summary,
-      .domain-summary,
-      .io-summary {
-        grid-template-columns: 1fr;
-        padding: 1rem;
-      }
-
-      .inputs-header,
-      .humath-box,
-      .resolution-callout,
-      .resolution-review,
-      .table-note,
-      .inputs-footer {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-
-      .input-table {
-        font-size: 0.82rem;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos y Métodos | LUWA</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#061a33">
+  <link rel="icon" href="assets/imagenes/imagenes_generales/LOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/page.css">
+  <link rel="stylesheet" href="src/features/data/data.css">
+  <script type="module" src="src/features/data/data.page.js"></script>
 </head>
+<body data-page="data">
+  <luwa-header active="data"></luwa-header>
 
-<body>
-  <header>
-    <!-- Ruta de Logo actualizada -->
-    <a href="/">
-  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
-</a>
-    <h1>Data & Methods</h1>
-
-    <nav class="luwa-main-nav">
-    <a href="/">Home</a>
-    <a href="about.html">About</a>
-    <a href="consultancy-services.html">Consultancy Services</a>
-    <a href="data-methods.html" class="active">Data & Methods</a>
-    <a href="sensing.html">Sensing Network</a>
-    <a href="contact.html">Contact</a>
-    <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
-  </nav>
-  </header>
-
-  <main>
-    <p class="intro">
-      LUWA integrates satellite observations, atmospheric transport modelling and lightweight
-      emission-estimation methods. The workflow combines TROPOMI-based products, meteorological
-      data, data assimilation and LOTOS-EUROS simulations to support source-level environmental
-      analysis.
-    </p>
-
-    <section class="methods-grid">
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
-        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
-        <p>
-          Integration of observations and model outputs to improve the representation of
-          atmospheric composition, transport and source influence.
-        </p>
+  <main id="contenido">
+    <section class="ph" aria-labelledby="page-title">
+      <div class="ph__orbit" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <ol class="ph__crumbs rise" aria-label="Breadcrumb">
+          <li><a href="index.html" data-i18n="pages.common.home">Inicio</a></li>
+          <li aria-current="page" data-i18n="pages.data.crumb"></li>
+        </ol>
+        <h1 id="page-title" class="ph__title rise rise-1" data-i18n-html="pages.data.title"></h1>
+        <p class="ph__lead rise rise-2" data-i18n="pages.data.lead"></p>
+        <div class="ph__actions rise rise-3">
+          <a class="btn" href="#metodos"><span data-i18n="pages.data.methodsTitle"></span> <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--glass" href="leaflet_hpc_estimate.html" data-i18n="pages.data.toolDomain"></a>
+        </div>
       </div>
+      <svg class="wave wave--to-light" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52 V120 H0 Z" fill="#eef5fc"/>
+        <path class="wave__line-light" d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52" fill="none" stroke="rgba(63,212,255,.6)" stroke-width="2"/>
+      </svg>
+    </section>
 
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations">
-        <h2>Satellite Observations</h2>
-        <p>
-          Use of satellite products, including TROPOMI-based observations, to detect spatial
-          patterns of NO<sub>2</sub>, SO<sub>2</sub>, NH<sub>3</sub> and related atmospheric signals.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
-        <h2>Emission Estimation</h2>
-        <p>
-          Application of lightweight methods and inverse-modelling concepts to estimate emissions
-          from point sources, industrial areas and agricultural systems.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <h2>Cloud-based Atmospheric Modelling</h2>
-        <p>
-          LUWA runs large-scale atmospheric chemistry and transport simulations on demand. LOTOS-EUROS is currently available through this service.
-        </p>
-        <p><a class="method-reference" href="https://airqualitymodeling.tno.nl/lotos-euros/">LOTOS-EUROS · TNO</a></p>
-      </div>
-
-      <div class="method-card">
-        <h2>Lightweight methods for emission estimation</h2>
-        <p>
-          We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.
-        </p>
-        <p><a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
-      </div>
-
-      <div class="method-card method-card--linked" id="computational-planning">
-        <h2>Industrial emissions estimation</h2>
-        <p>
-          Estimate greenhouse gas emissions from industrial activities, including fuel and electricity use. This calculator uses illustrative emission factors and gives an initial estimate in tonnes of CO₂ equivalent.
-        </p>
-        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
+    <section class="sec sec--ice" id="metodos" aria-labelledby="methods-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <div>
+            <p class="eyebrow eyebrow--light" data-i18n="pages.data.methodsEyebrow"></p>
+            <h2 id="methods-title" class="sec__h" data-i18n="pages.data.methodsTitle"></h2>
+          </div>
+          <p class="sec__lead" data-i18n="pages.data.methodsLead"></p>
+        </header>
+        <div class="methods" data-methods></div>
       </div>
     </section>
 
-    <div class="btn-row">
-      <a href="https://lotos-euros.tno.nl/" target="_blank" class="btn">TNO LOTOS-EUROS</a>
-      <a href="https://carboninversion.com/" target="_blank" class="btn">IMI System</a>
-      <button class="btn" onclick="window.open('leaflet_hpc_estimate.html','_blank')">
-        Configure Simulation Domain
-      </button>
-      <button
-        id="inputsTableButton"
-        class="btn btn-primary"
-        type="button"
-        aria-expanded="false"
-        aria-controls="lotosInputsPanel"
-        onclick="toggleInputsTable()">
-        View LOTOS-EUROS input-output table
-      </button>
-    </div>
+    <section class="sec sec--dark sec--tail" aria-labelledby="tools-title">
+      <svg class="wave wave--top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#eef5fc"/>
+      </svg>
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="pages.data.toolsEyebrow"></p>
+            <h2 id="tools-title" class="sec__h" data-i18n="pages.data.toolsTitle"></h2>
+          </div>
+          <p class="sec__lead" data-i18n="pages.data.tableHint"></p>
+        </header>
+        <div class="dm-tools reveal">
+          <a class="dm-tool" href="https://lotos-euros.tno.nl/" target="_blank" rel="noopener"><span class="dm-tool__k">TNO</span><span data-i18n="pages.data.toolLotos"></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="dm-tool" href="https://carboninversion.com/" target="_blank" rel="noopener"><span class="dm-tool__k">IMI</span><span data-i18n="pages.data.toolImi"></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="dm-tool" href="leaflet_hpc_estimate.html"><span class="dm-tool__k">CPU</span><span data-i18n="pages.data.toolDomain"></span><span class="arrow" aria-hidden="true">→</span></a>
+          <button class="dm-tool dm-tool--primary" id="inputsTableButton" type="button" aria-expanded="false" aria-controls="lotosInputsPanel">
+            <span class="dm-tool__k">I/O</span><span data-table-label data-i18n="pages.data.viewTable"></span><span class="arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
 
-    <section id="lotosInputsPanel" class="inputs-panel" aria-label="LOTOS-EUROS input-output table for Humath">
+        <div class="dm-panel-wrap">
+      <div id="lotosInputsPanel" class="inputs-panel" hidden aria-label="LOTOS-EUROS input-output table for Humath">
       <div class="inputs-header">
         <h2>LOTOS-EUROS simulation: input → output table</h2>
         <p>
@@ -1168,33 +580,18 @@
           <strong>Scientific reference:</strong> the LOTOS-EUROS inputs, process names and model-output logic summarized here are based on the <strong>LOTOS-EUROS Reference Guide v2.3.000</strong>, December 2023, by <strong>A.M.M. Manders-Groot and the LOTOS-EUROS team</strong>. The verified URLs in the table provide the current online entry points for checking the external input products and official model documentation.
         </p>
       </div>
-    </section>
-
-    <div style="text-align:center;">
-      <a href="/" class="back-btn">← Back to Home</a>
     </div>
+        </div>
+      </div>
+      <svg class="wave wave--to-dark" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#061a33"/>
+      </svg>
+    </section>
   </main>
 
-  <footer>
-    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
-  </footer>
-
-  <script>
-    function toggleInputsTable() {
-      const panel = document.getElementById('lotosInputsPanel');
-      const button = document.getElementById('inputsTableButton');
-      const isVisible = panel.classList.toggle('is-visible');
-
-      button.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
-      button.textContent = isVisible
-        ? 'Hide LOTOS-EUROS input-output table'
-        : 'View LOTOS-EUROS input-output table';
-
-      if (isVisible) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  </script>
-  <script src="assets/language.js?v=20261209-industrial-emissions"></script>
+  <luwa-footer></luwa-footer>
+  <!-- Temporal: traduce la tabla técnica LOTOS-EUROS mientras se migra a i18n/ -->
+  <span class="luwa-language-switcher" hidden style="display:none !important"></span>
+  <script src="assets/language.js?v=20261219-paginas"></script>
 </body>
 </html>

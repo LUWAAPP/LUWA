@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-section-es="Conectar a la Nube" data-section-nl="Verbinden met Cloud">LUWA · Unified Atmospheric Laboratory | Connect to Cloud</title>
+  <script src="assets/page-title.js?v=20261209"></script>
+  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css" />
+  <style>
+    main { margin-top: 0; padding: 2rem 1rem; text-align: center; }
+    .auth-card {
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      max-width: 420px; margin: 2rem auto; padding: 2rem; text-align: left;
+    }
+    .auth-card label { display:block; margin-bottom: .5rem; font-weight:500; color:#333; }
+    .auth-card input {
+      width: 100%; padding: .7rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 6px;
+      font-size: 1rem; font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+    .auth-card button {
+      width: 100%; background: linear-gradient(135deg, #007bff, #0056b3); color: #fff; border: none;
+      padding: 12px; border-radius: 6px; cursor: pointer; font-size: 1rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .auth-card button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,123,255,.3); }
+    .auth-card button:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+    .msg { margin-top: .75rem; font-weight: 500; display:none; }
+    .msg.ok { color: #2e7d32; }
+    .msg.err { color: #c62828; }
+    .hint { margin-top: 1rem; font-size: .9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+   <a href="/">
+  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
+</a>
+    <h1>Authenticate to LUWA Cloud</h1>
+    <nav class="luwa-main-nav">
+      <a href="/">Home</a>
+      <a href="about.html">About</a>
+      <a href="consultancy-services.html">Consultancy Services</a>
+      <a href="data-methods.html">Data & Methods</a>
+      <a href="sensing.html">Sensing Network</a>
+      <a href="visits.html">Visits</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-card">
+      <h2 style="margin-bottom:1rem;">Sign in</h2>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+
+      <button id="loginBtn" type="button">Connect</button>
+
+      <div id="okMsg" class="msg ok">Authenticated. Redirecting…</div>
+      <div id="errMsg" class="msg err">Authentication failed. Check credentials.</div>
+
+      <div class="hint">
+        This signs in to the LUWA Cloud API. After success, the session token is stored in your browser for subsequent calls.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
+  </footer>
+
+  <script>
+    const API_BASE = "https://api.luwaapp.com";
+
+    const loginBtn = document.getElementById("loginBtn");
+    const okMsg = document.getElementById("okMsg");
+    const errMsg = document.getElementById("errMsg");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+
+    async function login() {
+      okMsg.style.display = "none";
+      errMsg.style.display = "none";
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        errMsg.textContent = "Enter username and password.";
+        errMsg.style.display = "block";
+        return;
+      }
+
+      const form = new FormData();
+      form.append("username", username);
+      form.append("password", password);
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Connecting...";
+
+      try {
+        const resp = await fetch(`${API_BASE}/login`, {
+          method: "POST",
+          body: form
+        });
+
+        if (!resp.ok) {
+          errMsg.textContent = "Authentication failed. Check credentials.";
+          errMsg.style.display = "block";
+          return;
+        }
+
+        const data = await resp.json();
+
+        if (!data.token) {
+          errMsg.textContent = "Authentication response did not include a token.";
+          errMsg.style.display = "block";
+          return;
+        }
+
+        localStorage.setItem("luwa_token", data.token);
+
+        okMsg.style.display = "block";
+
+        setTimeout(() => {
+          window.location.href = "cloud.html";
+        }, 800);
+
+      } catch (e) {
+        errMsg.textContent = "Connection error. Verify API URL.";
+        errMsg.style.display = "block";
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Connect";
+      }
+    }
+
+    loginBtn.addEventListener("click", login);
+
+    passwordInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        login();
+      }
+    });
+  </script>
+  <script src="assets/language.js?v=20261208-nav"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

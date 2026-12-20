@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-section-es="Contacto" data-section-nl="Contact">LUWA · Unified Atmospheric Laboratory | Contact</title>
+  <script src="assets/page-title.js?v=20261209"></script>
+  <!-- Ruta de CSS actualizada -->
+  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
+  <style>
+    main {
+      margin-top: 0;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 2rem;
+    }
+
+    .contact-form {
+      text-align: left;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .contact-form button {
+      width: 100%;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+    }
+
+    .success-message {
+      display: none;
+      color: green;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    .sending {
+      display: none;
+      color: #007bff;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <!-- Ruta de Logo actualizada -->
+   <a href="/">
+  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
+</a>
+    <h1>Contact LUWA Consulting</h1>
+    <nav class="luwa-main-nav">
+    <a href="/">Home</a>
+    <a href="about.html">About</a>
+    <a href="consultancy-services.html">Consultancy Services</a>
+    <a href="data-methods.html">Data & Methods</a>
+    <a href="sensing.html">Sensing Network</a>
+    <a href="contact.html" class="active">Contact</a>
+    <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
+  </nav>
+  </header>
+
+  <main>
+    <div class="contact-card">
+      <h2>Send us a message</h2>
+      <form
+        id="contactForm"
+        action="https://formspree.io/f/mqayonga"
+        method="POST"
+        class="contact-form"
+      >
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" name="_replyto" id="email" required>
+
+        <label for="message">Message:</label>
+        <textarea name="message" id="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+        <p class="sending" id="sendingMessage">Sending message...</p>
+        <p class="success-message" id="successMessage">✅ Message sent successfully!</p>
+      </form>
+
+      <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
+  </footer>
+
+  <script>
+    // Submit to two Formspree endpoints
+    const form = document.getElementById("contactForm");
+    const sendingMessage = document.getElementById("sendingMessage");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      sendingMessage.style.display = "block";
+      successMessage.style.display = "none";
+
+      const data = new FormData(form);
+
+      // First recipient
+      await fetch("https://formspree.io/f/manpzvky", {
+        method: "POST",
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      // Second recipient — replace with your second Formspree endpoint
+      await fetch("https://formspree.io/f/mgvnbddl", {
+        method: "POST",
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      sendingMessage.style.display = "none";
+      successMessage.style.display = "block";
+      form.reset();
+    });
+  </script>
+  <script>
+    // Viene de la portada: contact.html?servicio=<nombre del servicio>.
+    // Se agrega como campo oculto (llega en el correo) y se antepone al mensaje.
+    (function () {
+      var servicio = new URLSearchParams(location.search).get('servicio');
+      var form = document.getElementById('contactForm');
+      var message = document.getElementById('message');
+      if (!servicio || !form || !message) return;
+      servicio = servicio.slice(0, 120);
+      var hidden = document.createElement('input');
+      hidden.type = 'hidden'; hidden.name = 'servicio'; hidden.value = servicio;
+      form.appendChild(hidden);
+      if (!message.value) message.value = '[' + servicio + '] ';
+    })();
+  </script>
+  <script src="assets/language.js?v=20261208-nav"></script>
+</body>
+</html>

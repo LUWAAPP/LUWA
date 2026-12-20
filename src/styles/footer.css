@@ -1,0 +1,19 @@
+/* ==========================================================================
+   LUWA · Pie de página (<luwa-footer>)
+   ========================================================================== */
+luwa-footer { display: block; }
+.lf { position: relative; background: var(--navy-900); color: var(--on-dark-muted); }
+.lf__in { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-block: 56px 32px; align-items: start; }
+.lf__brand { display: flex; gap: 14px; align-items: center; }
+.lf__logo { width: 52px; height: 52px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 4px rgba(63, 212, 255, .12); }
+.lf__word { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .08em; color: var(--white); line-height: 1.1; }
+.lf__tag { font-size: 14px; margin-top: 4px; max-width: 280px; }
+.lf__col { display: grid; align-content: start; gap: 9px; }
+.lf__h { font-family: var(--font-display); color: var(--aqua); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.lf__col a { color: var(--on-dark); text-decoration: none; font-size: 14.5px; width: fit-content; transition: color .2s ease; }
+.lf__col a:hover { color: var(--aqua); }
+.lf__base {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 20px 28px; font-size: 13px; color: #6f8bad;
+  background: linear-gradient(rgba(255, 255, 255, .08), rgba(255, 255, 255, .08)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+@media (max-width: 760px) { .lf__in { grid-template-columns: 1fr 1fr; } .lf__brand { grid-column: 1 / -1; } }

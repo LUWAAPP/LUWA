@@ -1,0 +1,117 @@
+{
+  "_contract": "Ejemplos de la portada (antes en el index anterior). Misma forma que devolverá GET /api/showcase?lang=xx",
+  "examples": [
+    {
+      "id": "map",
+      "type": "swipe",
+      "media": {
+        "under": "assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png",
+        "over": "assets/imagenes/imagenes_generales/preview_observations_Colombia.png"
+      },
+      "links": {
+        "imi": "https://carboninversion.com/",
+        "over": "assets/imagenes/imagenes_generales/preview_observations_Colombia.png",
+        "under": "assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png"
+      },
+      "i18n": {
+        "es": {
+          "label": "Inversión de emisiones",
+          "summary": "Comparamos lo que ve el satélite (metano sobre Colombia) con las emisiones que se esperaban. Las diferencias muestran dónde se emite más de lo que dicen los inventarios.",
+          "sliderLabel": "Comparar metano satelital y emisiones a priori",
+          "overTitle": "Metano satelital", "overUnit": "ppb", "overAlt": "Observaciones satelitales de metano sobre Colombia",
+          "underTitle": "Emisiones a priori", "underUnit": "kg km⁻² h⁻¹", "underAlt": "Mapa de emisiones a priori para Colombia",
+          "note": "Desliza para comparar. Los mapas muestran magnitudes distintas.",
+          "imiLabel": "Conocer el Sistema IMI",
+          "overLink": "Abrir mapa completo de metano",
+          "underLink": "Abrir mapa completo de emisiones"
+        },
+        "en": {
+          "label": "Emission inversion",
+          "summary": "We compare what the satellite sees (methane over Colombia) with the emissions that were expected. The differences show where more is emitted than the inventories say.",
+          "sliderLabel": "Compare satellite methane and prior emissions",
+          "overTitle": "Satellite methane", "overUnit": "ppb", "overAlt": "Satellite methane observations over Colombia",
+          "underTitle": "Prior emissions", "underUnit": "kg km⁻² h⁻¹", "underAlt": "Prior emissions map for Colombia",
+          "note": "Drag to compare. The maps show different quantities.",
+          "imiLabel": "Explore the IMI System",
+          "overLink": "Open full methane map",
+          "underLink": "Open full emissions map"
+        },
+        "nl": {
+          "label": "Emissie-inversie",
+          "summary": "We vergelijken wat de satelliet ziet (methaan boven Colombia) met de verwachte emissies. De verschillen laten zien waar meer wordt uitgestoten dan de inventarissen aangeven.",
+          "sliderLabel": "Satellietmethaan en a-priori-emissies vergelijken",
+          "overTitle": "Satellietmethaan", "overUnit": "ppb", "overAlt": "Satellietwaarnemingen van methaan boven Colombia",
+          "underTitle": "A-priori-emissies", "underUnit": "kg km⁻² h⁻¹", "underAlt": "Kaart met a-priori-emissies voor Colombia",
+          "note": "Sleep om te vergelijken. De kaarten tonen verschillende grootheden.",
+          "imiLabel": "Bekijk het IMI-systeem",
+          "overLink": "Open volledige methaankaart",
+          "underLink": "Open volledige emissiekaart"
+        }
+      }
+    },
+    {
+      "id": "gif",
+      "type": "image",
+      "media": { "src": "assets/imagenes/imagenes_generales/Canarias.gif" },
+      "links": { "satelliteNl": "https://temis.nl/" },
+      "i18n": {
+        "es": {
+          "label": "GIF satelital",
+          "summary": "Una secuencia de observaciones del satélite TROPOMI sobre las Islas Canarias: así seguimos día a día lo que pasa en la atmósfera.",
+          "title": "Animación satelital sobre Canarias",
+          "text": "Explora nuestras observaciones basadas en TROPOMI:",
+          "linkLabel": "Visitar la base de datos web Satellite NL",
+          "alt": "TROPOMI — Canarias"
+        },
+        "en": {
+          "label": "Satellite GIF",
+          "summary": "A sequence of TROPOMI satellite observations over the Canary Islands: this is how we follow what happens in the atmosphere day by day.",
+          "title": "Satellite animation over the Canary Islands",
+          "text": "Explore our TROPOMI-based observations:",
+          "linkLabel": "Visit the Satellite NL webpage database",
+          "alt": "TROPOMI — Canary Islands"
+        },
+        "nl": {
+          "label": "Satellietanimatie",
+          "summary": "Een reeks TROPOMI-satellietwaarnemingen boven de Canarische Eilanden: zo volgen we dag na dag wat er in de atmosfeer gebeurt.",
+          "title": "Satellietanimatie boven de Canarische Eilanden",
+          "text": "Ontdek onze op TROPOMI gebaseerde waarnemingen:",
+          "linkLabel": "Bezoek de Satellite NL-webpagina database",
+          "alt": "TROPOMI — Canarische Eilanden"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "type": "video",
+      "media": { "src": "assets/Videos/so2%20in%20LE_LOTOS_MEX_conc-3d_20160813.mp4" },
+      "links": {},
+      "i18n": {
+        "es": {
+          "label": "Simulación CTM",
+          "summary": "Con un modelo de transporte químico reproducimos cómo viaja y se transforma el dióxido de azufre en la atmósfera, hora a hora.",
+          "title": "Simulación del transporte químico del dióxido de azufre (SO₂)",
+          "ctmName": "Modelo de Transporte Químico",
+          "ctmDesc": "Simula cómo se desplazan y reaccionan los contaminantes en la atmósfera.",
+          "fallback": "Tu navegador no puede reproducir este vídeo."
+        },
+        "en": {
+          "label": "CTM simulation",
+          "summary": "With a chemical transport model we reproduce how sulfur dioxide travels and transforms in the atmosphere, hour by hour.",
+          "title": "Chemical transport simulation of sulfur dioxide (SO₂)",
+          "ctmName": "Chemical Transport Model",
+          "ctmDesc": "Simulates how pollutants move and react in the atmosphere.",
+          "fallback": "Your browser does not support the video tag."
+        },
+        "nl": {
+          "label": "CTM-simulatie",
+          "summary": "Met een chemisch transportmodel bootsen we uur na uur na hoe zwaveldioxide zich in de atmosfeer verplaatst en omzet.",
+          "title": "Chemische transportsimulatie van zwaveldioxide (SO₂)",
+          "ctmName": "Chemisch transportmodel",
+          "ctmDesc": "Simuleert hoe verontreinigende stoffen zich door de atmosfeer verplaatsen en reageren.",
+          "fallback": "Je browser kan deze video niet afspelen."
+        }
+      }
+    }
+  ]
+}

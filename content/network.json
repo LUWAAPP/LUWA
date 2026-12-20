@@ -1,0 +1,101 @@
+{
+  "_contract": "Misma forma que devolverá GET /api/network?lang=xx",
+  "contacts": [
+    {
+      "id": "knmi",
+      "logo": "assets/imagenes/network/knmi-logo.png",
+      "logoAlt": "KNMI",
+      "portrait": "assets/imagenes/perfiles/Profile_4.jpeg",
+      "person": "Michiel van Weele",
+      "href": "https://www.knmi.nl/over-het-knmi/about",
+      "i18n": {
+        "es": {
+          "title": "KNMI — Real Instituto Meteorológico de los Países Bajos",
+          "contact": "Contacto científico: Michiel van Weele",
+          "bio": "Científico atmosférico especializado en composición atmosférica, calidad del aire, interacciones climáticas y observaciones satelitales.",
+          "linkLabel": "Visitar KNMI"
+        },
+        "en": {
+          "title": "KNMI — Royal Netherlands Meteorological Institute",
+          "contact": "Scientific contact: Michiel van Weele",
+          "bio": "Atmospheric scientist specializing in atmospheric composition, air quality, climate interactions, and satellite observations.",
+          "linkLabel": "Visit KNMI"
+        },
+        "nl": {
+          "title": "KNMI — Koninklijk Nederlands Meteorologisch Instituut",
+          "contact": "Wetenschappelijk contact: Michiel van Weele",
+          "bio": "Atmosferisch wetenschapper gespecialiseerd in atmosferische samenstelling, luchtkwaliteit, klimaatinteracties en satellietwaarnemingen.",
+          "linkLabel": "Bezoek KNMI"
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "tno",
+      "logo": null,
+      "href": "https://www.tno.nl/en/",
+      "i18n": {
+        "es": {
+          "title": "TNO",
+          "desc": "Investigación aplicada en áreas como clima, calidad del aire y observación de la Tierra.",
+          "linkLabel": "Visitar TNO"
+        },
+        "en": {
+          "title": "TNO",
+          "desc": "Applied research in areas including climate, air quality and Earth observation.",
+          "linkLabel": "Visit TNO"
+        },
+        "nl": {
+          "title": "TNO",
+          "desc": "Toegepast onderzoek op het gebied van onder meer klimaat, luchtkwaliteit en aardobservatie.",
+          "linkLabel": "Bezoek TNO"
+        }
+      }
+    },
+    {
+      "id": "cams",
+      "logo": "assets/imagenes/network/cams-logo.png",
+      "href": "https://atmosphere.copernicus.eu/",
+      "i18n": {
+        "es": {
+          "title": "CAMS — Servicio de Vigilancia Atmosférica de Copernicus",
+          "desc": "Información sobre composición atmosférica, pronósticos de calidad del aire y acceso a datos.",
+          "linkLabel": "Explorar CAMS"
+        },
+        "en": {
+          "title": "CAMS — Copernicus Atmosphere Monitoring Service",
+          "desc": "Atmospheric composition information, air quality forecasts and data access.",
+          "linkLabel": "Explore CAMS"
+        },
+        "nl": {
+          "title": "CAMS — Copernicus Atmosphere Monitoring Service",
+          "desc": "Informatie over atmosferische samenstelling, luchtkwaliteitsverwachtingen en toegang tot gegevens.",
+          "linkLabel": "Ontdek CAMS"
+        }
+      }
+    },
+    {
+      "id": "c3s",
+      "logo": null,
+      "href": "https://climate.copernicus.eu/",
+      "i18n": {
+        "es": {
+          "title": "C3S — Servicio de Cambio Climático de Copernicus",
+          "desc": "Información climática, conjuntos de datos y herramientas para comprender la variabilidad y el cambio climático.",
+          "linkLabel": "Explorar C3S"
+        },
+        "en": {
+          "title": "C3S — Copernicus Climate Change Service",
+          "desc": "Climate information, datasets and tools for understanding climate variability and change.",
+          "linkLabel": "Explore C3S"
+        },
+        "nl": {
+          "title": "C3S — Copernicus Climate Change Service",
+          "desc": "Klimaatinformatie, datasets en hulpmiddelen om klimaatvariabiliteit en klimaatverandering te begrijpen.",
+          "linkLabel": "Ontdek C3S"
+        }
+      }
+    }
+  ]
+}
