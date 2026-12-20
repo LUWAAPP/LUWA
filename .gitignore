@@ -1,0 +1,11 @@
+# Metadatos de Windows / Dropbox (rompen el clon en Windows)
+*Zone.Identifier
+*com.dropbox.attrs
+
+# Sistema
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Editor
+.vscode/

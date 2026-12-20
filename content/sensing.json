@@ -1,0 +1,167 @@
+{
+  "_contract": "Misma forma que devolverá GET /api/sensing?lang=xx",
+  "gallery": [
+    {
+      "image": "assets/imagenes/imagenes_generales/sensor_1.jpeg",
+      "i18n": {
+        "es": {
+          "caption": "Dispositivo Acoplado al Laboratorio",
+          "text": "Configuración de pruebas en el laboratorio de baterías y dispositivo de sensado.",
+          "alt": "Dispositivo Acoplado al Laboratorio"
+        },
+        "en": {
+          "caption": "Laboratory-Coupled Device",
+          "text": "Testing setup in the battery laboratory and sensing device.",
+          "alt": "Laboratory-Coupled Device"
+        },
+        "nl": {
+          "caption": "Laboratoriumgekoppeld Apparaat",
+          "text": "Testopstelling in het batterijlaboratorium en meetapparaat.",
+          "alt": "Laboratoriumgekoppeld Apparaat"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/sensor_2.png",
+      "i18n": {
+        "es": {
+          "caption": "Dispositivo Completamente Ensamblado",
+          "text": "Nodo sensor montado en pared con cubierta protectora.",
+          "alt": "Dispositivo Completamente Ensamblado"
+        },
+        "en": {
+          "caption": "Fully Assembled Device",
+          "text": "Wall-mounted sensor node with protective cover.",
+          "alt": "Fully Assembled Device"
+        },
+        "nl": {
+          "caption": "Volledig Geassembleerd Apparaat",
+          "text": "Wandgemonteerde sensornode met beschermkap.",
+          "alt": "Volledig Geassembleerd Apparaat"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/sensor_3.jpeg",
+      "i18n": {
+        "es": {
+          "caption": "Arquitectura Interna",
+          "text": "PCB, microcontrolador y sensores de calidad del aire.",
+          "alt": "Arquitectura Interna"
+        },
+        "en": {
+          "caption": "Internal Architecture",
+          "text": "PCB, microcontroller, and air quality sensors.",
+          "alt": "Internal Architecture"
+        },
+        "nl": {
+          "caption": "Interne Architectuur",
+          "text": "Printplaat, microcontroller en luchtkwaliteitssensoren.",
+          "alt": "Interne Architectuur"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/sensor_4.png",
+      "i18n": {
+        "es": {
+          "caption": "Ensamblaje de Campo",
+          "text": "Gabinete final listo para despliegue en campo.",
+          "alt": "Ensamblaje de Campo"
+        },
+        "en": {
+          "caption": "Field Assembly",
+          "text": "Final enclosure ready for field deployment.",
+          "alt": "Field Assembly"
+        },
+        "nl": {
+          "caption": "Veldmontage",
+          "text": "Definitieve behuizing gereed voor plaatsing in het veld.",
+          "alt": "Veldmontage"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/LUWA_PCB.jpeg",
+      "i18n": {
+        "es": {
+          "caption": "Desarrollo de PCB de LUWA",
+          "text": "Desarrollo de hardware electrónico y prototipado de circuitos impresos.",
+          "alt": "Desarrollo de PCB de LUWA"
+        },
+        "en": {
+          "caption": "LUWA PCB Development",
+          "text": "Electronic hardware development and PCB prototyping.",
+          "alt": "LUWA PCB Development"
+        },
+        "nl": {
+          "caption": "LUWA-printplaatontwikkeling",
+          "text": "Ontwikkeling van elektronische hardware en prototyping van printplaten.",
+          "alt": "LUWA-printplaatontwikkeling"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/LUWA1_PCB.jpeg",
+      "i18n": {
+        "es": {
+          "caption": "Diseño e Integración de PCB",
+          "text": "Desarrollo e integración de componentes electrónicos.",
+          "alt": "Diseño e Integración de PCB"
+        },
+        "en": {
+          "caption": "PCB Design & Integration",
+          "text": "Development and integration of electronic components.",
+          "alt": "PCB Design & Integration"
+        },
+        "nl": {
+          "caption": "Printplaatontwerp en Integratie",
+          "text": "Ontwikkeling en integratie van elektronische componenten.",
+          "alt": "Printplaatontwerp en Integratie"
+        }
+      }
+    },
+    {
+      "image": "assets/imagenes/imagenes_generales/LUWA2_PCB.jpeg",
+      "i18n": {
+        "es": {
+          "caption": "Desarrollo de Hardware Electrónico",
+          "text": "Prototipado de circuitos impresos y proceso de desarrollo de hardware.",
+          "alt": "Desarrollo de Hardware Electrónico"
+        },
+        "en": {
+          "caption": "Electronic Hardware Development",
+          "text": "PCB prototyping and hardware development process.",
+          "alt": "Electronic Hardware Development"
+        },
+        "nl": {
+          "caption": "Elektronische Hardwareontwikkeling",
+          "text": "Prototyping van printplaten en het hardwareontwikkelingsproces.",
+          "alt": "Elektronische Hardwareontwikkeling"
+        }
+      }
+    }
+  ],
+  "adopters": [
+    {
+      "id": "epitech",
+      "name": "Epitech Spain",
+      "href": "https://www.epitech-it.es/",
+      "logo": "https://newsroom.epitech.eu/wp-content/uploads/2025/12/epitech_logo_bleu-1-300x75.png",
+      "i18n": {
+        "es": {
+          "text": "Epitech Spain ha adquirido módulos de sensado LUWA para la enseñanza práctica y el desarrollo de sensores.",
+          "linkLabel": "Visitar el sitio de Epitech España"
+        },
+        "en": {
+          "text": "Epitech Spain has purchased LUWA sensing modules for hands-on teaching and sensor development.",
+          "linkLabel": "Visit Epitech Spain website"
+        },
+        "nl": {
+          "text": "Epitech Spain heeft LUWA-sensormodules aangeschaft voor praktijkgericht onderwijs en sensorontwikkeling.",
+          "linkLabel": "Bezoek de website van Epitech Spanje"
+        }
+      }
+    }
+  ]
+}

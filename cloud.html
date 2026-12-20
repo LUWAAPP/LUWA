@@ -1,149 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="is-loading">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Panel de la Nube" data-section-nl="Clouddashboard">LUWA · Unified Atmospheric Laboratory | Cloud Dashboard</title>
-  <script src="assets/page-title.js?v=20261209"></script>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      margin: 0;
-    }
-
-    header {
-      background: #003c8f;
-      color: white;
-      padding: 0.75rem 2rem;
-      display: flex;
-      align-items: center;
-    }
-
-    header img {
-      height: 72px;
-      width: auto;
-      max-width: 240px;
-      object-fit: contain;
-      margin-right: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .card {
-      background: white;
-      max-width: 420px;
-      margin: 4rem auto;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-
-    .token-box {
-      background: #eef3ff;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      margin: 1rem 0;
-      word-break: break-all;
-      font-family: monospace;
-      font-size: 0.85rem;
-    }
-
-    button,
-    .dashboard-link {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      background: #007bff;
-      color: white;
-      border: none;
-      padding: 0.7rem 1.2rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      text-decoration: none;
-      margin-top: 0.8rem;
-      text-align: center;
-    }
-
-    button:hover,
-    .dashboard-link:hover {
-      background: #0056b3;
-    }
-
-    #domainBtn {
-      background: #28a745;
-    }
-
-    #domainBtn:hover {
-      background: #1f7f35;
-    }
-
-    .sensors-link {
-      background: #1f6f8b;
-    }
-
-    .sensors-link:hover {
-      background: #15566d;
-    }
-
-    #logoutBtn {
-      background: #6c757d;
-    }
-
-    #logoutBtn:hover {
-      background: #545b62;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de la Nube | LUWA</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#061a33">
+  <link rel="icon" href="assets/imagenes/imagenes_generales/LOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/page.css">
+  <link rel="stylesheet" href="src/features/cloud/cloud.css">
+  <script>try{if(!localStorage.getItem("luwa_token"))location.replace("auth.html")}catch(e){}</script>
+  <script type="module" src="src/features/cloud/cloud.page.js"></script>
 </head>
+<body data-page="cloud">
+  <luwa-header active=""></luwa-header>
 
-<body>
-  <header>
-    <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="LUWA logo" onerror="this.onerror=null; this.src='LOGO.png';">
-    <h2>LUWA Cloud Dashboard</h2>
-  </header>
+  <main id="contenido">
+    <section class="ph" aria-labelledby="page-title">
+      <div class="ph__orbit" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <ol class="ph__crumbs rise" aria-label="Breadcrumb">
+          <li><a href="index.html" data-i18n="pages.common.home">Inicio</a></li>
+          <li aria-current="page" data-i18n="pages.cloud.crumb"></li>
+        </ol>
+        <h1 id="page-title" class="ph__title rise rise-1" data-i18n-html="pages.cloud.title"></h1>
+        <p class="ph__lead rise rise-2" data-i18n="pages.cloud.lead"></p>
+      </div>
+      <svg class="wave wave--to-light" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52 V120 H0 Z" fill="#eef5fc"/>
+        <path class="wave__line-light" d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52" fill="none" stroke="rgba(63,212,255,.6)" stroke-width="2"/>
+      </svg>
+    </section>
 
-  <div class="card">
-    <h3>Welcome to LUWA Cloud</h3>
-    <p>Authenticated session detected.</p>
+    <section class="sec sec--ice sec--tail">
+      <div class="wrap cloud-layout">
+        <div class="cloud-actions" data-actions></div>
+        <aside class="card card--pad cloud-session reveal">
+          <p class="eyebrow eyebrow--light" data-i18n="pages.cloud.session"></p>
+          <p class="cloud-session__label" data-i18n="pages.cloud.token"></p>
+          <code class="cloud-session__token" data-token>••••••••••••</code>
+          <div class="cloud-session__tools">
+            <button class="btn btn--outline" type="button" data-show-token data-i18n="pages.cloud.showToken"></button>
+            <button class="btn btn--outline" type="button" data-copy-token data-i18n="pages.cloud.copy"></button>
+          </div>
+          <button class="btn cloud-session__logout" type="button" data-logout data-i18n="pages.cloud.logout"></button>
+        </aside>
+      </div>
+      <svg class="wave wave--to-dark" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#061a33"/>
+      </svg>
+    </section>
+  </main>
 
-    <div class="token-box" id="tokenBox"></div>
-
-    <button id="domainBtn">Domain Selection</button>
-
-    <a
-      class="dashboard-link sensors-link"
-      href="https://influx.iot.unloquer.org/orgs/ad5f9f0649c20615/data-explorer?fluxScriptEditor"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Low-cost sensors
-    </a>
-
-    <button id="logoutBtn">Logout</button>
-  </div>
-
-  <script>
-    const token = localStorage.getItem("luwa_token");
-    const tokenBox = document.getElementById("tokenBox");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const domainBtn = document.getElementById("domainBtn");
-
-    if (!token) {
-      window.location.href = "auth.html";
-    } else {
-      tokenBox.textContent = "Token: " + token;
-    }
-
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("luwa_token");
-      window.location.href = "auth.html";
-    });
-
-    domainBtn.addEventListener("click", () => {
-      window.location.href = "map.html";
-    });
-  </script>
+  <luwa-footer></luwa-footer>
 </body>
 </html>
+

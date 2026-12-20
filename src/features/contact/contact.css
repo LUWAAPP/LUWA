@@ -1,0 +1,24 @@
+/* ==========================================================================
+   LUWA · Contacto
+   ========================================================================== */
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: -90px; position: relative; z-index: 2; }
+.contact-card__title { margin: 0 0 22px; font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -.02em; }
+.contact-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.contact-form .btn { margin-top: 4px; }
+.contact-form .btn[disabled] { opacity: .6; cursor: wait; }
+
+.contact-aside { display: grid; gap: 22px; }
+.contact-next { background: linear-gradient(135deg, var(--brand-500), var(--brand) 55%, var(--navy-800)); color: var(--white); }
+.contact-next h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 700; font-size: 24px; }
+.contact-next__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.contact-next__list li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; font-size: 15.5px; line-height: 1.55; color: rgba(255, 255, 255, .9); }
+.contact-next__n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: var(--font-display); font-weight: 700; color: var(--brand); background: var(--white); }
+
+.contact-also { display: grid; padding: 0 4px; }
+.contact-also .eyebrow { margin-bottom: 8px; color: var(--brand); }
+.contact-also__link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 2px; border-bottom: 1px solid rgba(21, 89, 160, .15); font-weight: 600; color: var(--text); text-decoration: none; transition: color .2s ease, padding .3s var(--ease-out); }
+.contact-also__link:hover { color: var(--brand); padding-left: 8px; }
+.contact-also__link .arrow { color: var(--brand); }
+
+@media (max-width: 1080px) { .contact-layout { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .contact-form__row { grid-template-columns: 1fr; } .contact-layout { margin-top: -60px; } }

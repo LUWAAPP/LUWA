@@ -1,180 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="is-loading">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Contacto" data-section-nl="Contact">LUWA · Unified Atmospheric Laboratory | Contact</title>
-  <script src="assets/page-title.js?v=20261209"></script>
-  <!-- Ruta de CSS actualizada -->
-  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
-  <style>
-    main {
-      margin-top: 0;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-
-    .contact-card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      max-width: 500px;
-      margin: 2rem auto;
-      padding: 2rem;
-    }
-
-    .contact-form {
-      text-align: left;
-    }
-
-    .contact-form label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-      color: #333;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 0.7rem;
-      margin-bottom: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .contact-form button {
-      width: 100%;
-      background: linear-gradient(135deg, #007bff, #0056b3);
-      color: white;
-      border: none;
-      padding: 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .contact-form button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
-    }
-
-    .back-btn {
-      display: inline-block;
-      margin-top: 2rem;
-      background: linear-gradient(135deg, #007bff, #0056b3);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .back-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
-    }
-
-    .success-message {
-      display: none;
-      color: green;
-      margin-top: 1rem;
-      font-weight: 500;
-    }
-
-    .sending {
-      display: none;
-      color: #007bff;
-      font-weight: 500;
-      margin-top: 1rem;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | LUWA</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#061a33">
+  <link rel="icon" href="assets/imagenes/imagenes_generales/LOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/page.css">
+  <link rel="stylesheet" href="src/features/contact/contact.css">
+  <script type="module" src="src/features/contact/contact.page.js"></script>
 </head>
+<body data-page="contact">
+  <luwa-header active="contact"></luwa-header>
 
-<body>
-  <header>
-    <!-- Ruta de Logo actualizada -->
-   <a href="/">
-  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
-</a>
-    <h1>Contact LUWA Consulting</h1>
-    <nav class="luwa-main-nav">
-    <a href="/">Home</a>
-    <a href="about.html">About</a>
-    <a href="consultancy-services.html">Consultancy Services</a>
-    <a href="data-methods.html">Data & Methods</a>
-    <a href="sensing.html">Sensing Network</a>
-    <a href="contact.html" class="active">Contact</a>
-    <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
-  </nav>
-  </header>
+  <main id="contenido">
+    <section class="ph" aria-labelledby="page-title">
+      <div class="ph__orbit" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <ol class="ph__crumbs rise" aria-label="Breadcrumb">
+          <li><a href="index.html" data-i18n="pages.common.home">Inicio</a></li>
+          <li aria-current="page" data-i18n="pages.contact.crumb"></li>
+        </ol>
+        <h1 id="page-title" class="ph__title rise rise-1" data-i18n-html="pages.contact.title"></h1>
+        <p class="ph__lead rise rise-2" data-i18n="pages.contact.lead"></p>
+      </div>
+      <svg class="wave wave--to-light" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52 V120 H0 Z" fill="#eef5fc"/>
+        <path class="wave__line-light" d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52" fill="none" stroke="rgba(63,212,255,.6)" stroke-width="2"/>
+      </svg>
+    </section>
 
-  <main>
-    <div class="contact-card">
-      <h2>Send us a message</h2>
-      <form
-        id="contactForm"
-        action="https://formspree.io/f/mqayonga"
-        method="POST"
-        class="contact-form"
-      >
-        <label for="name">Name:</label>
-        <input type="text" name="name" id="name" required>
+    <section class="sec sec--ice sec--tail">
+      <div class="wrap contact-layout">
+        <div class="card card--pad contact-card reveal">
+          <h2 class="contact-card__title" data-i18n="pages.contact.formTitle"></h2>
+          <!-- Se envía a los dos destinatarios de Formspree que usaba la página anterior -->
+          <form id="contactForm" class="contact-form" action="https://formspree.io/f/mqayonga" method="POST" novalidate>
+            <div class="contact-form__row">
+              <div class="field">
+                <label for="name" data-i18n="pages.contact.name"></label>
+                <input type="text" name="name" id="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email" data-i18n="pages.contact.email"></label>
+                <input type="email" name="_replyto" id="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="servicio"><span data-i18n="pages.contact.service"></span> <small data-i18n="pages.contact.optional"></small></label>
+              <select name="servicio" id="servicio" data-service-select></select>
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="pages.contact.message"></label>
+              <textarea name="message" id="message" rows="6" required></textarea>
+            </div>
+            <button class="btn" type="submit"><span data-i18n="pages.contact.submit"></span> <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="form-status form-status--wait" data-status="sending" role="status" data-i18n="pages.contact.sending"></p>
+            <p class="form-status form-status--ok" data-status="ok" role="status" data-i18n="pages.contact.ok"></p>
+            <p class="form-status form-status--error" data-status="error" role="alert" data-i18n="pages.contact.error"></p>
+          </form>
+        </div>
 
-        <label for="email">Email:</label>
-        <input type="email" name="_replyto" id="email" required>
-
-        <label for="message">Message:</label>
-        <textarea name="message" id="message" rows="5" required></textarea>
-
-        <button type="submit">Send Message</button>
-        <p class="sending" id="sendingMessage">Sending message...</p>
-        <p class="success-message" id="successMessage">✅ Message sent successfully!</p>
-      </form>
-
-      <a href="/" class="back-btn">← Back to Home</a>
-    </div>
+        <aside class="contact-aside reveal">
+          <div class="card card--pad contact-next">
+            <h2 data-i18n="pages.contact.nextTitle"></h2>
+            <ol class="contact-next__list" data-next></ol>
+          </div>
+          <div class="contact-also">
+            <p class="eyebrow eyebrow--light" data-i18n="pages.contact.alsoTitle"></p>
+            <a class="contact-also__link" href="consultancy-services.html"><span data-i18n="pages.contact.alsoServices"></span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="contact-also__link" href="leaflet_hpc_estimate.html"><span data-i18n="pages.contact.alsoEstimate"></span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="contact-also__link" href="auth.html"><span data-i18n="pages.contact.alsoCloud"></span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+      <svg class="wave wave--to-dark" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#061a33"/>
+      </svg>
+    </section>
   </main>
 
-  <footer>
-    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
-  </footer>
-
-  <script>
-    // Submit to two Formspree endpoints
-    const form = document.getElementById("contactForm");
-    const sendingMessage = document.getElementById("sendingMessage");
-    const successMessage = document.getElementById("successMessage");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      sendingMessage.style.display = "block";
-      successMessage.style.display = "none";
-
-      const data = new FormData(form);
-
-      // First recipient
-      await fetch("https://formspree.io/f/manpzvky", {
-        method: "POST",
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      // Second recipient — replace with your second Formspree endpoint
-      await fetch("https://formspree.io/f/mgvnbddl", {
-        method: "POST",
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      sendingMessage.style.display = "none";
-      successMessage.style.display = "block";
-      form.reset();
-    });
-  </script>
-  <script src="assets/language.js?v=20261208-nav"></script>
+  <luwa-footer></luwa-footer>
 </body>
 </html>

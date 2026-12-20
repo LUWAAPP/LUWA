@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-section-es="Datos y Métodos" data-section-nl="Data &amp; Methoden">LUWA · Unified Atmospheric Laboratory | Data &amp; Methods</title>
+  <script src="assets/page-title.js?v=20261209"></script>
+  <!-- Ruta de CSS actualizada -->
+  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
+
+  <style>
+    main {
+      margin-top: 0;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: 0 auto 2rem auto;
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .methods-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .method-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 310px;
+      padding: 1.5rem;
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .method-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .method-card--linked {
+      position: relative;
+    }
+
+    .method-card--linked:focus-within {
+      outline: 2px solid #0056b3;
+      outline-offset: 3px;
+    }
+
+    .method-card .method-link {
+      display: inline-block;
+      margin-top: .35rem;
+      color: #0056b3;
+      font-weight: 600;
+      text-underline-offset: .2em;
+    }
+
+    .method-reference {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+
+    .method-reference:focus-visible {
+      outline: 2px solid #0056b3;
+      outline-offset: 3px;
+    }
+
+    .method-card .method-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+    }
+
+    .method-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .method-card h2 {
+      font-size: 1.2rem;
+      color: #1a73e8;
+      margin-bottom: 0.7rem;
+    }
+
+    .method-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #333;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #555;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0069d9, #004a99);
+      box-shadow: 0 4px 12px rgba(0,123,255,0.25);
+    }
+
+    .inputs-panel {
+      display: none;
+      max-width: 1240px;
+      margin: 2.5rem auto 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+      text-align: left;
+      overflow: hidden;
+      border: 1px solid #e8edf5;
+    }
+
+    .inputs-panel.is-visible {
+      display: block;
+      animation: fadeIn 0.25s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .inputs-header {
+      padding: 1.8rem 2rem;
+      background: linear-gradient(135deg, #f4f8ff, #ffffff);
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .inputs-header h2 {
+      margin: 0 0 0.55rem 0;
+      color: #003c8f;
+      font-size: 1.42rem;
+    }
+
+    .inputs-header p {
+      margin: 0;
+      color: #555;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .humath-box {
+      padding: 1.4rem 2rem;
+      background: #fbfcff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .humath-box h3 {
+      margin: 0 0 0.75rem 0;
+      color: #003c8f;
+      font-size: 1.12rem;
+    }
+
+    .humath-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .humath-card,
+    .plain-card,
+    .domain-card {
+      background: #fff;
+      border: 1px solid #e4eaf2;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .humath-card h4,
+    .plain-card h3,
+    .domain-card h3 {
+      margin: 0 0 0.45rem 0;
+      color: #1a73e8;
+      font-size: 1rem;
+    }
+
+    .humath-card p,
+    .plain-card p,
+    .domain-card p {
+      margin: 0.25rem 0;
+      color: #555;
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .plain-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.4rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .domain-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.4rem 2rem;
+      background: #fbfcff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .domain-card h3 {
+      color: #003c8f;
+    }
+
+    .domain-card ul {
+      margin: 0.45rem 0 0 1.1rem;
+      padding: 0;
+      color: #555;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .table-note {
+      padding: 1rem 2rem 1.2rem 2rem;
+      color: #555;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      background: #fff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .input-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    .input-table {
+      width: 100%;
+      min-width: 1920px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      color: #333;
+    }
+
+    .input-table th {
+      background: #003c8f;
+      color: #fff;
+      padding: 0.85rem;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .input-table td {
+      padding: 0.85rem;
+      border-bottom: 1px solid #e8edf5;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .input-table tbody tr:nth-child(even) {
+      background: #f8fbff;
+    }
+
+    .input-table tbody tr:hover {
+      background: #eef5ff;
+    }
+
+    .category-cell {
+      font-weight: 700;
+      color: #003c8f;
+      width: 15%;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #0056b3;
+      font-size: 0.77rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-confirmed {
+      background: #e9f7ef;
+      color: #196f3d;
+    }
+
+    .status-ready {
+      background: #edf7ff;
+      color: #075985;
+    }
+
+    details {
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      background: #f4f8ff;
+      border: 1px solid #e3ecfb;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #0056b3;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    details p,
+    details ul {
+      margin: 0.45rem 0 0 0;
+      color: #555;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    details ul {
+      padding-left: 1rem;
+    }
+
+    .inputs-footer {
+      padding: 1rem 2rem 1.4rem 2rem;
+      background: #fbfcff;
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .inputs-footer strong,
+    .table-note strong,
+    .input-table strong,
+    .domain-card strong,
+    .humath-card strong {
+      color: #003c8f;
+    }
+
+    .resolution-callout {
+      padding: 1.2rem 2rem;
+      background: #f7fbff;
+      border-bottom: 1px solid #e8edf5;
+      color: #444;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .resolution-callout strong {
+      color: #003c8f;
+    }
+
+    .resolution-review {
+      padding: 1.4rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .resolution-review h3 {
+      margin: 0 0 0.5rem 0;
+      color: #003c8f;
+      font-size: 1.15rem;
+    }
+
+    .resolution-review p {
+      margin: 0 0 1rem 0;
+      color: #555;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .resolution-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e8edf5;
+      border-radius: 12px;
+    }
+
+    .resolution-table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      color: #333;
+    }
+
+    .resolution-table th {
+      background: #eef5ff;
+      color: #003c8f;
+      padding: 0.8rem;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.35;
+      font-weight: 700;
+      border-bottom: 1px solid #dbe8fb;
+    }
+
+    .resolution-table td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #e8edf5;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .resolution-table tbody tr:nth-child(even) {
+      background: #f8fbff;
+    }
+
+    .resolution-table a,
+    .input-table a,
+    .inputs-footer a,
+    .table-note a {
+      color: #0056b3;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .resolution-table a:hover,
+    .input-table a:hover,
+    .inputs-footer a:hover,
+    .table-note a:hover {
+      text-decoration: underline;
+    }
+
+
+    .source-url {
+      display: inline-block;
+      margin-top: 0.25rem;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.78rem;
+      color: #0056b3;
+      font-weight: 700;
+    }
+
+    .source-label {
+      display: block;
+      color: #003c8f;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .verified-note {
+      margin-top: 0.75rem;
+      color: #555;
+      font-size: 0.88rem;
+    }
+
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+    }
+
+
+
+    .io-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.4rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .io-card {
+      background: #fff;
+      border: 1px solid #e4eaf2;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .io-card h3 {
+      margin: 0 0 0.45rem 0;
+      color: #1a73e8;
+      font-size: 1rem;
+    }
+
+    .io-card p {
+      margin: 0.25rem 0;
+      color: #555;
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .io-arrow {
+      font-weight: 700;
+      color: #003c8f;
+    }
+
+    @media (max-width: 1000px) {
+      .humath-grid,
+      .plain-summary,
+      .io-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      main { margin-top: 0; }
+
+      .humath-grid,
+      .plain-summary,
+      .domain-summary,
+      .io-summary {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      .inputs-header,
+      .humath-box,
+      .resolution-callout,
+      .resolution-review,
+      .table-note,
+      .inputs-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .input-table {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <!-- Ruta de Logo actualizada -->
+    <a href="/">
+  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
+</a>
+    <h1>Data & Methods</h1>
+
+    <nav class="luwa-main-nav">
+    <a href="/">Home</a>
+    <a href="about.html">About</a>
+    <a href="consultancy-services.html">Consultancy Services</a>
+    <a href="data-methods.html" class="active">Data & Methods</a>
+    <a href="sensing.html">Sensing Network</a>
+    <a href="contact.html">Contact</a>
+    <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
+  </nav>
+  </header>
+
+  <main>
+    <p class="intro">
+      LUWA integrates satellite observations, atmospheric transport modelling and lightweight
+      emission-estimation methods. The workflow combines TROPOMI-based products, meteorological
+      data, data assimilation and LOTOS-EUROS simulations to support source-level environmental
+      analysis.
+    </p>
+
+    <section class="methods-grid">
+      <div class="method-card">
+        <!-- Ruta de imagen actualizada -->
+        <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
+        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
+        <p>
+          Integration of observations and model outputs to improve the representation of
+          atmospheric composition, transport and source influence.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <!-- Ruta de imagen actualizada -->
+        <img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations">
+        <h2>Satellite Observations</h2>
+        <p>
+          Use of satellite products, including TROPOMI-based observations, to detect spatial
+          patterns of NO<sub>2</sub>, SO<sub>2</sub>, NH<sub>3</sub> and related atmospheric signals.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <!-- Ruta de imagen actualizada -->
+        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
+        <h2>Emission Estimation</h2>
+        <p>
+          Application of lightweight methods and inverse-modelling concepts to estimate emissions
+          from point sources, industrial areas and agricultural systems.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <h2>Atmospheric Modelling in the Cloud</h2>
+        <p>
+          We run chemistry and transport simulations with LOTOS-EUROS, the model developed by TNO, on cloud infrastructure sized to your domain and period. You get concentration fields and plume transport without having to maintain your own computing cluster.
+        </p>
+        <p><a class="method-reference" href="https://airqualitymodeling.tno.nl/lotos-euros/">LOTOS-EUROS · TNO</a></p>
+        <a class="method-link" href="leaflet_hpc_estimate.html">Estimate the cost of your simulation</a>
+      </div>
+
+      <div class="method-card">
+        <h2>Fast emission estimates from plumes</h2>
+        <p>
+          When a large emitter leaves a visible plume in satellite images, we combine its shape with wind data to estimate how much it is emitting. It is a quick, transparent first figure, useful before moving on to a full atmospheric inversion.
+        </p>
+        <p><a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
+      </div>
+
+      <div class="method-card method-card--linked" id="computational-planning">
+        <h2>Carbon footprint of industrial activity</h2>
+        <p>
+          Enter your fuel and electricity consumption and get a first estimate of your greenhouse gas emissions in tonnes of CO₂ equivalent. The emission factors are illustrative; for a verified inventory, talk to our team.
+        </p>
+        <a class="method-link" href="carbono.html">Open the carbon calculator</a>
+      </div>
+    </section>
+
+    <div class="btn-row">
+      <a href="https://lotos-euros.tno.nl/" target="_blank" class="btn">TNO LOTOS-EUROS</a>
+      <a href="https://carboninversion.com/" target="_blank" class="btn">IMI System</a>
+      <button class="btn" onclick="window.open('leaflet_hpc_estimate.html','_blank')">
+        Configure Simulation Domain
+      </button>
+      <button
+        id="inputsTableButton"
+        class="btn btn-primary"
+        type="button"
+        aria-expanded="false"
+        aria-controls="lotosInputsPanel"
+        onclick="toggleInputsTable()">
+        View LOTOS-EUROS input-output table
+      </button>
+    </div>
+
+    <section id="lotosInputsPanel" class="inputs-panel" aria-label="LOTOS-EUROS input-output table for Humath">
+      <div class="inputs-header">
+        <h2>LOTOS-EUROS simulation: input → output table</h2>
+        <p>
+          This section explains the simulation workflow from the client request to the delivered products. <strong>Humath provides the domain, grid resolution, species of interest, output type and output cadence, then sends the simulation request</strong>. LOTOS-EUROS uses meteorology, emissions, boundary conditions, land cover and surface data as model inputs, computes atmospheric transport, chemistry and deposition, and returns structured outputs through LUWA. For both available domains, the <strong>output grid is configurable up to 1 km grid spacing</strong>. The input datasets have their own native spatial resolution and temporal variability; they are documented and mapped to the selected model grid for each run.
+        </p>
+      </div>
+
+      <div class="resolution-callout">
+        <strong>Resolution rule for Humath:</strong> the atmospheric-model <strong>output resolution</strong> is configurable up to <strong>1 km</strong> in both available domains. This does not mean that every input layer is native 1 km. Meteorology, boundary conditions, emissions, land cover, fires and surface fields enter with different native resolutions and update frequencies. The simulation record should therefore report both: <strong>the configured output grid</strong> and <strong>the native resolution of each input field</strong>.
+      </div>
+
+      <div class="humath-box">
+        <h3>What it means for Humath</h3>
+        <div class="humath-grid">
+          <article class="humath-card">
+            <h4>Domain selection</h4>
+            <p>Humath selects the <strong>simulation domain</strong>: Europe / MACC domain or Mexico pilot box.</p>
+          </article>
+          <article class="humath-card">
+            <h4>Resolution and period</h4>
+            <p>Humath selects the <strong>grid resolution</strong>, simulation dates and output cadence: <strong>hourly</strong> or <strong>3-hourly</strong>.</p>
+          </article>
+          <article class="humath-card">
+            <h4>Species of interest</h4>
+            <p>Humath selects the <strong>pollutants and diagnostics</strong> required for the client: gases, aerosols, deposition or plume products.</p>
+          </article>
+          <article class="humath-card">
+            <h4>Output type and launch</h4>
+            <p>Humath selects the <strong>output format</strong> and sends the simulation request. LUWA returns files, maps, summaries or API-ready layers.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="io-summary">
+        <article class="io-card">
+          <h3>1. What Humath configures</h3>
+          <p><strong>Domain, resolution, simulation period, species of interest, output type and output cadence.</strong></p>
+        </article>
+        <article class="io-card">
+          <h3>2. LOTOS-EUROS input</h3>
+          <p><strong>Meteorology, emissions, boundaries, land cover, topography, soil, sea mask, fires and chemistry settings.</strong></p>
+        </article>
+        <article class="io-card">
+          <h3>3. LOTOS-EUROS output</h3>
+          <p><strong>Concentration fields, deposition fields, maps, NetCDF/CSV/GeoJSON products, QA/QC summaries and API-ready datasets.</strong></p>
+        </article>
+      </div>
+
+      <div class="domain-summary">
+        <article class="domain-card">
+          <h3>Europe / MACC domain</h3>
+          <p><strong>Simulation window:</strong> 2024-08-12 to 2024-08-22.</p>
+          <ul>
+            <li><strong>Preset:</strong> MACC / default LOTOS-EUROS European domain.</li>
+            <li><strong>Bounds:</strong> West 15.0°W, East 35.0°E, South 35.0°N, North 70.0°N.</li>
+            <li><strong>Preset grid:</strong> 0.50° longitude × 0.25° latitude; <strong>100 × 140</strong> cells.</li>
+            <li><strong>Configurable output resolution:</strong> up to <strong>1 km</strong> grid spacing.</li>
+            <li><strong>Output cadence:</strong> hourly or 3-hourly.</li>
+          </ul>
+        </article>
+
+        <article class="domain-card">
+          <h3>Mexico pilot box</h3>
+          <p><strong>Simulation window:</strong> 2024-07-01 to 2024-07-27.</p>
+          <ul>
+            <li><strong>Provided pilot box:</strong> North 24.0°N, South 16.0°N, West 103.0°W, East 95.0°W.</li>
+            <li><strong>Configurable output resolution:</strong> selected by Humath, up to <strong>1 km</strong> grid spacing.</li>
+            <li><strong>Setup:</strong> non-European domain using global meteorology, global boundaries and global land-cover support.</li>
+            <li><strong>Output cadence:</strong> hourly or 3-hourly.</li>
+          </ul>
+        </article>
+      </div>
+
+
+
+      
+
+      <p class="table-note">
+        <strong>How to read this table:</strong> this is a single <strong>LOTOS-EUROS input → output table</strong>. It keeps the verified URLs inside the table, together with the native input resolution, temporal variability, model output and Humath request/use. The configured LOTOS-EUROS output grid remains selectable up to <strong>1 km</strong> in both available domains.
+      </p>
+
+      <div class="input-table-wrap">
+        <table class="input-table">
+          <thead>
+            <tr>
+              <th>Simulation component</th>
+              <th>LOTOS-EUROS input</th>
+              <th>Native input resolution / variability</th>
+              <th>Reference URL / where to check</th>
+              <th>LOTOS-EUROS output</th>
+              <th>Humath request / use</th>
+              <th>Europe / MACC<br><small>2024-08-12 to 2024-08-22</small></th>
+              <th>Mexico pilot box<br><small>2024-07-01 to 2024-07-27</small></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td class="category-cell">Run configuration</td>
+              <td>
+                <strong>Humath request:</strong> domain, simulation dates, grid resolution, species of interest, output type, output cadence and active modules.
+              </td>
+              <td>
+                <strong>Configured output grid:</strong> selectable up to <strong>1 km</strong> for both available domains. Output cadence can be <strong>hourly</strong> or <strong>3-hourly</strong>. LOTOS-EUROS may use shorter internal time steps for numerical stability.
+              </td>
+              <td>
+                  <span class="source-label">TNO LOTOS-EUROS model page</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Simulation outputs and reproducibility metadata</strong>, including domain metadata, grid definition, output schedule, logs and configuration records. Model software and executables are not distributed.
+              </td>
+              <td>
+                Humath defines the simulation request before launch and receives structured outputs for dashboard, report or API integration.
+              </td>
+              <td>
+                MACC domain, 2024-08-12 to 2024-08-22. Preset grid: <strong>0.50° × 0.25°</strong>, <strong>100 × 140</strong> cells; high-resolution output option up to <strong>1 km</strong>.
+              </td>
+              <td>
+                Mexico pilot box, 2024-07-01 to 2024-07-27. Provided box: <strong>24.0°N to 23.0°N</strong>, <strong>103.0°W to 102.0°W</strong>; selectable output grid up to <strong>1 km</strong>.
+              </td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Meteorology</td>
+              <td>
+                <strong>ECMWF meteorological fields</strong>: pressure, temperature, U/V wind, specific humidity, cloud cover, cloud liquid/ice water, orography, land/sea mask, soil type, boundary-layer height, 10 m wind, 2 m temperature and dewpoint, sensible and latent heat fluxes, friction velocity, solar radiation, precipitation, snow, sea-surface temperature, sea ice and soil water.
+                <details>
+                  <summary>Technical role</summary>
+                  <p>These fields drive advection, vertical mixing, cloud processing, wet removal, dry deposition, plume transport and chemistry.</p>
+                </details>
+              </td>
+              <td>
+                <strong>ERA5 single-level data:</strong> commonly available at <strong>0.25° × 0.25°</strong> and <strong>hourly</strong> temporal resolution. Meteorological inputs are mapped to the selected LOTOS-EUROS grid and vertical structure.
+              </td>
+              <td>
+                  <span class="source-label">ERA5 single-level meteorology</span>
+                  <a class="source-url" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels" target="_blank" rel="noopener">https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels</a>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Weather-driven transport diagnostics</strong>: plume movement, mixing depth, rain/cloud diagnostics, stability, wind fields and meteorological context for each output time step.
+              </td>
+              <td>
+                Explains why pollution moves in a given direction, why it accumulates, and when rain or mixing reduces concentrations.
+              </td>
+              <td>ECMWF/CAMS-compatible meteorology clipped or interpolated to the MACC domain.</td>
+              <td>Global ECMWF/CAMS-compatible meteorology clipped or interpolated to the Mexico pilot box.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Derived meteorology</td>
+              <td>
+                <strong>Raw meteorology converted by LOTOS-EUROS</strong> into model-ready quantities.
+                <details>
+                  <summary>Derived fields</summary>
+                  <p>Grid-level altitudes, layer thickness, cell volume, air mass, air density, 3D volume fluxes, relative humidity, total rain, in-cloud and below-cloud coverage, rain intensity, soil moisture index, gravimetric soil water, friction velocity, stability parameters and vertical diffusion coefficient.</p>
+                </details>
+              </td>
+              <td>
+                Derived on the selected LOTOS-EUROS grid. Variability follows the meteorological input frequency and the model internal time stepping.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Physical diagnostics</strong> used internally and available for interpretation: air density, vertical diffusion, rain intensity, cloud diagnostics and transport fluxes.
+              </td>
+              <td>
+                Supports technical interpretation of uncertainty: transport, mixing and deposition can be linked to the meteorological state of the run.
+              </td>
+              <td>Derived internally for the MACC grid.</td>
+              <td>Derived internally for the Mexico grid.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Boundary and initial conditions</td>
+              <td>
+                <strong>CAMS global products, MACC products, climatologies, EMEP monthly fields, TM5 simulations or parent LOTOS-EUROS simulations.</strong>
+                <details>
+                  <summary>Boundary meaning</summary>
+                  <p>Boundary conditions provide concentrations entering through the west, east, south, north and top of the domain. Initial conditions define the starting atmospheric state.</p>
+                </details>
+              </td>
+              <td>
+                <strong>CAMS global forecasts:</strong> global atmospheric-composition products with product-specific grid and output frequency. <strong>CAMS EAC4 reanalysis:</strong> <strong>0.75° × 0.75°</strong> and <strong>3-hourly</strong>, useful for historical composition context.
+              </td>
+              <td>
+                  <span class="source-label">CAMS global atmospheric composition forecasts</span>
+                  <a class="source-url" href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts" target="_blank" rel="noopener">https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts</a>
+                  <span class="source-label">CAMS global reanalysis EAC4</span>
+                  <a class="source-url" href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-reanalysis-eac4" target="_blank" rel="noopener">https://ads.atmosphere.copernicus.eu/datasets/cams-global-reanalysis-eac4</a>
+              </td>
+              <td>
+                <strong>Background concentration fields</strong> for gases and aerosols, separated from emissions generated inside the selected domain.
+              </td>
+              <td>
+                Helps distinguish local or regional source influence from pollution transported into the domain.
+              </td>
+              <td><strong>CAMS/MACC boundary conditions</strong> for reactive gases and aerosols are the standard option.</td>
+              <td><strong>CAMS global boundary conditions</strong> are the practical default; exact product/version is documented in the simulation configuration record.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Anthropogenic emissions</td>
+              <td>
+                <strong>Human-source emissions</strong> from public power, industry, combustion, fossil-fuel extraction, solvents, road transport, other mobile sources, waste and agriculture.
+                <details>
+                  <summary>Proper sector names</summary>
+                  <ul>
+                    <li><strong>GNFR A:</strong> public power stations.</li>
+                    <li><strong>GNFR B:</strong> industry.</li>
+                    <li><strong>GNFR C:</strong> commercial and institutional combustion.</li>
+                    <li><strong>GNFR D:</strong> extraction and distribution of fossil fuels.</li>
+                    <li><strong>GNFR E:</strong> solvents.</li>
+                    <li><strong>GNFR F:</strong> road transport; F1 gasoline exhaust, F2 diesel exhaust, F3 other fuels, F4 evaporation plus road, brake and tyre wear.</li>
+                    <li><strong>GNFR G/H/I:</strong> shipping, aviation and other mobile sources.</li>
+                    <li><strong>GNFR J:</strong> waste treatment and disposal.</li>
+                    <li><strong>GNFR K/L:</strong> agriculture, livestock and other agricultural sources.</li>
+                  </ul>
+                </details>
+              </td>
+              <td>
+                Dataset-dependent. European CAMS/TNO inventories provide high-resolution gridded emissions and point sources. EDGAR provides global gridded emissions at <strong>0.1° × 0.1°</strong>, with yearly, monthly and up to hourly products.
+              </td>
+              <td>
+                  <span class="source-label">CAMS anthropogenic and natural emissions</span>
+                  <a class="source-url" href="https://atmosphere.copernicus.eu/anthropogenic-and-natural-emissions" target="_blank" rel="noopener">https://atmosphere.copernicus.eu/anthropogenic-and-natural-emissions</a>
+                  <span class="source-label">EDGAR global emissions</span>
+                  <a class="source-url" href="https://edgar.jrc.ec.europa.eu/" target="_blank" rel="noopener">https://edgar.jrc.ec.europa.eu/</a>
+                  <span class="source-label">CAMS-REG-v4 scientific reference</span>
+                  <a class="source-url" href="https://essd.copernicus.org/articles/14/491/2022/" target="_blank" rel="noopener">https://essd.copernicus.org/articles/14/491/2022/</a>
+              </td>
+              <td>
+                <strong>Gridded and point-source emissions</strong> by pollutant, sector, time step and vertical allocation; sector totals and source-attribution-ready input layers.
+              </td>
+              <td>
+                Shows which sectors enter the simulation and supports source-level interpretation for clients.
+              </td>
+              <td><strong>TNO-MACCIII / TNO-CAMS European emissions</strong>, including area emissions and point sources.</td>
+              <td>Mexico inventory to be selected and converted to LOTOS-EUROS format; global or national inventory can be mapped to the same model structure.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Emission speciation and timing</td>
+              <td>
+                <strong>Bulk emissions</strong> for NOx, SOx, NMVOC, CH4, NH3, CO, PM2.5 and PM10-2.5, plus sector-specific temporal profiles.
+                <details>
+                  <summary>Technical mapping</summary>
+                  <p>NOx is split into NO and NO2; SOx into SO2 and sulfate aerosol; NMVOC is mapped to CBM-IV species; PM is split into EC, OC/POM, sulfate aerosol, sodium and remaining primary particulate matter.</p>
+                </details>
+              </td>
+              <td>
+                Annual inventory values are converted into model-time emissions using monthly, weekday/weekend and hourly temporal profiles. Some profiles can vary dynamically with meteorology, such as heating demand or cold-start effects.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+                  <span class="source-label">CAMS emissions documentation page</span>
+                  <a class="source-url" href="https://atmosphere.copernicus.eu/anthropogenic-and-natural-emissions" target="_blank" rel="noopener">https://atmosphere.copernicus.eu/anthropogenic-and-natural-emissions</a>
+              </td>
+              <td>
+                <strong>Hourly or 3-hourly model-ready emissions</strong> mapped to LOTOS-EUROS tracers and chemistry mechanisms.
+              </td>
+              <td>
+                Turns inventories into chemical-model inputs that can produce pollutant concentrations, aerosol components and deposition.
+              </td>
+              <td>MACC/TNO-CAMS chemical split and time profiles.</td>
+              <td>Mexico emissions require species mapping and temporal profiles before launch.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Land cover, topography and surface</td>
+              <td>
+                <strong>CORINE/Smiatek, CORINE 2018, Global Land Cover 2000, land-sea mask, soil type, topography and roughness tables.</strong>
+                <details>
+                  <summary>Proper land-use names</summary>
+                  <p>LOTOS-EUROS land-use classes include urban areas, agriculture, grassland, deciduous forest, coniferous forest, mixed forest, water, marsh/wetland, sand/bare rocks, tundra, permanent ice, tropical forest and woodland shrub. DEPAC classes include grass, arable land, permanent crops, coniferous forest, deciduous forest, water, urban, other and desert.</p>
+                </details>
+              </td>
+              <td>
+                <strong>CORINE 2018:</strong> 100 m raster product with 25 ha minimum mapping unit. <strong>Global Land Cover 2000:</strong> global land-cover support, commonly used outside Europe and translated into LOTOS-EUROS / DEPAC classes.
+              </td>
+              <td>
+                  <span class="source-label">CORINE Land Cover 2018</span>
+                  <a class="source-url" href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018" target="_blank" rel="noopener">https://land.copernicus.eu/en/products/corine-land-cover/clc2018</a>
+                  <span class="source-label">Global Land Cover 2000 / JRC</span>
+                  <a class="source-url" href="https://forobs.jrc.ec.europa.eu/products/glc2000/products.php" target="_blank" rel="noopener">https://forobs.jrc.ec.europa.eu/products/glc2000/products.php</a>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Surface parameter fields</strong>: land-use fractions, DEPAC classes, roughness length, deposition surfaces, coastline treatment, inland-water mask and soil/topography context.
+              </td>
+              <td>
+                Explains why deposition, biogenic emissions, dust and coastal effects differ by location.
+              </td>
+              <td><strong>CORINE/Smiatek</strong> with optional <strong>CORINE 2018</strong> enhancement.</td>
+              <td><strong>Global Land Cover 2000</strong> or equivalent global land-cover product translated to LOTOS-EUROS / DEPAC classes.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Biogenic emissions</td>
+              <td>
+                <strong>Vegetation, temperature, photosynthetically active radiation, leaf area index and plant functional types.</strong>
+                <details>
+                  <summary>Proper module names</summary>
+                  <ul>
+                    <li><strong>European tree-species approach:</strong> isoprene and monoterpenes from tree species and biomass density.</li>
+                    <li><strong>MEGAN v2.04:</strong> Model of Emissions of Gases and Aerosols from Nature.</li>
+                    <li><strong>MEGAN Plant Functional Types:</strong> Broadleaf Tree, Needle leaf Tree, Shrub and Herbaceous Cover.</li>
+                  </ul>
+                </details>
+              </td>
+              <td>
+                LOTOS-EUROS documentation describes MEGAN input maps at <strong>150 seconds</strong> (<strong>1/24°</strong>) for its implementation. Biogenic emissions vary with temperature, radiation, LAI and canopy activity.
+              </td>
+              <td>
+                  <span class="source-label">MEGAN data and code</span>
+                  <a class="source-url" href="https://bai.ess.uci.edu/megan/data-and-code/megan21" target="_blank" rel="noopener">https://bai.ess.uci.edu/megan/data-and-code/megan21</a>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Biogenic VOC emission fields</strong>, especially isoprene and monoterpenes, used for ozone and secondary organic aerosol formation.
+              </td>
+              <td>
+                Separates vegetation-driven chemistry from industrial, urban or transport-driven pollution.
+              </td>
+              <td>European tree-species database where available; MEGAN can be selected depending on setup.</td>
+              <td><strong>MEGAN v2.04</strong> is the practical default for non-European vegetation emissions.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Natural aerosol and soil sources</td>
+              <td>
+                <strong>Soil NO, sea-salt generation, natural dust, traffic resuspension and agricultural land-management dust.</strong>
+                <details>
+                  <summary>Proper formulation names</summary>
+                  <ul>
+                    <li><strong>Soil NO:</strong> Novak and Pierce parameterisation.</li>
+                    <li><strong>Sea salt:</strong> Monahan and O’Muircheartaigh whitecap coverage, Mårtensson et al. fine-mode formulation and Monahan et al. coarse-mode formulation.</li>
+                    <li><strong>Natural dust:</strong> Marticorena and Bergametti, Mokhtari et al. and Shao-based sandblasting efficiency.</li>
+                    <li><strong>Resuspension:</strong> traffic-generated fugitive dust and agricultural land-management dust.</li>
+                  </ul>
+                </details>
+              </td>
+              <td>
+                Computed on the selected model grid from land cover, soil texture, soil water, snow cover, roughness length and wind speed. Variability follows the meteorology and surface state.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Natural-emission layers</strong>: soil NO, sea salt, wind-blown dust, road dust and agricultural dust as time-dependent input fields.
+              </td>
+              <td>
+                Helps identify non-industrial contributions to PM, NOx background and coastal aerosol loading.
+              </td>
+              <td>Sea salt, soil NO, dust, traffic resuspension and agricultural dust activated according to the experiment design.</td>
+              <td>Dust and sea salt may be relevant depending on local terrain, coastline exposure and July meteorology.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Fire emissions</td>
+              <td>
+                <strong>CAMS-GFAS fire emissions</strong> and, where applicable, <strong>SILAM / IS4FIRES</strong> information on injection height.
+                <details>
+                  <summary>Fire variables</summary>
+                  <p>Daily fire emissions, plume-bottom height, mean altitude of maximum injection, plume-top height and species mapping into LOTOS-EUROS tracers.</p>
+                </details>
+              </td>
+              <td>
+                <strong>CAMS-GFAS:</strong> global fire-emission product at <strong>0.1° × 0.1°</strong> with daily mean fire-emission information. Injection-height variables are used where available.
+              </td>
+              <td>
+                  <span class="source-label">CAMS-GFAS fire emissions</span>
+                  <a class="source-url" href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-fire-emissions-gfas" target="_blank" rel="noopener">https://ads.atmosphere.copernicus.eu/datasets/cams-global-fire-emissions-gfas</a>
+              </td>
+              <td>
+                <strong>Fire-influenced tracer fields</strong> and smoke-related emissions that can be included in the concentration simulation or reported as contextual influence.
+              </td>
+              <td>
+                Avoids confusing smoke episodes with industrial, transport or urban emissions during the selected period.
+              </td>
+              <td>Screen <strong>CAMS-GFAS</strong> activity for the August 2024 MACC-domain period.</td>
+              <td>Screen <strong>CAMS-GFAS</strong> activity for July 2024 over the Mexico pilot box.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Chemistry and aerosols</td>
+              <td>
+                <strong>CBM-IV oxidant chemistry, ISORROPIA2 or EQSAM aerosol equilibrium, primary aerosol settings and optional VBS secondary organic aerosol.</strong>
+                <details>
+                  <summary>Model species</summary>
+                  <p>Typical outputs include NO, NO2, O3, SO2, sulfate, nitrate, ammonium, NH3, HNO3, CO, VOC-related tracers, PM2.5, PM10-2.5, EC, POM, sea salt and dust, depending on selected modules.</p>
+                </details>
+              </td>
+              <td>
+                Chemistry is calculated on the configured LOTOS-EUROS grid, up to <strong>1 km</strong> output spacing where selected. Chemical processes follow the model time step and output is written hourly or 3-hourly.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Concentration maps and time series</strong> for gases and aerosols, plus chemically produced secondary species.
+              </td>
+              <td>
+                Provides the main air-quality products Humath can expose to clients through dashboards, reports or API layers.
+              </td>
+              <td>Standard LOTOS-EUROS chemistry package for the MACC run.</td>
+              <td>Same chemistry package once emissions and boundaries are mapped to LOTOS-EUROS tracers.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Deposition and removal</td>
+              <td>
+                <strong>DEPAC gas dry deposition, Zhang particle dry deposition, aerodynamic resistance, vegetation resistance, soil resistance and wet scavenging.</strong>
+                <details>
+                  <summary>Wet-removal names</summary>
+                  <p>LOTOS-EUROS supports in-cloud and below-cloud scavenging following a CAMx/Banzhaf-style approach, including cloud-water and pH-dependent wet removal.</p>
+                </details>
+              </td>
+              <td>
+                Computed on the selected output grid using meteorology, land-cover fractions, roughness, vegetation state, cloud and precipitation fields. Variability follows surface and weather conditions.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Dry deposition, wet deposition and atmospheric loss fields</strong> for selected gases and particles.
+              </td>
+              <td>
+                Supports environmental-impact interpretation: where pollutants are transported, where they deposit and how rain removes them.
+              </td>
+              <td>Computed from European land cover, meteorology and chemistry.</td>
+              <td>Computed from Mexico land cover, meteorology and chemistry.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Delivery layer</td>
+              <td>
+                <strong>Completed LOTOS-EUROS outputs</strong>, metadata, logs and selected post-processing rules.
+              </td>
+              <td>
+                Output files use the configured LOTOS-EUROS grid, up to <strong>1 km</strong>, and the selected cadence: <strong>hourly</strong> or <strong>3-hourly</strong>.
+              </td>
+              <td>
+                  <span class="source-label">LOTOS-EUROS model reference</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>NetCDF model fields, CSV summaries, GeoJSON-ready layers, maps, time series, plume diagnostics, source context, QA/QC report and API-ready products.</strong>
+              </td>
+              <td>
+                Humath can integrate the outputs into a client-facing SaaS experience after the simulation request is completed.
+              </td>
+              <td>Hourly or 3-hourly output package for the Europe / MACC run.</td>
+              <td>Hourly or 3-hourly output package for the Mexico pilot box.</td>
+            </tr>
+
+            <tr>
+              <td class="category-cell">Run QA/QC</td>
+              <td>
+                <strong>Input coverage, missing hours, units, coordinates, domain overlap, vertical levels, tracer availability, inventory year, time-zone profiles, restart/spin-up status and logs.</strong>
+              </td>
+              <td>
+                QA/QC reports the native resolution and temporal coverage of every input layer, plus the configured output resolution and cadence.
+              </td>
+              <td>
+                  <span class="source-label">TNO LOTOS-EUROS model page</span>
+                  <a class="source-url" href="https://airqualitymodeling.tno.nl/lotos-euros/" target="_blank" rel="noopener">https://airqualitymodeling.tno.nl/lotos-euros/</a>
+              </td>
+              <td>
+                <strong>Run-control report</strong> with file completeness, configuration traceability, output integrity and known limitations.
+              </td>
+              <td>
+                Gives Humath a technical basis for presenting results to clients and deciding whether a run is ready for external delivery.
+              </td>
+              <td>QA/QC for all MACC-domain files between 2024-08-12 and 2024-08-22.</td>
+              <td>QA/QC for all Mexico-domain files between 2024-07-01 and 2024-07-27.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inputs-footer">
+        <p>
+          <strong>Output principle:</strong> LOTOS-EUROS performs the atmospheric simulation. LUWA packages the complete input-output chain: <strong>documented LOTOS-EUROS inputs</strong>, <strong>model-computed atmospheric fields</strong>, <strong>interpretable diagnostics</strong> and <strong>delivery-ready products</strong> for Humath.
+        </p>
+        <p>
+          <strong>Items to configure before production launch:</strong> output grid resolution up to <strong>1 km</strong>, species of interest, output type, output cadence, Mexico anthropogenic inventory, inventory year, boundary-condition product/version, spin-up or restart strategy, active natural-emission modules, fire/dust treatment and the <strong>native-resolution manifest</strong> for every input product.
+        </p>
+        <p>
+          <strong>Scientific reference:</strong> the LOTOS-EUROS inputs, process names and model-output logic summarized here are based on the <strong>LOTOS-EUROS Reference Guide v2.3.000</strong>, December 2023, by <strong>A.M.M. Manders-Groot and the LOTOS-EUROS team</strong>. The verified URLs in the table provide the current online entry points for checking the external input products and official model documentation.
+        </p>
+      </div>
+    </section>
+
+    <div style="text-align:center;">
+      <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
+  </footer>
+
+  <script>
+    function toggleInputsTable() {
+      const panel = document.getElementById('lotosInputsPanel');
+      const button = document.getElementById('inputsTableButton');
+      const isVisible = panel.classList.toggle('is-visible');
+
+      button.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+      button.textContent = isVisible
+        ? 'Hide LOTOS-EUROS input-output table'
+        : 'View LOTOS-EUROS input-output table';
+
+      if (isVisible) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
+  <script src="assets/language.js?v=20261216-tarjetas"></script>
+</body>
+</html>

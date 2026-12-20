@@ -1,0 +1,54 @@
+{
+  "tools": [
+    {
+      "id": "dominio",
+      "href": "leaflet_hpc_estimate.html",
+      "external": false,
+      "i18n": {
+        "es": { "title": "Calculadora de dominio y CPU", "desc": "Dibuja tu dominio y estima el costo de simular." },
+        "en": { "title": "Domain & CPU calculator", "desc": "Draw your domain and estimate simulation cost." },
+        "nl": { "title": "Domein- en CPU-calculator", "desc": "Teken uw domein en schat de rekenkosten." }
+      }
+    },
+    {
+      "id": "carbono",
+      "href": "carbono.html",
+      "external": false,
+      "i18n": {
+        "es": { "title": "Calculadora de carbono", "desc": "Primera estimación de CO₂ equivalente." },
+        "en": { "title": "Carbon calculator", "desc": "A first estimate in CO₂ equivalent." },
+        "nl": { "title": "CO₂-calculator", "desc": "Een eerste schatting in CO₂-equivalent." }
+      }
+    },
+    {
+      "id": "imi",
+      "href": "https://carboninversion.com/",
+      "external": true,
+      "i18n": {
+        "es": { "title": "Sistema IMI", "desc": "Inversión de emisiones con datos satelitales." },
+        "en": { "title": "IMI System", "desc": "Emission inversion from satellite data." },
+        "nl": { "title": "IMI-systeem", "desc": "Emissie-inversie met satellietdata." }
+      }
+    },
+    {
+      "id": "satellite-nl",
+      "href": "https://temis.nl/",
+      "external": true,
+      "i18n": {
+        "es": { "title": "Satellite NL", "desc": "Base de datos web de observaciones TROPOMI." },
+        "en": { "title": "Satellite NL", "desc": "Web database of TROPOMI observations." },
+        "nl": { "title": "Satellite NL", "desc": "Webdatabase met TROPOMI-waarnemingen." }
+      }
+    },
+    {
+      "id": "red",
+      "href": "network.html",
+      "external": false,
+      "i18n": {
+        "es": { "title": "Red y recursos", "desc": "Contactos científicos e instituciones aliadas." },
+        "en": { "title": "Network & resources", "desc": "Scientific contacts and institutions." },
+        "nl": { "title": "Netwerk & bronnen", "desc": "Wetenschappelijke contacten en instellingen." }
+      }
+    }
+  ]
+}

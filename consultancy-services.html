@@ -1,191 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="is-loading">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Servicios de Consultoría" data-section-nl="Adviesdiensten">LUWA · Unified Atmospheric Laboratory | Consultancy Services</title>
-  <script src="assets/page-title.js?v=20261209"></script>
-  <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
-
-  <style>
-    main {
-      margin-top: 0;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-
-    .intro {
-      max-width: 850px;
-      margin: 0 auto 2rem auto;
-      color: #555;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .services-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .service-card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      width: 310px;
-      padding: 1.5rem;
-      text-align: left;
-      transition: transform 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .service-card h2 {
-      font-size: 1.2rem;
-      color: #1a73e8;
-      margin-bottom: 0.7rem;
-    }
-
-    .service-card p {
-      font-size: 0.95rem;
-      color: #555;
-      line-height: 1.5;
-    }
-
-    .back-btn {
-      display: inline-block;
-      margin-top: 2rem;
-      background: linear-gradient(135deg, #007bff, #0056b3);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .back-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,123,255,0.3);
-    }
-  </style>
-
-  <style id="luwa-agricultural-atlas-link">
-    .service-card-link {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .service-card-link:focus-visible {
-      outline: 3px solid #0056b3;
-      outline-offset: 5px;
-    }
-
-    .atlas-link {
-      display: inline-block;
-      margin-top: 1rem;
-      color: #0056b3;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .service-card-link:hover .atlas-link {
-      text-decoration: underline;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios | LUWA</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#061a33">
+  <link rel="icon" href="assets/imagenes/imagenes_generales/LOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/page.css">
+  <link rel="stylesheet" href="src/features/consultancy/consultancy.css">
+  <script type="module" src="src/features/consultancy/consultancy.page.js"></script>
 </head>
+<body data-page="services">
+  <luwa-header active="services"></luwa-header>
 
-<body>
-  <header>
-    <a href="/">
-  <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
-</a>
-    <h1>Consultancy Services</h1>
-
-    <nav class="luwa-main-nav">
-    <a href="/">Home</a>
-    <a href="about.html">About</a>
-    <a href="consultancy-services.html" class="active">Consultancy Services</a>
-    <a href="data-methods.html">Data & Methods</a>
-    <a href="sensing.html">Sensing Network</a>
-    <a href="contact.html">Contact</a>
-    <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
-  </nav>
-  </header>
-
-  <main>
-    <p class="intro">
-      LUWA provides environmental consultancy services based on satellite observations,
-      atmospheric modelling, emission estimation and decision-oriented air-quality analysis.
-      The service focuses on industrial, agricultural and urban emission sources where spatial
-      monitoring is needed to understand plume transport, deposition and exposure patterns.
-    </p>
-
-    <section class="services-grid">
-      <div class="service-card">
-        <h2>Industrial Source Monitoring</h2>
-        <p>
-          Monitoring of refineries, power plants and large industrial facilities using
-          satellite observations, meteorological information and atmospheric transport analysis.
-        </p>
+  <main id="contenido">
+    <section class="ph" aria-labelledby="page-title">
+      <div class="ph__orbit" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <ol class="ph__crumbs rise" aria-label="Breadcrumb">
+          <li><a href="index.html" data-i18n="pages.common.home">Inicio</a></li>
+          <li aria-current="page" data-i18n="pages.services.crumb"></li>
+        </ol>
+        <h1 id="page-title" class="ph__title rise rise-1" data-i18n-html="pages.services.title"></h1>
+        <p class="ph__lead rise rise-2" data-i18n="pages.services.lead"></p>
+        <div class="ph__actions rise rise-3">
+          <a class="btn" href="#catalogo"><span data-i18n="pages.services.catalogTitle"></span> <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--glass" href="contact.html" data-i18n="pages.services.ctaPrimary"></a>
+        </div>
       </div>
+      <svg class="wave wave--to-light" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52 V120 H0 Z" fill="#eef5fc"/>
+        <path class="wave__line-light" d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52" fill="none" stroke="rgba(63,212,255,.6)" stroke-width="2"/>
+      </svg>
+    </section>
 
-      <a href="agricultural-atlas.html"
-         class="service-card service-card-link">
-        <h2>Agricultural Emissions</h2>
-        <p>
-          Assessment of emissions related to pig farms, chicken farms and nitrogen-intensive
-          activities, with attention to NH<sub>3</sub>, NOx and deposition impacts.
-        </p>
-        <span class="atlas-link">Explore agricultural atlas →</span>
-      </a>
-
-      <div class="service-card">
-        <h2>Plume Transport Analysis</h2>
-        <p>
-          Identification of pollution plumes, transport pathways and meteorological conditions
-          controlling dispersion, accumulation and source influence.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h2>Air-Quality Impact Assessment</h2>
-        <p>
-          Evaluation of surface concentration patterns, nitrogen impacts and air-quality
-          behaviour using integrated observational and modelling approaches.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h2>Sensor Networks</h2>
-        <p>
-          Design and interpretation of low-cost sensor networks supported by data assimilation
-          and atmospheric modelling workflows.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h2>Technical Reports</h2>
-        <p>
-          Preparation of technical reports, visual diagnostics and decision-support material
-          for environmental management, permitting and policy discussions.
-        </p>
+    <section class="sec sec--ice" id="catalogo" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <div>
+            <p class="eyebrow eyebrow--light" data-i18n="pages.services.catalogEyebrow"></p>
+            <h2 id="catalog-title" class="sec__h" data-i18n="pages.services.catalogTitle"></h2>
+          </div>
+          <p class="sec__lead" data-i18n="pages.services.catalogLead"></p>
+        </header>
+        <div class="svc-grid" data-catalog></div>
       </div>
     </section>
 
-    <div style="text-align:center;">
-      <a href="/" class="back-btn">← Back to Home</a>
-    </div>
+    <section class="sec sec--dark sec--tail" aria-labelledby="how-title">
+      <svg class="wave wave--top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#eef5fc"/>
+      </svg>
+      <div class="wrap">
+        <header class="sec__head sec__head--center reveal">
+          <p class="eyebrow" data-i18n="pages.services.howEyebrow"></p>
+          <h2 id="how-title" class="sec__h" data-i18n="pages.services.howTitle"></h2>
+        </header>
+        <ol class="steps reveal" data-steps style="--n:4"></ol>
+      </div>
+      <svg class="wave wave--to-light" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52 V120 H0 Z" fill="#eef5fc"/>
+        <path class="wave__line-light" d="M0 64 C 220 108, 420 30, 640 58 S 1060 112, 1260 70 C 1360 48, 1410 52, 1440 52" fill="none" stroke="rgba(63,212,255,.6)" stroke-width="2"/>
+      </svg>
+    </section>
+
+    <section class="sec sec--ice sec--tail">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2 data-i18n="pages.services.ctaTitle"></h2>
+            <p data-i18n="pages.services.ctaText"></p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn" href="contact.html"><span data-i18n="pages.services.ctaPrimary"></span> <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--glass" href="index.html#necesidades" data-i18n="pages.services.ctaSecondary"></a>
+          </div>
+        </div>
+      </div>
+      <svg class="wave wave--to-dark" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 260 30, 460 104, 700 72 S 1120 26, 1300 62 C 1380 82, 1420 76, 1440 76 V120 H0 Z" fill="#061a33"/>
+      </svg>
+    </section>
   </main>
 
-  <footer>
-    &copy; 2025 LUWA - Satellite Data & Environmental Monitoring
-  </footer>
-  <script src="assets/language.js?v=20261208-nav"></script>
+  <luwa-footer></luwa-footer>
 </body>
 </html>

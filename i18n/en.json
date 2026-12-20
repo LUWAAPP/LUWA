@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "LUWA · Unified Atmospheric Laboratory | Home",
+    "description": "LUWA combines satellites, ground sensors and cloud-based atmospheric models to show what is emitted, where, how much and where it goes."
+  },
+  "brand": {
+    "tagline": "Unified Atmospheric Laboratory"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "data": "Data & Methods",
+    "sensors": "Sensing Network",
+    "contact": "Contact",
+    "cloud": "Connect to Cloud",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "servicesTitle": "What do you need to solve?",
+    "servicesAll": "See all services",
+    "toolsTitle": "Tools & resources",
+    "servicesOpen": "Open services menu"
+  },
+  "home": {
+    "hero": {
+      "kicker": "Environmental consulting · Satellite data",
+      "title": "We make the air you breathe <em>visible.</em>",
+      "lead": "LUWA is an atmospheric intelligence lab. We combine <strong>satellites</strong>, <strong>ground sensors</strong> and <strong>cloud-based models</strong> to show what is emitted, where, how much and where it goes, and deliver it as information people can understand and use.",
+      "ctaPrimary": "Find your service",
+      "ctaSecondary": "Talk to the team",
+      "scroll": "Discover more"
+    },
+    "globe": {
+      "label": "Satellite scan",
+      "live": "Simulation",
+      "pick": "Pick a gas",
+      "detected": "Last detection",
+      "waiting": "Waiting for the satellite to pass…",
+      "hint": "Drag to spin the planet",
+      "caption": "Illustrative animation: the TROPOMI satellite sweeps a ~2,600 km swath and reveals plumes as it passes. These are not real measurements.",
+      "aria": "Animated Earth with an orbiting satellite revealing pollution plumes",
+      "control": "Control the animation"
+    },
+    "router": {
+      "kicker": "What do you need?",
+      "title": "Tell us your problem. We'll show you the way.",
+      "lead": "Choose what you need to solve: we'll tell you which service fits, what you receive and how to request it.",
+      "service": "Service",
+      "ideal": "Ideal for",
+      "get": "You receive",
+      "how": "How to request it",
+      "step": "Step",
+      "otherTitle": "Something else?",
+      "otherText": "Write to us and we'll look at it with you."
+    },
+    "showcase": {
+      "eyebrow": "Our work in action",
+      "title": "This is the atmosphere through LUWA’s data.",
+      "lead": "Three real examples of what we do: comparing what the satellite sees with inventories, following its observations and simulating how pollutants travel."
+    }
+  },
+  "footer": {
+    "tagline": "Satellite data and environmental monitoring.",
+    "explore": "Explore",
+    "tools": "Tools",
+    "rights": "© 2026 LUWA. All rights reserved.",
+    "made": "Designed by the LUWA team."
+  },
+  "pages": {
+    "about": {
+      "meta": {
+        "title": "About | LUWA",
+        "description": "LUWA is an atmospheric intelligence platform that integrates numerical modeling, satellite observations, ground-based sensors, and cloud computing to generate information on air quality, emissions, and atmospheric dynamics."
+      },
+      "crumb": "About",
+      "title": "Atmospheric science, <em>within everyone’s reach.</em>",
+      "lead": "LUWA is an atmospheric intelligence platform that integrates numerical modeling, satellite observations, ground-based sensors, and cloud computing to generate information on air quality, emissions, and atmospheric dynamics.",
+      "whoEyebrow": "Who we are",
+      "whoTitle": "About LUWA",
+      "whoText": "LUWA is an atmospheric intelligence platform that integrates numerical modeling, satellite observations, ground-based sensors, and cloud computing to generate information on air quality, emissions, and atmospheric dynamics. Its infrastructure enables on-demand atmospheric simulations and transforms complex scientific data into accessible products for public institutions, researchers, businesses, and communities.",
+      "missionTitle": "Mission",
+      "missionText": "To democratize access to advanced atmospheric information to improve the understanding and management of air quality and emissions, especially in areas where monitoring infrastructure is limited. LUWA seeks to transform high-level scientific capabilities into operational tools that support public health, environmental management, research, and regional decision-making.",
+      "pillars": [
+        {
+          "t": "Satellites",
+          "d": "TROPOMI observations to see pollution patterns from space."
+        },
+        {
+          "t": "Ground sensors",
+          "d": "Low-cost networks that measure where there are no stations."
+        },
+        {
+          "t": "Cloud models",
+          "d": "On-demand LOTOS-EUROS simulations, without your own servers."
+        }
+      ],
+      "teamEyebrow": "Team",
+      "teamTitle": "The people behind LUWA",
+      "teamLead": "Scientists, engineers and developers who turn atmospheric data into useful tools.",
+      "brochureTitle": "Learn more about LUWA",
+      "brochureText": "Learn more about LUWA's capabilities, services and areas of application.",
+      "brochureBtn": "Download Brochure"
+    },
+    "services": {
+      "meta": {
+        "title": "Services | LUWA",
+        "description": "LUWA provides environmental consultancy services based on satellite observations, atmospheric modelling, emission estimation and decision-oriented air-quality analysis."
+      },
+      "crumb": "Services",
+      "title": "Environmental <em>consultancy</em> services",
+      "lead": "LUWA provides environmental consultancy services based on satellite observations, atmospheric modelling, emission estimation and decision-oriented air-quality analysis. The service focuses on industrial, agricultural and urban emission sources where spatial monitoring is needed to understand plume transport, deposition and exposure patterns.",
+      "catalogEyebrow": "Catalogue",
+      "catalogTitle": "What we can do for you",
+      "catalogLead": "Each service combines satellites, sensors and models according to what you need to answer.",
+      "howEyebrow": "How we work",
+      "howTitle": "From question to result, in four steps",
+      "steps": [
+        {
+          "t": "We listen",
+          "d": "You tell us your case, the area and what you need to decide."
+        },
+        {
+          "t": "We propose",
+          "d": "We design the scope: data, models, timelines and deliverables."
+        },
+        {
+          "t": "We analyse",
+          "d": "We process satellite, sensor and simulation data for your case."
+        },
+        {
+          "t": "We deliver",
+          "d": "You receive maps, reports or ready-to-use data, and we support you."
+        }
+      ],
+      "ctaTitle": "Not sure which one you need?",
+      "ctaText": "Tell us about your case and we’ll point you in the right direction, no strings attached.",
+      "ctaPrimary": "Talk to the team",
+      "ctaSecondary": "Use the service finder"
+    },
+    "contact": {
+      "meta": {
+        "title": "Contact | LUWA",
+        "description": "Write to the LUWA team."
+      },
+      "crumb": "Contact",
+      "title": "Let’s talk about your <em>project</em>",
+      "lead": "Tell us what you need to measure, estimate or understand. We’ll reply with a tailored proposal.",
+      "formTitle": "Send us a message",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "service": "Service of interest",
+      "optional": "(optional)",
+      "servicePlaceholder": "Select a service",
+      "serviceOther": "Other / not sure",
+      "submit": "Send Message",
+      "sending": "Sending message...",
+      "ok": "✅ Message sent successfully!",
+      "error": "The message could not be sent. Check your connection and try again.",
+      "nextTitle": "What happens next?",
+      "next": [
+        "We read your message and, if needed, ask for more details.",
+        "We propose the scope, deliverables and timeline.",
+        "We start the work and keep you informed."
+      ],
+      "alsoTitle": "You can also",
+      "alsoServices": "See all services",
+      "alsoEstimate": "Estimate a simulation",
+      "alsoCloud": "Connect to Cloud"
+    },
+    "network": {
+      "meta": {
+        "title": "Network & resources | LUWA",
+        "description": "Scientific contacts and links to atmospheric and climate research institutions and public services."
+      },
+      "crumb": "Network & Resources",
+      "title": "Network &amp; <em>resources</em>",
+      "lead": "Scientific contacts and links to atmospheric and climate research institutions and public services.",
+      "contactsTitle": "Scientific contacts",
+      "resourcesTitle": "Research and public services",
+      "note": "Institutional names identify affiliations and external resources. Inclusion does not imply an institutional partnership or endorsement of LUWA.",
+      "contactsEyebrow": "Contacts",
+      "resourcesEyebrow": "Resources"
+    },
+    "common": {
+      "home": "Home",
+      "ideal": "Ideal for",
+      "get": "You receive"
+    },
+    "data": {
+      "meta": {
+        "title": "Data & Methods | LUWA",
+        "description": "LUWA integrates satellite observations, atmospheric transport modelling and lightweight emission-estimation methods."
+      },
+      "crumb": "Data & Methods",
+      "title": "Data &amp; <em>methods</em>",
+      "lead": "LUWA integrates satellite observations, atmospheric transport modelling and lightweight emission-estimation methods. The workflow combines TROPOMI-based products, meteorological data, data assimilation and LOTOS-EUROS simulations to support source-level environmental analysis.",
+      "methodsEyebrow": "Methods",
+      "methodsTitle": "How we turn data into answers",
+      "methodsLead": "Six building blocks we combine for each case: observe, model, estimate and calculate.",
+      "toolsEyebrow": "Tools",
+      "toolsTitle": "References and tools",
+      "toolLotos": "TNO’s LOTOS-EUROS model",
+      "toolImi": "IMI System",
+      "toolDomain": "Configure Simulation Domain",
+      "viewTable": "View LOTOS-EUROS input-output table",
+      "hideTable": "Hide LOTOS-EUROS input-output table",
+      "tableEyebrow": "Technical detail",
+      "tableHint": "How a LOTOS-EUROS simulation works, from request to results."
+    },
+    "sensing": {
+      "meta": {
+        "title": "Sensing Network | LUWA",
+        "description": "Interactive geospatial telemetry and live environmental monitoring, powered by LUWA."
+      },
+      "crumb": "Sensing Network",
+      "title": "Real-time <em>sensor network</em>",
+      "lead": "Interactive geospatial telemetry and live environmental monitoring, powered by LUWA.",
+      "mapEyebrow": "Live",
+      "mapTitle": "Sensor map",
+      "mapHint": "Click a sensor on the map to see its live readings and history.",
+      "galleryEyebrow": "Hardware",
+      "galleryTitle": "Hardware Development & Facilities",
+      "adoptersEyebrow": "Customers",
+      "adoptersTitle": "Early Adopters"
+    },
+    "auth": {
+      "meta": {
+        "title": "Connect to Cloud | LUWA",
+        "description": "Sign in to LUWA Cloud."
+      },
+      "crumb": "Connect to Cloud",
+      "title": "Welcome to <em>LUWA Cloud</em>",
+      "lead": "Your space to configure domains, launch atmospheric simulations and check the low-cost sensors.",
+      "features": [
+        "On-demand LOTOS-EUROS simulations",
+        "Domain selection on the map",
+        "Access to sensor data"
+      ],
+      "formTitle": "Sign in",
+      "username": "Username",
+      "password": "Password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "submit": "Connect",
+      "connecting": "Connecting…",
+      "ok": "Authenticated. Redirecting…",
+      "empty": "Enter username and password.",
+      "credentials": "Authentication failed. Check credentials.",
+      "noToken": "The server did not return a valid session.",
+      "network": "Could not reach LUWA Cloud. Please try again in a few minutes.",
+      "hint": "After signing in, the session is stored in this browser for subsequent requests.",
+      "noAccount": "Don’t have access yet?",
+      "requestAccess": "Request it from the team"
+    },
+    "cloud": {
+      "meta": {
+        "title": "Cloud dashboard | LUWA",
+        "description": "LUWA Cloud dashboard."
+      },
+      "crumb": "Cloud dashboard",
+      "title": "Your <em>LUWA Cloud</em> dashboard",
+      "lead": "Session active. Choose what you want to do.",
+      "cards": [
+        {
+          "id": "domain",
+          "t": "Domain selection",
+          "d": "Define on the map the area you want to simulate."
+        },
+        {
+          "id": "estimate",
+          "t": "Estimate a simulation",
+          "d": "Calculate CPU time from domain, resolution and days."
+        },
+        {
+          "id": "sensors",
+          "t": "Low-cost sensors",
+          "d": "Explore the network data in InfluxDB."
+        },
+        {
+          "id": "live",
+          "t": "Live network",
+          "d": "See the map with real-time readings."
+        }
+      ],
+      "session": "Session",
+      "token": "Access token",
+      "showToken": "Show",
+      "hideToken": "Hide",
+      "copy": "Copy",
+      "copied": "Copied",
+      "logout": "Log out"
+    },
+    "carbon": {
+      "meta": {
+        "title": "Carbon calculator | LUWA",
+        "description": "A first estimate of your carbon footprint by scope."
+      },
+      "crumb": "Carbon calculator",
+      "crumbParent": "Data & Methods",
+      "title": "Carbon <em>calculator</em>",
+      "lead": "Enter your activity data and get a first estimate of your carbon footprint by scope, in tonnes of CO₂ equivalent.",
+      "note": "This prototype uses fixed, illustrative emission factors. The results are indicative and do not constitute a verified inventory.",
+      "formTitle": "Activity data",
+      "calc": "Calculate inventory",
+      "reset": "Clear",
+      "resultTitle": "Total emissions",
+      "resultUnit": "t CO₂e",
+      "resultKg": "{kg} kg CO₂e calculated",
+      "empty": "Fill in at least one value to see the result.",
+      "byScope": "By scope",
+      "factor": "Factor: {f} kg CO₂e per {u}",
+      "ctaTitle": "Need a verified inventory?",
+      "ctaText": "We calculate your emissions with official factors and your operational data.",
+      "ctaBtn": "Talk to the team",
+      "scopes": [
+        {
+          "id": "s1",
+          "t": "Scope 1 · Direct emissions",
+          "d": "Fuels burned by your own operation."
+        },
+        {
+          "id": "s2",
+          "t": "Scope 2 · Purchased energy",
+          "d": "Emissions generated at power plants producing the electricity you buy."
+        },
+        {
+          "id": "s3",
+          "t": "Scope 3 · Value chain",
+          "d": "Waste and business travel."
+        }
+      ]
+    },
+    "estimator": {
+      "meta": {
+        "title": "Estimate a simulation | LUWA",
+        "description": "Draw your domain and estimate the computing time of a LOTOS-EUROS simulation."
+      },
+      "title": "Estimate a simulation",
+      "lead": "Draw a rectangle on the map or type the coordinates.",
+      "step1": "Domain",
+      "step2": "Simulation",
+      "north": "North",
+      "south": "South",
+      "west": "West",
+      "east": "East",
+      "fromRect": "Use drawn rectangle",
+      "toRect": "Draw from these coordinates",
+      "drawHint": "Use the ◼ button on the map to draw.",
+      "res": "Resolution (degrees)",
+      "days": "Days",
+      "cores": "Cores",
+      "calc": "Calculate",
+      "grid": "Grid",
+      "cells": "cells",
+      "cellSize": "Cell size",
+      "area": "Area",
+      "cpuDay": "CPU per day",
+      "cpuTotal": "Total CPU",
+      "wall": "Wall time",
+      "wallOn": "on {n} cores",
+      "hours": "CPU-h",
+      "resultHint": "Press Calculate to see the estimated cost.",
+      "errNoRect": "Draw a rectangle on the map first.",
+      "errCoords": "Enter valid numeric coordinates.",
+      "errSouth": "South can’t be greater than North.",
+      "errWest": "West can’t be greater than East.",
+      "errValues": "Check your values: all must be greater than 0.",
+      "request": "Request this simulation",
+      "cloud": "Connect to Cloud",
+      "howEyebrow": "How it works",
+      "howTitle": "From the map to the cost of your simulation",
+      "steps": [
+        {
+          "t": "Draw the domain",
+          "d": "Mark the area you want to simulate on the map, or type its coordinates."
+        },
+        {
+          "t": "Choose the detail",
+          "d": "Resolution sets the size of each cell: finer means more cells and more computing."
+        },
+        {
+          "t": "Set the period",
+          "d": "Simulated days and available cores determine how long it takes."
+        },
+        {
+          "t": "Get the cost",
+          "d": "You see CPU hours and the estimated wall time before launching anything."
+        }
+      ],
+      "method": "Method: the grid has (ΔLat ÷ resolution) × (ΔLon ÷ resolution) cells. Up to 1 million cells we estimate 24 CPU-h per day per million; from 2.72 million, 4 CPU-h per 2.72 million; in between, values are interpolated. This is a reference estimate.",
+      "ctaTitle": "Ready to simulate?",
+      "ctaText": "Launch the simulation from LUWA Cloud or ask the team to prepare it for you."
+    }
+  }
+}

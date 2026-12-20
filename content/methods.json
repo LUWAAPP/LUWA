@@ -1,0 +1,143 @@
+{
+  "_contract": "Misma forma que devolverá GET /api/methods?lang=xx",
+  "methods": [
+    {
+      "id": "asimilacion",
+      "image": "assets/imagenes/imagenes_generales/Data_Asimm_system.png",
+      "titleHref": "https://www.ecmwf.int/en/research/data-assimilation",
+      "reference": null,
+      "referenceLabel": null,
+      "link": null,
+      "i18n": {
+        "es": {
+          "title": "Asimilación de Datos",
+          "desc": "Integración de observaciones y resultados del modelo para mejorar la representación de la composición atmosférica, el transporte y la influencia de las fuentes."
+        },
+        "en": {
+          "title": "Data Assimilation",
+          "desc": "Integration of observations and model outputs to improve the representation of atmospheric composition, transport and source influence."
+        },
+        "nl": {
+          "title": "Data-assimilatie",
+          "desc": "Integratie van waarnemingen en modelresultaten om de weergave van atmosferische samenstelling, transport en broninvloed te verbeteren."
+        }
+      }
+    },
+    {
+      "id": "satelite",
+      "image": "assets/imagenes/imagenes_generales/preview_observations_Colombia.png",
+      "titleHref": null,
+      "reference": null,
+      "referenceLabel": null,
+      "link": null,
+      "i18n": {
+        "es": {
+          "title": "Observaciones Satelitales",
+          "desc": "Uso de productos satelitales, incluidas observaciones basadas en TROPOMI, para detectar patrones espaciales de NO₂, SO₂, NH₃ y señales atmosféricas relacionadas."
+        },
+        "en": {
+          "title": "Satellite Observations",
+          "desc": "Use of satellite products, including TROPOMI-based observations, to detect spatial patterns of NO₂, SO₂, NH₃ and related atmospheric signals."
+        },
+        "nl": {
+          "title": "Satellietwaarnemingen",
+          "desc": "Gebruik van satellietproducten, inclusief op TROPOMI gebaseerde waarnemingen, om ruimtelijke patronen van NO te detecteren₂, SO₂, NH₃ en verwante atmosferische signalen."
+        }
+      }
+    },
+    {
+      "id": "emisiones",
+      "image": "assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png",
+      "titleHref": null,
+      "reference": null,
+      "referenceLabel": null,
+      "link": null,
+      "i18n": {
+        "es": {
+          "title": "Estimación de Emisiones",
+          "desc": "Aplicación de métodos ligeros y conceptos de modelación inversa para estimar emisiones de fuentes puntuales, zonas industriales y sistemas agrícolas."
+        },
+        "en": {
+          "title": "Emission Estimation",
+          "desc": "Application of lightweight methods and inverse-modelling concepts to estimate emissions from point sources, industrial areas and agricultural systems."
+        },
+        "nl": {
+          "title": "Emissieschatting",
+          "desc": "Toepassing van lichtgewicht methoden en inverse modelleringsconcepten om emissies van puntbronnen, industrieterreinen en landbouwsystemen te schatten."
+        }
+      }
+    },
+    {
+      "id": "nube",
+      "image": null,
+      "titleHref": null,
+      "reference": "https://airqualitymodeling.tno.nl/lotos-euros/",
+      "referenceLabel": "LOTOS-EUROS · TNO",
+      "link": "leaflet_hpc_estimate.html",
+      "i18n": {
+        "es": {
+          "title": "Modelación Atmosférica en la Nube",
+          "desc": "Corremos simulaciones de química y transporte con LOTOS-EUROS, el modelo desarrollado por TNO, en infraestructura en la nube ajustada a tu dominio y periodo. Obtienes campos de concentración y el transporte de las plumas sin mantener un clúster de cómputo propio.",
+          "linkLabel": "Estimar el costo de tu simulación"
+        },
+        "en": {
+          "title": "Atmospheric Modelling in the Cloud",
+          "desc": "We run chemistry and transport simulations with LOTOS-EUROS, the model developed by TNO, on cloud infrastructure sized to your domain and period. You get concentration fields and plume transport without having to maintain your own computing cluster.",
+          "linkLabel": "Estimate the cost of your simulation"
+        },
+        "nl": {
+          "title": "Atmosferische modellering in de cloud",
+          "desc": "We draaien chemie- en transportsimulaties met LOTOS-EUROS, het model van TNO, op cloudinfrastructuur die is afgestemd op uw domein en periode. U krijgt concentratievelden en pluimtransport zonder een eigen rekencluster te beheren.",
+          "linkLabel": "Schat de kosten van uw simulatie"
+        }
+      }
+    },
+    {
+      "id": "plumas",
+      "image": null,
+      "titleHref": null,
+      "reference": "https://gmd.copernicus.org/articles/17/4773/2024/",
+      "referenceLabel": "ddeq · GMD (2024)",
+      "link": null,
+      "i18n": {
+        "es": {
+          "title": "Estimación rápida a partir de plumas",
+          "desc": "Cuando un gran emisor deja una pluma visible en las imágenes satelitales, combinamos su forma con datos de viento para estimar cuánto está emitiendo. Es una primera cifra rápida y transparente, útil antes de pasar a una inversión atmosférica completa."
+        },
+        "en": {
+          "title": "Fast emission estimates from plumes",
+          "desc": "When a large emitter leaves a visible plume in satellite images, we combine its shape with wind data to estimate how much it is emitting. It is a quick, transparent first figure, useful before moving on to a full atmospheric inversion."
+        },
+        "nl": {
+          "title": "Snelle emissieschatting uit pluimen",
+          "desc": "Laat een grote uitstoter een zichtbare pluim achter op satellietbeelden, dan combineren we de vorm ervan met winddata om te schatten hoeveel hij uitstoot. Een snel en transparant eerste getal, nuttig voordat u overstapt op een volledige atmosferische inversie."
+        }
+      }
+    },
+    {
+      "id": "carbono",
+      "image": null,
+      "titleHref": null,
+      "reference": null,
+      "referenceLabel": null,
+      "link": "carbono.html",
+      "i18n": {
+        "es": {
+          "title": "Huella de carbono de la actividad industrial",
+          "desc": "Ingresa tu consumo de combustibles y electricidad y obtén una primera estimación de tus emisiones de gases de efecto invernadero en toneladas de CO₂ equivalente. Los factores de emisión son ilustrativos; para un inventario verificado, habla con nuestro equipo.",
+          "linkLabel": "Abrir la calculadora de carbono"
+        },
+        "en": {
+          "title": "Carbon footprint of industrial activity",
+          "desc": "Enter your fuel and electricity consumption and get a first estimate of your greenhouse gas emissions in tonnes of CO₂ equivalent. The emission factors are illustrative; for a verified inventory, talk to our team.",
+          "linkLabel": "Open the carbon calculator"
+        },
+        "nl": {
+          "title": "CO₂-voetafdruk van industriële activiteiten",
+          "desc": "Vul uw brandstof- en elektriciteitsverbruik in en krijg een eerste schatting van uw broeikasgasemissies in ton CO₂-equivalent. De emissiefactoren zijn illustratief; neem voor een geverifieerde inventaris contact op met ons team.",
+          "linkLabel": "Open de CO₂-calculator"
+        }
+      }
+    }
+  ]
+}

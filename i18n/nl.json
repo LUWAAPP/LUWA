@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "LUWA · Lucht–en Waarneming Analyse | Home",
+    "description": "LUWA combineert satellieten, grondsensoren en atmosferische modellen in de cloud om te laten zien wat er wordt uitgestoten, waar, hoeveel en waar het naartoe gaat."
+  },
+  "brand": {
+    "tagline": "Lucht–en Waarneming Analyse"
+  },
+  "nav": {
+    "skip": "Naar de inhoud",
+    "home": "Home",
+    "about": "Over ons",
+    "services": "Diensten",
+    "data": "Data & Methoden",
+    "sensors": "Sensornetwerk",
+    "contact": "Contact",
+    "cloud": "Verbinden met de cloud",
+    "menu": "Menu openen",
+    "close": "Menu sluiten",
+    "language": "Taal",
+    "servicesTitle": "Wat wilt u oplossen?",
+    "servicesAll": "Alle diensten bekijken",
+    "toolsTitle": "Tools en bronnen",
+    "servicesOpen": "Dienstenmenu openen"
+  },
+  "home": {
+    "hero": {
+      "kicker": "Milieuadvies · Satellietdata",
+      "title": "Wij maken de lucht die u inademt <em>zichtbaar.</em>",
+      "lead": "LUWA is een lab voor atmosferische intelligentie. We combineren <strong>satellieten</strong>, <strong>grondsensoren</strong> en <strong>modellen in de cloud</strong> om te laten zien wat er wordt uitgestoten, waar, hoeveel en waar het naartoe gaat, en leveren dat als informatie die te begrijpen en te gebruiken is.",
+      "ctaPrimary": "Vind uw dienst",
+      "ctaSecondary": "Praat met het team",
+      "scroll": "Ontdek meer"
+    },
+    "globe": {
+      "label": "Satellietscan",
+      "live": "Simulatie",
+      "pick": "Kies een gas",
+      "detected": "Laatste detectie",
+      "waiting": "Wachten op de satellietpassage…",
+      "hint": "Sleep om de planeet te draaien",
+      "caption": "Illustratieve animatie: de TROPOMI-satelliet scant een strook van ~2.600 km en onthult pluimen tijdens zijn passage. Dit zijn geen echte metingen.",
+      "aria": "Geanimeerde aarde met een satelliet in een baan die vervuilingspluimen onthult",
+      "control": "Bedien de animatie"
+    },
+    "router": {
+      "kicker": "Wat heeft u nodig?",
+      "title": "Vertel ons uw probleem. Wij wijzen de weg.",
+      "lead": "Kies wat u wilt oplossen: wij vertellen welke dienst past, wat u ontvangt en hoe u die aanvraagt.",
+      "service": "Dienst",
+      "ideal": "Ideaal voor",
+      "get": "U ontvangt",
+      "how": "Zo vraagt u het aan",
+      "step": "Stap",
+      "otherTitle": "Iets anders?",
+      "otherText": "Schrijf ons en we bekijken het samen."
+    },
+    "showcase": {
+      "eyebrow": "Ons werk in actie",
+      "title": "Zo ziet de atmosfeer eruit met data van LUWA.",
+      "lead": "Drie echte voorbeelden van ons werk: vergelijken wat de satelliet ziet met inventarissen, de waarnemingen volgen en simuleren hoe verontreinigende stoffen zich verplaatsen."
+    }
+  },
+  "footer": {
+    "tagline": "Satellietdata en milieumonitoring.",
+    "explore": "Verkennen",
+    "tools": "Tools",
+    "rights": "© 2026 LUWA. Alle rechten voorbehouden.",
+    "made": "Ontworpen door het LUWA-team."
+  },
+  "pages": {
+    "about": {
+      "meta": {
+        "title": "Over ons | LUWA",
+        "description": "LUWA is een platform voor atmosferische intelligentie dat numerieke modellering, satellietwaarnemingen, grondsensoren en cloudcomputing integreert om informatie te genereren over luchtkwaliteit, emissies en atmosferische dynamiek."
+      },
+      "crumb": "Over ons",
+      "title": "Atmosferische wetenschap, <em>binnen ieders bereik.</em>",
+      "lead": "LUWA is een platform voor atmosferische intelligentie dat numerieke modellering, satellietwaarnemingen, grondsensoren en cloudcomputing integreert om informatie te genereren over luchtkwaliteit, emissies en atmosferische dynamiek.",
+      "whoEyebrow": "Wie we zijn",
+      "whoTitle": "Over LUWA",
+      "whoText": "LUWA is een platform voor atmosferische intelligentie dat numerieke modellering, satellietwaarnemingen, grondsensoren en cloudcomputing integreert om informatie te genereren over luchtkwaliteit, emissies en atmosferische dynamiek. De infrastructuur maakt atmosferische simulaties op aanvraag mogelijk en zet complexe wetenschappelijke data om in toegankelijke producten voor overheidsinstanties, onderzoekers, bedrijven en gemeenschappen.",
+      "missionTitle": "Missie",
+      "missionText": "Het democratiseren van de toegang tot geavanceerde atmosferische informatie om het begrip en beheer van luchtkwaliteit en emissies te verbeteren, vooral in gebieden met beperkte monitoringinfrastructuur. LUWA streeft ernaar hoogwaardige wetenschappelijke capaciteiten om te zetten in operationele hulpmiddelen ter ondersteuning van volksgezondheid, milieubeheer, onderzoek en regionale besluitvorming.",
+      "pillars": [
+        {
+          "t": "Satellieten",
+          "d": "TROPOMI-waarnemingen om vervuilingspatronen vanuit de ruimte te zien."
+        },
+        {
+          "t": "Grondsensoren",
+          "d": "Goedkope netwerken die meten waar geen stations zijn."
+        },
+        {
+          "t": "Modellen in de cloud",
+          "d": "LOTOS-EUROS-simulaties op aanvraag, zonder eigen servers."
+        }
+      ],
+      "teamEyebrow": "Team",
+      "teamTitle": "De mensen achter LUWA",
+      "teamLead": "Wetenschappers, ingenieurs en ontwikkelaars die atmosferische data omzetten in bruikbare tools.",
+      "brochureTitle": "Meer over LUWA",
+      "brochureText": "Ontdek meer over de capaciteiten, diensten en toepassingsgebieden van LUWA.",
+      "brochureBtn": "Brochure downloaden"
+    },
+    "services": {
+      "meta": {
+        "title": "Diensten | LUWA",
+        "description": "LUWA levert milieuadviesdiensten op basis van satellietwaarnemingen, atmosferische modellering, emissieschatting en besluitvormingsgerichte luchtkwaliteitsanalyses."
+      },
+      "crumb": "Diensten",
+      "title": "Milieu<em>advies</em>diensten",
+      "lead": "LUWA levert milieuadviesdiensten op basis van satellietwaarnemingen, atmosferische modellering, emissieschatting en besluitvormingsgerichte luchtkwaliteitsanalyses. De dienst richt zich op industriële, agrarische en stedelijke emissiebronnen waar ruimtelijke monitoring nodig is om pluimtransport, depositie en blootstellingspatronen te begrijpen.",
+      "catalogEyebrow": "Catalogus",
+      "catalogTitle": "Wat we voor u kunnen doen",
+      "catalogLead": "Elke dienst combineert satellieten, sensoren en modellen, afhankelijk van wat u wilt weten.",
+      "howEyebrow": "Zo werken we",
+      "howTitle": "Van vraag naar resultaat, in vier stappen",
+      "steps": [
+        {
+          "t": "We luisteren",
+          "d": "U vertelt ons uw situatie, het gebied en wat u moet beslissen."
+        },
+        {
+          "t": "We stellen voor",
+          "d": "We bepalen de reikwijdte: data, modellen, planning en resultaten."
+        },
+        {
+          "t": "We analyseren",
+          "d": "We verwerken satelliet-, sensor- en simulatiedata voor uw situatie."
+        },
+        {
+          "t": "We leveren",
+          "d": "U ontvangt kaarten, rapporten of bruikbare data, en we begeleiden u."
+        }
+      ],
+      "ctaTitle": "Weet u niet welke u nodig heeft?",
+      "ctaText": "Vertel ons over uw situatie en we adviseren u vrijblijvend.",
+      "ctaPrimary": "Praat met het team",
+      "ctaSecondary": "Gebruik de dienstenwijzer"
+    },
+    "contact": {
+      "meta": {
+        "title": "Contact | LUWA",
+        "description": "Schrijf het LUWA-team."
+      },
+      "crumb": "Contact",
+      "title": "Laten we uw <em>project</em> bespreken",
+      "lead": "Vertel ons wat u wilt meten, schatten of begrijpen. We antwoorden met een voorstel op maat.",
+      "formTitle": "Stuur ons een bericht",
+      "name": "Naam",
+      "email": "E-mailadres",
+      "message": "Bericht",
+      "service": "Dienst van interesse",
+      "optional": "(optioneel)",
+      "servicePlaceholder": "Kies een dienst",
+      "serviceOther": "Anders / weet ik niet",
+      "submit": "Bericht verzenden",
+      "sending": "Bericht wordt verzonden...",
+      "ok": "✅ Bericht succesvol verzonden!",
+      "error": "Het bericht kon niet worden verzonden. Controleer uw verbinding en probeer het opnieuw.",
+      "nextTitle": "Wat gebeurt er daarna?",
+      "next": [
+        "We lezen uw bericht en vragen zo nodig om meer details.",
+        "We stellen de reikwijdte, resultaten en planning voor.",
+        "We gaan aan de slag en houden u op de hoogte."
+      ],
+      "alsoTitle": "U kunt ook",
+      "alsoServices": "Alle diensten bekijken",
+      "alsoEstimate": "Een simulatie schatten",
+      "alsoCloud": "Verbinden met de cloud"
+    },
+    "network": {
+      "meta": {
+        "title": "Netwerk & bronnen | LUWA",
+        "description": "Wetenschappelijke contacten en links naar onderzoeksinstellingen en publieke diensten voor atmosfeer en klimaat."
+      },
+      "crumb": "Netwerk & Bronnen",
+      "title": "Netwerk &amp; <em>bronnen</em>",
+      "lead": "Wetenschappelijke contacten en links naar onderzoeksinstellingen en publieke diensten voor atmosfeer en klimaat.",
+      "contactsTitle": "Wetenschappelijke contacten",
+      "resourcesTitle": "Onderzoek en publieke diensten",
+      "note": "Instellingsnamen geven affiliaties en externe bronnen aan. Vermelding impliceert geen institutioneel partnerschap of steun aan LUWA.",
+      "contactsEyebrow": "Contacten",
+      "resourcesEyebrow": "Bronnen"
+    },
+    "common": {
+      "home": "Home",
+      "ideal": "Ideaal voor",
+      "get": "U ontvangt"
+    },
+    "data": {
+      "meta": {
+        "title": "Data & Methoden | LUWA",
+        "description": "LUWA integreert satellietwaarnemingen, atmosferische transportmodellering en lichtgewicht emissieschattingsmethoden."
+      },
+      "crumb": "Data & Methoden",
+      "title": "Data &amp; <em>methoden</em>",
+      "lead": "LUWA integreert satellietwaarnemingen, atmosferische transportmodellering en lichtgewicht emissieschattingsmethoden. De workflow combineert op TROPOMI gebaseerde producten, meteorologische data, data-assimilatie en LOTOS-EUROS-simulaties om milieuanalyses op bronniveau te ondersteunen.",
+      "methodsEyebrow": "Methoden",
+      "methodsTitle": "Hoe we data omzetten in antwoorden",
+      "methodsLead": "Zes bouwstenen die we per situatie combineren: waarnemen, modelleren, schatten en berekenen.",
+      "toolsEyebrow": "Tools",
+      "toolsTitle": "Referenties en tools",
+      "toolLotos": "Het LOTOS-EUROS-model van TNO",
+      "toolImi": "IMI-systeem",
+      "toolDomain": "Simulatiedomein configureren",
+      "viewTable": "Bekijk LOTOS-EUROS invoer-uitvoertabel",
+      "hideTable": "Tabel met invoer en uitvoer van LOTOS-EUROS verbergen",
+      "tableEyebrow": "Technisch detail",
+      "tableHint": "Hoe een LOTOS-EUROS-simulatie werkt, van aanvraag tot resultaat."
+    },
+    "sensing": {
+      "meta": {
+        "title": "Sensornetwerk | LUWA",
+        "description": "Interactieve geospatiale telemetrie en live milieumonitoring, aangedreven door LUWA."
+      },
+      "crumb": "Sensornetwerk",
+      "title": "Realtime <em>sensornetwerk</em>",
+      "lead": "Interactieve geospatiale telemetrie en live milieumonitoring, aangedreven door LUWA.",
+      "mapEyebrow": "Live",
+      "mapTitle": "Sensorkaart",
+      "mapHint": "Klik op een sensor op de kaart om de live metingen en de geschiedenis te zien.",
+      "galleryEyebrow": "Hardware",
+      "galleryTitle": "Hardware-ontwikkeling & Faciliteiten",
+      "adoptersEyebrow": "Klanten",
+      "adoptersTitle": "Vroege gebruikers"
+    },
+    "auth": {
+      "meta": {
+        "title": "Verbinden met de cloud | LUWA",
+        "description": "Log in op LUWA Cloud."
+      },
+      "crumb": "Verbinden met de cloud",
+      "title": "Welkom bij <em>LUWA Cloud</em>",
+      "lead": "Uw omgeving om domeinen in te stellen, atmosferische simulaties te starten en de goedkope sensoren te raadplegen.",
+      "features": [
+        "LOTOS-EUROS-simulaties op aanvraag",
+        "Domeinselectie op de kaart",
+        "Toegang tot sensordata"
+      ],
+      "formTitle": "Inloggen",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "show": "Wachtwoord tonen",
+      "hide": "Wachtwoord verbergen",
+      "submit": "Verbinden",
+      "connecting": "Verbinden…",
+      "ok": "Ingelogd. Doorsturen…",
+      "empty": "Vul gebruikersnaam en wachtwoord in.",
+      "credentials": "Inloggen mislukt. Controleer uw gegevens.",
+      "noToken": "De server gaf geen geldige sessie terug.",
+      "network": "Geen verbinding met LUWA Cloud. Probeer het over enkele minuten opnieuw.",
+      "hint": "Na het inloggen wordt de sessie in deze browser bewaard voor volgende verzoeken.",
+      "noAccount": "Nog geen toegang?",
+      "requestAccess": "Vraag het aan bij het team"
+    },
+    "cloud": {
+      "meta": {
+        "title": "Clouddashboard | LUWA",
+        "description": "LUWA Cloud-dashboard."
+      },
+      "crumb": "Clouddashboard",
+      "title": "Uw <em>LUWA Cloud</em>-dashboard",
+      "lead": "Sessie actief. Kies wat u wilt doen.",
+      "cards": [
+        {
+          "id": "domain",
+          "t": "Domeinselectie",
+          "d": "Bepaal op de kaart het gebied dat u wilt simuleren."
+        },
+        {
+          "id": "estimate",
+          "t": "Een simulatie schatten",
+          "d": "Bereken de rekentijd op basis van domein, resolutie en dagen."
+        },
+        {
+          "id": "sensors",
+          "t": "Goedkope sensoren",
+          "d": "Verken de netwerkdata in InfluxDB."
+        },
+        {
+          "id": "live",
+          "t": "Live netwerk",
+          "d": "Bekijk de kaart met realtime metingen."
+        }
+      ],
+      "session": "Sessie",
+      "token": "Toegangstoken",
+      "showToken": "Tonen",
+      "hideToken": "Verbergen",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "logout": "Uitloggen"
+    },
+    "carbon": {
+      "meta": {
+        "title": "CO₂-calculator | LUWA",
+        "description": "Een eerste schatting van uw CO₂-voetafdruk per scope."
+      },
+      "crumb": "CO₂-calculator",
+      "crumbParent": "Data & Methoden",
+      "title": "CO₂-<em>calculator</em>",
+      "lead": "Vul uw activiteitsgegevens in en krijg een eerste schatting van uw CO₂-voetafdruk per scope, in ton CO₂-equivalent.",
+      "note": "Dit prototype gebruikt vaste, illustratieve emissiefactoren. De resultaten zijn indicatief en vormen geen geverifieerde inventaris.",
+      "formTitle": "Activiteitsgegevens",
+      "calc": "Inventaris berekenen",
+      "reset": "Wissen",
+      "resultTitle": "Totale emissies",
+      "resultUnit": "t CO₂e",
+      "resultKg": "{kg} kg CO₂e berekend",
+      "empty": "Vul minstens één waarde in om het resultaat te zien.",
+      "byScope": "Per scope",
+      "factor": "Factor: {f} kg CO₂e per {u}",
+      "ctaTitle": "Een geverifieerde inventaris nodig?",
+      "ctaText": "We berekenen uw emissies met officiële factoren en uw bedrijfsgegevens.",
+      "ctaBtn": "Praat met het team",
+      "scopes": [
+        {
+          "id": "s1",
+          "t": "Scope 1 · Directe emissies",
+          "d": "Brandstoffen die uw eigen bedrijf verbrandt."
+        },
+        {
+          "id": "s2",
+          "t": "Scope 2 · Ingekochte energie",
+          "d": "Emissies van centrales die de elektriciteit produceren die u koopt."
+        },
+        {
+          "id": "s3",
+          "t": "Scope 3 · Waardeketen",
+          "d": "Afval en zakenreizen."
+        }
+      ]
+    },
+    "estimator": {
+      "meta": {
+        "title": "Simulatie schatten | LUWA",
+        "description": "Teken uw domein en schat de rekentijd van een LOTOS-EUROS-simulatie."
+      },
+      "title": "Een simulatie schatten",
+      "lead": "Teken een rechthoek op de kaart of typ de coördinaten.",
+      "step1": "Domein",
+      "step2": "Simulatie",
+      "north": "Noord",
+      "south": "Zuid",
+      "west": "West",
+      "east": "Oost",
+      "fromRect": "Getekende rechthoek gebruiken",
+      "toRect": "Tekenen met deze coördinaten",
+      "drawHint": "Gebruik de knop ◼ op de kaart om te tekenen.",
+      "res": "Resolutie (graden)",
+      "days": "Dagen",
+      "cores": "Kernen",
+      "calc": "Berekenen",
+      "grid": "Raster",
+      "cells": "cellen",
+      "cellSize": "Celgrootte",
+      "area": "Oppervlakte",
+      "cpuDay": "CPU per dag",
+      "cpuTotal": "Totale CPU",
+      "wall": "Doorlooptijd",
+      "wallOn": "op {n} kernen",
+      "hours": "CPU-u",
+      "resultHint": "Druk op Berekenen om de geschatte kosten te zien.",
+      "errNoRect": "Teken eerst een rechthoek op de kaart.",
+      "errCoords": "Vul geldige numerieke coördinaten in.",
+      "errSouth": "Zuid kan niet groter zijn dan Noord.",
+      "errWest": "West kan niet groter zijn dan Oost.",
+      "errValues": "Controleer de waarden: alle moeten groter zijn dan 0.",
+      "request": "Deze simulatie aanvragen",
+      "cloud": "Verbinden met de cloud",
+      "howEyebrow": "Zo werkt het",
+      "howTitle": "Van de kaart naar de kosten van uw simulatie",
+      "steps": [
+        {
+          "t": "Teken het domein",
+          "d": "Markeer het gebied op de kaart of typ de coördinaten."
+        },
+        {
+          "t": "Kies het detail",
+          "d": "De resolutie bepaalt de celgrootte: fijner betekent meer cellen en meer rekenwerk."
+        },
+        {
+          "t": "Bepaal de periode",
+          "d": "Gesimuleerde dagen en beschikbare kernen bepalen hoe lang het duurt."
+        },
+        {
+          "t": "Krijg de kosten",
+          "d": "U ziet de CPU-uren en de geschatte doorlooptijd voordat u iets start."
+        }
+      ],
+      "method": "Methode: het raster heeft (ΔLat ÷ resolutie) × (ΔLon ÷ resolutie) cellen. Tot 1 miljoen cellen schatten we 24 CPU-u per dag per miljoen; vanaf 2,72 miljoen 4 CPU-u per 2,72 miljoen; daartussen wordt geïnterpoleerd. Dit is een referentieschatting.",
+      "ctaTitle": "Klaar om te simuleren?",
+      "ctaText": "Start de simulatie vanuit LUWA Cloud of vraag het team om die voor u voor te bereiden."
+    }
+  }
+}
