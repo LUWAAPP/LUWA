@@ -24,39 +24,31 @@
     }
 
     .methods-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      max-width: 1340px;
-      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+      max-width: 1080px;
+      margin: 1.5rem auto 0;
     }
 
     .method-card {
       background: #fff;
+      border: 1px solid rgba(0, 86, 179, .14);
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      width: min(100%, 310px);
-      box-sizing: border-box;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      width: auto;
       min-width: 0;
-      padding: 1.5rem;
+      box-sizing: border-box;
+      padding: 1.15rem 1.25rem;
       text-align: left;
-      transition: transform 0.3s ease;
     }
-
-    .method-card:hover {
-      transform: translateY(-5px);
+    .method-card-body.with-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(90px, 30%);
+      align-items: start;
+      gap: .85rem;
     }
-
-    .method-card--linked {
-      position: relative;
-    }
-
-    .method-card--linked:focus-within {
-      outline: 2px solid #0056b3;
-      outline-offset: 3px;
-    }
-
     .method-card .method-link {
       display: inline-block;
       margin-top: .35rem;
@@ -64,40 +56,49 @@
       font-weight: 600;
       text-underline-offset: .2em;
     }
-
     .method-reference {
       color: inherit;
       text-underline-offset: .2em;
     }
-
-    .method-reference:focus-visible {
+    .method-card a:focus-visible {
       outline: 2px solid #0056b3;
       outline-offset: 3px;
     }
-
-    .method-card .method-link::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 12px;
+    .method-card .method-image {
+      display: block;
+      align-self: start;
+      min-width: 0;
     }
-
     .method-card img {
+      display: block;
       width: 100%;
-      border-radius: 8px;
-      margin-bottom: 1rem;
+      max-height: 145px;
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 5px;
+      margin: 0;
     }
-
     .method-card h2 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #1a73e8;
-      margin-bottom: 0.7rem;
+      margin: 0 0 .65rem;
+      line-height: 1.35;
     }
-
     .method-card p {
-      font-size: 0.95rem;
+      font-size: .95rem;
       color: #555;
+      margin: 0 0 .5rem;
       line-height: 1.5;
+    }
+    .method-card p:last-child { margin-bottom: 0; }
+    .method-actions { overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      .methods-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .method-card { padding: 1rem; }
+      .method-card-body.with-visual { grid-template-columns: minmax(0,1fr); }
+      .method-card .method-image { max-width: 190px; }
     }
 
     .btn-row {
@@ -590,60 +591,46 @@
     <p class="intro">LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.</p>
 
     <section class="methods-grid" aria-label="Services & Methods">
-      <div class="method-card method-card--linked" id="computational-planning">
-        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
+      <article class="method-card" id="computational-planning">
         <h2>Industrial emission monitoring and estimation</h2>
-        <p>We monitor refineries, power plants and large industrial facilities using satellite observations, meteorological information and atmospheric models. We estimate emissions from industrial activities using inverse methods and, for greenhouse gases, an indicative calculator based on fuel and electricity use. Calculator results are expressed in tonnes of CO₂ equivalent.</p>
-        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
-      </div>
-      <div class="method-card method-card--linked">
+        <div class="method-card-body with-visual">
+          <div>
+            <p>We monitor refineries, power plants and large facilities using satellite observations, atmospheric models and lightweight inversions that estimate emissions from plume structure and wind fields. The carbon calculator gives indicative estimates in tonnes of CO₂ equivalent from fuel and electricity use.</p>
+            <p class="method-actions"><a class="method-link" href="carbono.html">Open the carbon emissions calculator</a><br>
+            <span>Lightweight inversion method:</span> <a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
+          </div>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions"></a>
+        </div>
+      </article>
+      <article class="method-card">
         <h2>Agricultural emission monitoring and estimation</h2>
-        <p>We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.</p>
+        <p>We estimate emissions from pig and poultry farms and other nitrogen-intensive activities, analysing ammonia, nitrogen oxides and deposition using observations and inverse models.</p>
         <a class="method-link" href="agricultural-atlas.html">Explore agricultural atlas</a>
-      </div>
-      <div class="method-card method-card--linked">
+      </article>
+      <article class="method-card">
+        <h2>Satellite Observations</h2>
+        <div class="method-card-body with-visual">
+          <p>We use TROPOMI and other satellite products to identify spatial patterns of NO₂, SO₂, NH₃, methane and other atmospheric constituents.</p>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations"></a>
+        </div>
+      </article>
+      <article class="method-card">
+        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
+        <div class="method-card-body with-visual">
+          <p>Integration of observations and model outputs to improve the representation of atmospheric composition, transport and source influence.</p>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/Data_Asimm_system.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System"></a>
+        </div>
+      </article>
+      <article class="method-card">
         <h2>Sensor Networks</h2>
         <p>Design and interpretation of low-cost sensor networks supported by data assimilation and atmospheric modelling workflows.</p>
         <a class="method-link" href="sensing.html">Explore the sensor network</a>
-      </div>
-
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
-        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
-        <p>
-          Integration of observations and model outputs to improve the representation of
-          atmospheric composition, transport and source influence.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations">
-        <h2>Satellite Observations</h2>
-        <p>
-          Use of satellite products, including TROPOMI-based observations, to detect spatial
-          patterns of NO<sub>2</sub>, SO<sub>2</sub>, NH<sub>3</sub> and related atmospheric signals.
-        </p>
-      </div>
-
-      
-
-      <div class="method-card">
+      </article>
+      <article class="method-card">
         <h2>Cloud-based Atmospheric Modelling</h2>
-        <p>
-          LUWA runs large-scale atmospheric chemistry and transport simulations on demand. LOTOS-EUROS is currently available through this service.
-        </p>
+        <p>LUWA runs large-scale atmospheric chemistry and transport simulations on demand. LOTOS-EUROS is currently available through this service.</p>
         <p><a class="method-reference" href="https://airqualitymodeling.tno.nl/lotos-euros/">LOTOS-EUROS · TNO</a></p>
-      </div>
-
-      <div class="method-card">
-        <h2>Lightweight methods for emission estimation</h2>
-        <p>
-          We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.
-        </p>
-        <p><a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
-      </div>
+      </article>
     </section>
 
     <div class="btn-row">
@@ -1193,6 +1180,6 @@
       }
     }
   </script>
-  <script src="assets/language.js?v=20261222-services-methods"></script>
+  <script src="assets/language.js?v=20261222-services-compact"></script>
 </body>
 </html>

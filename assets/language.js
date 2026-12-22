@@ -4,6 +4,11 @@
   const STORAGE_KEY = 'luwa-language';
 
   const es = {
+    "We monitor refineries, power plants and large facilities using satellite observations, atmospheric models and lightweight inversions that estimate emissions from plume structure and wind fields. The carbon calculator gives indicative estimates in tonnes of CO₂ equivalent from fuel and electricity use.": "Monitorizamos refinerías, centrales eléctricas y grandes instalaciones con observaciones satelitales, modelos atmosféricos e inversiones ligeras que estiman emisiones a partir de la estructura de las plumas y el viento. La calculadora de carbono ofrece estimaciones orientativas en toneladas de CO₂ equivalente a partir del consumo de combustible y electricidad.",
+    "We estimate emissions from pig and poultry farms and other nitrogen-intensive activities, analysing ammonia, nitrogen oxides and deposition using observations and inverse models.": "Estimamos emisiones de granjas porcinas y avícolas y otras actividades intensivas en nitrógeno. Analizamos amoniaco, óxidos de nitrógeno y deposición con observaciones y modelos inversos.",
+    "We use TROPOMI and other satellite products to identify spatial patterns of NO₂, SO₂, NH₃, methane and other atmospheric constituents.": "Utilizamos TROPOMI y otros productos satelitales para identificar patrones espaciales de NO₂, SO₂, NH₃, metano y otros constituyentes atmosféricos.",
+    "Lightweight inversion method:": "Método de inversión ligera:",
+    "Scientific reference": "Referencia científica",
     "Services & Methods": "Servicios y métodos",
     "LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.": "LUWA combina la consultoría ambiental con observaciones satelitales, modelación atmosférica, sensores en tierra y métodos de estimación de emisiones. Utilizamos productos TROPOMI, datos meteorológicos, asimilación de datos y simulaciones LOTOS-EUROS bajo demanda para apoyar la evaluación ambiental industrial, agrícola y urbana.",
     "Industrial emission monitoring and estimation": "Monitoreo y estimación de emisiones industriales",
@@ -290,6 +295,11 @@
   };
 
   const nl = {
+    "We monitor refineries, power plants and large facilities using satellite observations, atmospheric models and lightweight inversions that estimate emissions from plume structure and wind fields. The carbon calculator gives indicative estimates in tonnes of CO₂ equivalent from fuel and electricity use.": "We monitoren raffinaderijen, elektriciteitscentrales en grote installaties met satellietwaarnemingen, atmosferische modellen en lichte inversiemethoden die emissies schatten uit pluimstructuur en windvelden. De koolstofcalculator geeft indicatieve schattingen in ton CO₂-equivalent op basis van brandstof- en elektriciteitsverbruik.",
+    "We estimate emissions from pig and poultry farms and other nitrogen-intensive activities, analysing ammonia, nitrogen oxides and deposition using observations and inverse models.": "We schatten emissies van varkens- en pluimveehouderijen en andere stikstofintensieve activiteiten en analyseren ammoniak, stikstofoxiden en depositie met waarnemingen en inverse modellen.",
+    "We use TROPOMI and other satellite products to identify spatial patterns of NO₂, SO₂, NH₃, methane and other atmospheric constituents.": "We gebruiken TROPOMI en andere satellietproducten om ruimtelijke patronen van NO₂, SO₂, NH₃, methaan en andere atmosferische bestanddelen te herkennen.",
+    "Lightweight inversion method:": "Lichte inversiemethode:",
+    "Scientific reference": "Wetenschappelijke referentie",
     "Explore the sensor network": "Bekijk het sensornetwerk",
     "Services & Methods": "Diensten & methoden",
     "LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.": "LUWA combineert milieuadvies met satellietwaarnemingen, atmosferische modellering, grondgebonden sensoren en methoden voor emissieschatting. We gebruiken TROPOMI-producten, meteorologische gegevens, data-assimilatie en LOTOS-EUROS-simulaties op aanvraag voor milieubeoordelingen in industrie, landbouw en stedelijke gebieden.",
