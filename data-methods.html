@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Datos y Métodos" data-section-nl="Data &amp; Methoden">LUWA · Unified Atmospheric Laboratory | Data &amp; Methods</title>
+  <title data-section-es="Servicios y métodos" data-section-nl="Diensten &amp; methoden">LUWA · Unified Atmospheric Laboratory | Services &amp; Methods</title>
   <script src="assets/page-title.js?v=20261209"></script>
   <!-- Ruta de CSS actualizada -->
   <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
@@ -24,36 +24,31 @@
     }
 
     .methods-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+      max-width: 1080px;
+      margin: 1.5rem auto 0;
     }
 
     .method-card {
       background: #fff;
+      border: 1px solid rgba(0, 86, 179, .14);
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      width: 310px;
-      padding: 1.5rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      width: auto;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 1.15rem 1.25rem;
       text-align: left;
-      transition: transform 0.3s ease;
     }
-
-    .method-card:hover {
-      transform: translateY(-5px);
+    .method-card-body.with-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(90px, 30%);
+      align-items: start;
+      gap: .85rem;
     }
-
-    .method-card--linked {
-      position: relative;
-    }
-
-    .method-card--linked:focus-within {
-      outline: 2px solid #0056b3;
-      outline-offset: 3px;
-    }
-
     .method-card .method-link {
       display: inline-block;
       margin-top: .35rem;
@@ -61,40 +56,50 @@
       font-weight: 600;
       text-underline-offset: .2em;
     }
-
     .method-reference {
       color: inherit;
       text-underline-offset: .2em;
     }
-
-    .method-reference:focus-visible {
+    .method-card a:focus-visible {
       outline: 2px solid #0056b3;
       outline-offset: 3px;
     }
-
-    .method-card .method-link::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 12px;
+    .method-card .method-image {
+      display: block;
+      align-self: start;
+      min-width: 0;
     }
-
     .method-card img {
+      display: block;
       width: 100%;
-      border-radius: 8px;
-      margin-bottom: 1rem;
+      max-height: 145px;
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 5px;
+      margin: 0;
     }
-
     .method-card h2 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #1a73e8;
-      margin-bottom: 0.7rem;
+      margin: 0 0 .65rem;
+      line-height: 1.35;
     }
-
     .method-card p {
-      font-size: 0.95rem;
+      font-size: .95rem;
       color: #555;
+      margin: 0 0 .5rem;
       line-height: 1.5;
+    }
+    .method-card p:last-child { margin-bottom: 0; }
+    .method-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-top: .65rem !important; overflow-wrap: anywhere; }
+    .method-actions .method-link { margin-top: 0; }
+    @media (max-width: 700px) {
+      .methods-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .method-card { padding: 1rem; }
+      .method-card-body.with-visual { grid-template-columns: minmax(0,1fr); }
+      .method-card .method-image { max-width: 190px; }
     }
 
     .btn-row {
@@ -571,13 +576,12 @@
     <a href="/">
   <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
 </a>
-    <h1>Data & Methods</h1>
+    <h1>Services & Methods</h1>
 
     <nav class="luwa-main-nav">
     <a href="/">Home</a>
     <a href="about.html">About</a>
-    <a href="consultancy-services.html">Consultancy Services</a>
-    <a href="data-methods.html" class="active">Data & Methods</a>
+    <a href="data-methods.html" class="active" aria-current="page">Services & Methods</a>
     <a href="sensing.html">Sensing Network</a>
     <a href="contact.html">Contact</a>
     <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
@@ -585,67 +589,49 @@
   </header>
 
   <main>
-    <p class="intro">
-      LUWA integrates satellite observations, atmospheric transport modelling and lightweight
-      emission-estimation methods. The workflow combines TROPOMI-based products, meteorological
-      data, data assimilation and LOTOS-EUROS simulations to support source-level environmental
-      analysis.
-    </p>
+    <p class="intro">LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.</p>
 
-    <section class="methods-grid">
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
-        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
-        <p>
-          Integration of observations and model outputs to improve the representation of
-          atmospheric composition, transport and source influence.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations">
+    <section class="methods-grid" aria-label="Services & Methods">
+      <article class="method-card" id="computational-planning">
+        <h2>Industrial emission monitoring and estimation</h2>
+        <div class="method-card-body with-visual">
+          <div>
+            <p>We monitor refineries, power plants and large facilities using satellites and lightweight inversions. The calculator estimates tonnes of CO₂ equivalent from fuel and electricity use.</p>
+          </div>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions"></a>
+        </div>
+        <p class="method-actions"><a class="method-link" href="carbono.html">CO₂e calculator</a>
+          <span><span>Lightweight inversion:</span> <a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></span></p>
+      </article>
+      <article class="method-card">
+        <h2>Agricultural emission monitoring and estimation</h2>
+        <p>We estimate emissions from pig and poultry farms and other nitrogen-intensive activities, analysing ammonia, nitrogen oxides and deposition using observations and inverse models.</p>
+        <a class="method-link" href="agricultural-atlas.html">Explore agricultural atlas</a>
+      </article>
+      <article class="method-card">
         <h2>Satellite Observations</h2>
-        <p>
-          Use of satellite products, including TROPOMI-based observations, to detect spatial
-          patterns of NO<sub>2</sub>, SO<sub>2</sub>, NH<sub>3</sub> and related atmospheric signals.
-        </p>
-      </div>
-
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
-        <h2>Emission Estimation</h2>
-        <p>
-          Application of lightweight methods and inverse-modelling concepts to estimate emissions
-          from point sources, industrial areas and agricultural systems.
-        </p>
-      </div>
-
-      <div class="method-card">
+        <div class="method-card-body with-visual">
+          <p>We use TROPOMI and other satellite products to identify spatial patterns of NO₂, SO₂, NH₃, methane and other atmospheric constituents.</p>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/preview_observations_Colombia.png" alt="Satellite Observations"></a>
+        </div>
+      </article>
+      <article class="method-card">
+        <h2><a class="method-reference" href="https://www.ecmwf.int/en/research/data-assimilation">Data Assimilation</a></h2>
+        <div class="method-card-body with-visual">
+          <p>Integration of observations and model outputs to improve the representation of atmospheric composition, transport and source influence.</p>
+          <a class="method-image" href="assets/imagenes/imagenes_generales/Data_Asimm_system.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System"></a>
+        </div>
+      </article>
+      <article class="method-card">
+        <h2>Sensor Networks</h2>
+        <p>Design and interpretation of low-cost sensor networks supported by data assimilation and atmospheric modelling workflows.</p>
+        <a class="method-link" href="sensing.html">Explore the sensor network</a>
+      </article>
+      <article class="method-card">
         <h2>Cloud-based Atmospheric Modelling</h2>
-        <p>
-          LUWA runs large-scale atmospheric chemistry and transport simulations on demand. LOTOS-EUROS is currently available through this service.
-        </p>
+        <p>LUWA runs large-scale atmospheric chemistry and transport simulations on demand. LOTOS-EUROS is currently available through this service.</p>
         <p><a class="method-reference" href="https://airqualitymodeling.tno.nl/lotos-euros/">LOTOS-EUROS · TNO</a></p>
-      </div>
-
-      <div class="method-card">
-        <h2>Lightweight methods for emission estimation</h2>
-        <p>
-          We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.
-        </p>
-        <p><a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
-      </div>
-
-      <div class="method-card method-card--linked" id="computational-planning">
-        <h2>Industrial emissions estimation</h2>
-        <p>
-          Estimate greenhouse gas emissions from industrial activities, including fuel and electricity use. This calculator uses illustrative emission factors and gives an initial estimate in tonnes of CO₂ equivalent.
-        </p>
-        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
-      </div>
+      </article>
     </section>
 
     <div class="btn-row">
@@ -1195,6 +1181,6 @@
       }
     }
   </script>
-  <script src="assets/language.js?v=20261209-industrial-emissions"></script>
+  <script src="assets/language.js?v=20261222-services-compact2"></script>
 </body>
 </html>
