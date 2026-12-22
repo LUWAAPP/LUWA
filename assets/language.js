@@ -4,6 +4,16 @@
   const STORAGE_KEY = 'luwa-language';
 
   const es = {
+    "Services & Methods": "Servicios y métodos",
+    "LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.": "LUWA combina la consultoría ambiental con observaciones satelitales, modelación atmosférica, sensores en tierra y métodos de estimación de emisiones. Utilizamos productos TROPOMI, datos meteorológicos, asimilación de datos y simulaciones LOTOS-EUROS bajo demanda para apoyar la evaluación ambiental industrial, agrícola y urbana.",
+    "Industrial emission monitoring and estimation": "Monitoreo y estimación de emisiones industriales",
+    "We monitor refineries, power plants and large industrial facilities using satellite observations, meteorological information and atmospheric models. We estimate emissions from industrial activities using inverse methods and, for greenhouse gases, an indicative calculator based on fuel and electricity use. Calculator results are expressed in tonnes of CO₂ equivalent.": "Monitorizamos refinerías, centrales eléctricas y grandes instalaciones industriales mediante observaciones satelitales, información meteorológica y modelos atmosféricos. Estimamos las emisiones de actividades industriales mediante métodos inversos y, para los gases de efecto invernadero, una calculadora orientativa basada en el consumo de combustible y electricidad. Los resultados de la calculadora se expresan en toneladas de CO₂ equivalente.",
+    "Agricultural emission monitoring and estimation": "Monitoreo y estimación de emisiones agrícolas",
+    "We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.": "Evaluamos y estimamos las emisiones de granjas porcinas y avícolas y otras actividades agrícolas intensivas en nitrógeno mediante métodos observacionales y de modelación inversa para estudiar el amoniaco, los óxidos de nitrógeno y los efectos de la deposición.",
+    "Explore agricultural atlas": "Explorar atlas agrícola",
+    "Back to Services & Methods": "Volver a Servicios y métodos",
+    "Explore the sensor network": "Explorar la red de sensores",
+    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors, atmospheric modelling and technical reports.": "Monitoreo y estimación de emisiones industriales y agrícolas, observaciones satelitales, sensores en tierra, modelación atmosférica e informes técnicos.",
     // Network and resources
     "Network": "Red",
     "Network & Resources": "Red y Recursos",
@@ -280,6 +290,16 @@
   };
 
   const nl = {
+    "Explore the sensor network": "Bekijk het sensornetwerk",
+    "Services & Methods": "Diensten & methoden",
+    "LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.": "LUWA combineert milieuadvies met satellietwaarnemingen, atmosferische modellering, grondgebonden sensoren en methoden voor emissieschatting. We gebruiken TROPOMI-producten, meteorologische gegevens, data-assimilatie en LOTOS-EUROS-simulaties op aanvraag voor milieubeoordelingen in industrie, landbouw en stedelijke gebieden.",
+    "Industrial emission monitoring and estimation": "Monitoring en schatting van industriële emissies",
+    "We monitor refineries, power plants and large industrial facilities using satellite observations, meteorological information and atmospheric models. We estimate emissions from industrial activities using inverse methods and, for greenhouse gases, an indicative calculator based on fuel and electricity use. Calculator results are expressed in tonnes of CO₂ equivalent.": "We monitoren raffinaderijen, elektriciteitscentrales en grote industriële installaties met satellietwaarnemingen, meteorologische gegevens en atmosferische modellen. We schatten industriële emissies met inverse methoden en, voor broeikasgassen, een indicatieve calculator op basis van brandstof- en elektriciteitsverbruik. De resultaten van de calculator worden uitgedrukt in ton CO₂-equivalent.",
+    "Agricultural emission monitoring and estimation": "Monitoring en schatting van landbouwemissies",
+    "We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.": "We beoordelen en schatten emissies van varkens- en pluimveehouderijen en andere stikstofintensieve landbouwactiviteiten met waarnemingen en inverse modellen om ammoniak, stikstofoxiden en depositie-effecten te bestuderen.",
+    "Explore agricultural atlas": "Bekijk de landbouwatlas",
+    "Back to Services & Methods": "Terug naar Diensten & methoden",
+    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors, atmospheric modelling and technical reports.": "Monitoring en schatting van industriële en landbouwemissies, satellietwaarnemingen, grondgebonden sensoren, atmosferische modellering en technische rapporten.",
     // Network and resources
     "Network": "Netwerk",
     "Network & Resources": "Netwerk & Bronnen",

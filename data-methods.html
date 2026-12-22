@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-section-es="Datos y Métodos" data-section-nl="Data &amp; Methoden">LUWA · Unified Atmospheric Laboratory | Data &amp; Methods</title>
+  <title data-section-es="Servicios y métodos" data-section-nl="Diensten &amp; methoden">LUWA · Unified Atmospheric Laboratory | Services &amp; Methods</title>
   <script src="assets/page-title.js?v=20261209"></script>
   <!-- Ruta de CSS actualizada -->
   <link rel="stylesheet" href="assets/Cascading_Style_Sheets/style.css">
@@ -571,13 +571,12 @@
     <a href="/">
   <img src="assets/imagenes/imagenes_generales/LOGO.png" alt="Logo" class="logo">
 </a>
-    <h1>Data & Methods</h1>
+    <h1>Services & Methods</h1>
 
     <nav class="luwa-main-nav">
     <a href="/">Home</a>
     <a href="about.html">About</a>
-    <a href="consultancy-services.html">Consultancy Services</a>
-    <a href="data-methods.html" class="active">Data & Methods</a>
+    <a href="data-methods.html" class="active" aria-current="page">Services & Methods</a>
     <a href="sensing.html">Sensing Network</a>
     <a href="contact.html">Contact</a>
     <button class="cloud-btn" onclick="window.location.href='auth.html'">☁️ Connect to Cloud</button>
@@ -585,14 +584,34 @@
   </header>
 
   <main>
-    <p class="intro">
-      LUWA integrates satellite observations, atmospheric transport modelling and lightweight
-      emission-estimation methods. The workflow combines TROPOMI-based products, meteorological
-      data, data assimilation and LOTOS-EUROS simulations to support source-level environmental
-      analysis.
-    </p>
+    <p class="intro">LUWA combines environmental consultancy with satellite observations, atmospheric modelling, ground sensors and emission-estimation methods. We use TROPOMI products, meteorological data, data assimilation and on-demand LOTOS-EUROS simulations to support industrial, agricultural and urban environmental assessment.</p>
 
-    <section class="methods-grid">
+    <h2 id="luwa-services-heading" style="color:#0056b3;margin:2rem 0 0">Services</h2>
+    <section class="methods-grid" aria-labelledby="luwa-services-heading">
+      <div class="method-card method-card--linked" id="computational-planning">
+        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
+        <h2>Industrial emission monitoring and estimation</h2>
+        <p>We monitor refineries, power plants and large industrial facilities using satellite observations, meteorological information and atmospheric models. We estimate emissions from industrial activities using inverse methods and, for greenhouse gases, an indicative calculator based on fuel and electricity use. Calculator results are expressed in tonnes of CO₂ equivalent.</p>
+        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
+      </div>
+      <div class="method-card method-card--linked">
+        <h2>Agricultural emission monitoring and estimation</h2>
+        <p>We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.</p>
+        <a class="method-link" href="agricultural-atlas.html">Explore agricultural atlas</a>
+      </div>
+      <div class="method-card method-card--linked">
+        <h2>Sensor Networks</h2>
+        <p>Design and interpretation of low-cost sensor networks supported by data assimilation and atmospheric modelling workflows.</p>
+        <a class="method-link" href="sensing.html">Explore the sensor network</a>
+      </div>
+      <div class="method-card">
+        <h2>Technical Reports</h2>
+        <p>Preparation of technical reports, visual diagnostics and decision-support material for environmental management, permitting and policy discussions.</p>
+      </div>
+    </section>
+
+    <h2 id="luwa-methods-heading" style="color:#0056b3;margin:3rem 0 0">Data &amp; Methods</h2>
+    <section class="methods-grid" aria-labelledby="luwa-methods-heading">
       <div class="method-card">
         <!-- Ruta de imagen actualizada -->
         <img src="assets/imagenes/imagenes_generales/Data_Asimm_system.png" alt="Data Assimilation System">
@@ -613,15 +632,7 @@
         </p>
       </div>
 
-      <div class="method-card">
-        <!-- Ruta de imagen actualizada -->
-        <img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions">
-        <h2>Emission Estimation</h2>
-        <p>
-          Application of lightweight methods and inverse-modelling concepts to estimate emissions
-          from point sources, industrial areas and agricultural systems.
-        </p>
-      </div>
+      
 
       <div class="method-card">
         <h2>Cloud-based Atmospheric Modelling</h2>
@@ -637,14 +648,6 @@
           We use satellite observations and wind fields to capture the structure of plumes from major emitters. Lightweight atmospheric inversions use that structure to estimate emission rates.
         </p>
         <p><a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
-      </div>
-
-      <div class="method-card method-card--linked" id="computational-planning">
-        <h2>Industrial emissions estimation</h2>
-        <p>
-          Estimate greenhouse gas emissions from industrial activities, including fuel and electricity use. This calculator uses illustrative emission factors and gives an initial estimate in tonnes of CO₂ equivalent.
-        </p>
-        <a class="method-link" href="carbono.html">Open the carbon emissions calculator</a>
       </div>
     </section>
 
@@ -1195,6 +1198,6 @@
       }
     }
   </script>
-  <script src="assets/language.js?v=20261209-industrial-emissions"></script>
+  <script src="assets/language.js?v=20261222-services-methods"></script>
 </body>
 </html>
