@@ -91,7 +91,8 @@
       line-height: 1.5;
     }
     .method-card p:last-child { margin-bottom: 0; }
-    .method-actions { overflow-wrap: anywhere; }
+    .method-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-top: .65rem !important; overflow-wrap: anywhere; }
+    .method-actions .method-link { margin-top: 0; }
     @media (max-width: 700px) {
       .methods-grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -595,12 +596,12 @@
         <h2>Industrial emission monitoring and estimation</h2>
         <div class="method-card-body with-visual">
           <div>
-            <p>We monitor refineries, power plants and large facilities using satellite observations, atmospheric models and lightweight inversions that estimate emissions from plume structure and wind fields. The carbon calculator gives indicative estimates in tonnes of CO₂ equivalent from fuel and electricity use.</p>
-            <p class="method-actions"><a class="method-link" href="carbono.html">Open the carbon emissions calculator</a><br>
-            <span>Lightweight inversion method:</span> <a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></p>
+            <p>We monitor refineries, power plants and large facilities using satellites and lightweight inversions. The calculator estimates tonnes of CO₂ equivalent from fuel and electricity use.</p>
           </div>
           <a class="method-image" href="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" target="_blank" rel="noopener"><img src="assets/imagenes/imagenes_generales/preview_prior_emissions_Colombia.png" alt="Prior Emissions"></a>
         </div>
+        <p class="method-actions"><a class="method-link" href="carbono.html">CO₂e calculator</a>
+          <span><span>Lightweight inversion:</span> <a class="method-reference" href="https://gmd.copernicus.org/articles/17/4773/2024/"><cite>ddeq</cite> · GMD (2024)</a></span></p>
       </article>
       <article class="method-card">
         <h2>Agricultural emission monitoring and estimation</h2>
@@ -1180,6 +1181,6 @@
       }
     }
   </script>
-  <script src="assets/language.js?v=20261222-services-compact"></script>
+  <script src="assets/language.js?v=20261222-services-compact2"></script>
 </body>
 </html>
