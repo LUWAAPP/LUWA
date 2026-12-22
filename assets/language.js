@@ -13,7 +13,7 @@
     "Explore agricultural atlas": "Explorar atlas agrícola",
     "Back to Services & Methods": "Volver a Servicios y métodos",
     "Explore the sensor network": "Explorar la red de sensores",
-    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors, atmospheric modelling and technical reports.": "Monitoreo y estimación de emisiones industriales y agrícolas, observaciones satelitales, sensores en tierra, modelación atmosférica e informes técnicos.",
+    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors and atmospheric modelling.": "Monitoreo y estimación de emisiones industriales y agrícolas, observaciones satelitales, sensores en tierra y modelación atmosférica.",
     // Network and resources
     "Network": "Red",
     "Network & Resources": "Red y Recursos",
@@ -299,7 +299,7 @@
     "We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.": "We beoordelen en schatten emissies van varkens- en pluimveehouderijen en andere stikstofintensieve landbouwactiviteiten met waarnemingen en inverse modellen om ammoniak, stikstofoxiden en depositie-effecten te bestuderen.",
     "Explore agricultural atlas": "Bekijk de landbouwatlas",
     "Back to Services & Methods": "Terug naar Diensten & methoden",
-    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors, atmospheric modelling and technical reports.": "Monitoring en schatting van industriële en landbouwemissies, satellietwaarnemingen, grondgebonden sensoren, atmosferische modellering en technische rapporten.",
+    "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors and atmospheric modelling.": "Monitoring en schatting van industriële en landbouwemissies, satellietwaarnemingen, grondgebonden sensoren en atmosferische modellering.",
     // Network and resources
     "Network": "Netwerk",
     "Network & Resources": "Netwerk & Bronnen",
