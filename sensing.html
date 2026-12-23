@@ -523,6 +523,140 @@
   }
 
   const marcadoresActivos = {};
+
+  function construirPopupSensor(idSensor, sensorMem) {
+      let itemsHTML = '';
+      for (const [llave, arrValores] of Object.entries(sensorMem.data)) {
+          if (!arrValores || arrValores.length === 0) continue;
+          const ultimo = arrValores[arrValores.length - 1];
+          itemsHTML += `<li style="margin-bottom: 4px; border-bottom:1px solid #eee; padding-bottom:2px;"><b>${llave.toUpperCase()}:</b> ${ultimo}</li>`;
+      }
+      return `<div style="font-family: Arial, sans-serif;"><h4 style="margin: 0 0 8px 0; color: #0056b3;">${idSensor}</h4><ul style="list-style-type: none; padding: 0; margin: 0; font-size: 13px;">${itemsHTML}</ul><button class="btn-analytics" onclick="abrirGrafico('${idSensor}')">VIEW ANALYTICS ➔</button></div>`;
+  }
+
+  function upsertMarcadorSensor(idSensor, geohash, sensorMem, popupHTML = null) {
+      if (!geohash) return;
+      const coordenadas = decodificarGeohash(geohash);
+      const contenido = popupHTML || construirPopupSensor(idSensor, sensorMem);
+
+      if (marcadoresActivos[idSensor]) {
+          if (sensorMem.geohash !== geohash) {
+              marcadoresActivos[idSensor].setLatLng([coordenadas.lat, coordenadas.lng]);
+          }
+          marcadoresActivos[idSensor].setPopupContent(contenido);
+      } else {
+          const nuevoMarcador = L.marker([coordenadas.lat, coordenadas.lng], {
+              icon: iconoSensorLUWA,
+              alt: 'LUWA sensor: ' + idSensor,
+              title: idSensor
+          }).addTo(map);
+          nuevoMarcador.bindPopup(contenido);
+          marcadoresActivos[idSensor] = nuevoMarcador;
+      }
+      sensorMem.geohash = geohash;
+  }
+
+  function parsearLineaCSV(linea) {
+      const resultado = [];
+      let actual = '';
+      let entreComillas = false;
+      for (let i = 0; i < linea.length; i++) {
+          const ch = linea[i];
+          if (ch === '"') {
+              entreComillas = !entreComillas;
+          } else if (ch === ',' && !entreComillas) {
+              resultado.push(actual.trim());
+              actual = '';
+          } else {
+              actual += ch;
+          }
+      }
+      resultado.push(actual.trim());
+      return resultado;
+  }
+
+  // ==========================================
+  // PRECARGA INICIAL DESDE INFLUXDB (last())
+  // ==========================================
+  async function cargarSensoresInicialesDesdeInflux() {
+      const fluxQuery = `
+          from(bucket: "senpork")
+            |> range(start: -7d)
+            |> filter(fn: (r) => r["_measurement"] == "tele")
+            |> last()
+      `;
+
+      try {
+          const respuesta = await fetch(`${INFLUX_URL}/api/v2/query?org=${INFLUX_ORG}`, {
+              method: 'POST',
+              headers: {
+                  'Authorization': `Token ${INFLUX_TOKEN}`,
+                  'Content-Type': 'application/vnd.flux',
+                  'Accept': 'application/csv'
+              },
+              body: fluxQuery
+          });
+
+          if (!respuesta.ok) return;
+
+          const datosCSV = await respuesta.text();
+          const lineas = datosCSV.split(/\r?\n/);
+          let headers = [];
+
+          for (let i = 0; i < lineas.length; i++) {
+              const linea = lineas[i].trim();
+              if (!linea || linea.startsWith('#')) continue;
+
+              const cols = parsearLineaCSV(linea);
+              if (cols.includes('_value') && cols.includes('_field')) {
+                  headers = cols;
+                  continue;
+              }
+              if (headers.length === 0) continue;
+
+              const idxTopic = headers.indexOf('topic');
+              const idxSensor = headers.indexOf('sensor_id');
+              const idxField = headers.indexOf('_field');
+              const idxValue = headers.indexOf('_value');
+              const idxTime = headers.indexOf('_time');
+
+              const topicStr = idxTopic >= 0 ? cols[idxTopic] : '';
+              const partes = topicStr.split('/');
+              const geohash = partes.length >= 3 ? partes[1] : null;
+              const idSensor = (idxSensor >= 0 && cols[idxSensor]) ? cols[idxSensor] : (partes.length >= 3 ? partes[2] : '');
+              const campo = idxField >= 0 ? cols[idxField].toLowerCase() : '';
+              const valorNum = idxValue >= 0 ? parseFloat(cols[idxValue]) : NaN;
+              const fechaStr = idxTime >= 0 ? cols[idxTime] : '';
+
+              if (!idSensor || !geohash || !campo || isNaN(valorNum)) continue;
+
+              if (!historialSensores[idSensor]) {
+                  historialSensores[idSensor] = { timestamps: [], data: {}, geohash: geohash };
+              }
+
+              const sensorMem = historialSensores[idSensor];
+              if (!sensorMem.geohash) sensorMem.geohash = geohash;
+              if (!sensorMem.data[campo]) sensorMem.data[campo] = [valorNum];
+
+              const horaEtiqueta = fechaStr
+                  ? new Date(fechaStr).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+                  : new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+
+              if (!sensorMem.timestamps.includes(horaEtiqueta)) {
+                  sensorMem.timestamps.push(horaEtiqueta);
+              }
+          }
+
+          for (const [idSensor, sensorMem] of Object.entries(historialSensores)) {
+              upsertMarcadorSensor(idSensor, sensorMem.geohash, sensorMem);
+          }
+      } catch (err) {
+          console.error("Error precargando sensores desde InfluxDB:", err);
+      }
+  }
+
+  cargarSensoresInicialesDesdeInflux();
+
   const brokerUrl = 'wss://ws.iot.unloquer.org/mqtt';
   const topicSensores = 'tele/#'; 
   const opcionesMQTT = { username: 'visor_web_luwa', password: 'luwa2026' };
@@ -574,24 +708,7 @@
           extraerDatos(variables);
           contenidoVariables += `</ul><button class="btn-analytics" onclick="abrirGrafico('${idSensor}')">VIEW ANALYTICS ➔</button></div>`;
 
-          if (marcadoresActivos[idSensor]) {
-              if (sensorMem.geohash !== geohash) {
-                  const coordenadas = decodificarGeohash(geohash);
-                  marcadoresActivos[idSensor].setLatLng([coordenadas.lat, coordenadas.lng]);
-                  sensorMem.geohash = geohash;
-              }
-              marcadoresActivos[idSensor].setPopupContent(contenidoVariables);
-          } else {
-              const coordenadas = decodificarGeohash(geohash);
-              sensorMem.geohash = geohash;
-              const nuevoMarcador = L.marker([coordenadas.lat, coordenadas.lng], {
-                  icon: iconoSensorLUWA,
-                  alt: 'LUWA sensor: ' + idSensor,
-                  title: idSensor
-              }).addTo(map);
-              nuevoMarcador.bindPopup(contenidoVariables);
-              marcadoresActivos[idSensor] = nuevoMarcador;
-          }
+          upsertMarcadorSensor(idSensor, geohash, sensorMem, contenidoVariables);
 
           if (sensorViendo === idSensor) {
               actualizarIndicadorEnVivo();
@@ -811,7 +928,7 @@
               const linea = lineas[i].trim();
               if (!linea || linea.startsWith('#')) continue;
               
-              const columnas = lineas[i].split(',').map(c => c.trim());
+              const columnas = parsearLineaCSV(linea);
               
               if (columnas.includes('_time') && columnas.includes('_value')) {
                   idxTime = columnas.indexOf('_time');
