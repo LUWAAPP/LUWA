@@ -19,6 +19,8 @@
     "Agricultural emission monitoring and estimation": "Monitoreo y estimación de emisiones agrícolas",
     "We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.": "Evaluamos y estimamos las emisiones de granjas porcinas y avícolas y otras actividades agrícolas intensivas en nitrógeno mediante métodos observacionales y de modelación inversa para estudiar el amoniaco, los óxidos de nitrógeno y los efectos de la deposición.",
     "Explore agricultural atlas": "Explorar atlas agrícola",
+    "Industrial/agricultural emission monitoring": "Monitoreo de emisiones industriales/agrícolas",
+    "Explore La Guajira": "Explorar La Guajira",
     "Back to Services & Methods": "Volver a Servicios y métodos",
     "Explore the sensor network": "Explorar la red de sensores",
     "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors and atmospheric modelling.": "Monitoreo y estimación de emisiones industriales y agrícolas, observaciones satelitales, sensores en tierra y modelación atmosférica.",
@@ -314,6 +316,8 @@
     "Agricultural emission monitoring and estimation": "Monitoring en schatting van landbouwemissies",
     "We assess and estimate emissions from pig and poultry farms and other nitrogen-intensive agricultural activities, using observational and inverse-modelling methods to study ammonia, nitrogen oxides and deposition impacts.": "We beoordelen en schatten emissies van varkens- en pluimveehouderijen en andere stikstofintensieve landbouwactiviteiten met waarnemingen en inverse modellen om ammoniak, stikstofoxiden en depositie-effecten te bestuderen.",
     "Explore agricultural atlas": "Bekijk de landbouwatlas",
+    "Industrial/agricultural emission monitoring": "Monitoring van industriële en agrarische emissies",
+    "Explore La Guajira": "Verken La Guajira",
     "Back to Services & Methods": "Terug naar Diensten & methoden",
     "Industrial and agricultural emission monitoring and estimation, satellite observations, ground sensors and atmospheric modelling.": "Monitoring en schatting van industriële en landbouwemissies, satellietwaarnemingen, grondgebonden sensoren en atmosferische modellering.",
     // Network and resources
