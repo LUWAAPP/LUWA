@@ -1,0 +1,4 @@
+# Publish the RFC 9116 security contact while preserving Jekyll's normal build.
+include:
+  - .htaccess
+  - .well-known
